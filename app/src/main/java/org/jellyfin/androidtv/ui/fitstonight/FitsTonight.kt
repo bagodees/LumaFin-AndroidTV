@@ -31,7 +31,7 @@ enum class FitsGroup { RESUME, NEXT_EPISODE, SOMETHING_NEW, UNKNOWN_LENGTH }
 /**
  * A title that might fit. [runtimeTicks] is its full length (null or 0 when unknown), [positionTicks]
  * how far it has been watched, and [followingRuntimeTicks] the lengths of the episodes after a next
- * episode, so two or more can be offered back to back.
+ * episode ([followingIds], in order), so two or more can be offered back to back.
  */
 data class FitsCandidate(
 	val id: UUID,
@@ -39,10 +39,14 @@ data class FitsCandidate(
 	val runtimeTicks: Long?,
 	val positionTicks: Long = 0,
 	val followingRuntimeTicks: List<Long> = emptyList(),
+	val followingIds: List<UUID> = emptyList(),
 )
 
 /** A title that fits: [episodes] to play back to back (1 for movies) and the [minutes] they take. */
-data class FitsPick(val candidate: FitsCandidate, val minutes: Int, val episodes: Int = 1)
+data class FitsPick(val candidate: FitsCandidate, val minutes: Int, val episodes: Int = 1) {
+	/** What to play, in order: the title, then the following episodes that fit. */
+	val playQueue: List<UUID> get() = listOf(candidate.id) + candidate.followingIds.take(episodes - 1)
+}
 
 private const val TICKS_PER_MINUTE = 600_000_000L
 /** Less than this left counts as finished. */
@@ -73,7 +77,9 @@ fun pickFits(candidates: List<FitsCandidate>, available: Int): Map<FitsGroup, Li
 		if (left > available) continue
 		var minutes = left
 		var episodes = 1
-		if (candidate.group == FitsGroup.NEXT_EPISODE) for (next in candidate.followingRuntimeTicks.take(MAX_EPISODES - 1)) {
+		// Back to back only from the start of an episode, and only through episodes we know the ids of
+		val following = candidate.followingRuntimeTicks.take(minOf(MAX_EPISODES - 1, candidate.followingIds.size))
+		if (candidate.group == FitsGroup.NEXT_EPISODE && candidate.positionTicks == 0L) for (next in following) {
 			val more = next.takeIf { it > 0 }?.toMinutesRoundedUp() ?: break
 			if (minutes + more > available) break
 			minutes += more

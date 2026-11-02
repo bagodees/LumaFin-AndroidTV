@@ -41,5 +41,7 @@ enum class HomeSectionType(
 	LATEST_MUSIC_VIDEOS("latestmusicvideos", R.string.home_section_latest_music_videos),
 	LATEST_BOOKS("latestbooks", R.string.home_section_latest_books),
 	LATEST_AUDIOBOOKS("latestaudiobooks", R.string.home_section_latest_audiobooks),
+	// LumaFin's "Fits in an hour" (#87); not in any default layout, so it's off until added
+	FITS_TONIGHT("fitstonight", R.string.home_section_fits_tonight),
 	NONE("none", R.string.home_section_none),
 }

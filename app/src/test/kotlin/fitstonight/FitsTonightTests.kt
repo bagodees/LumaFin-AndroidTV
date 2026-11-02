@@ -16,7 +16,8 @@ private const val MINUTE = 600_000_000L
 
 class FitsTonightTests : FunSpec({
 	fun candidate(group: FitsGroup, minutes: Long?, watched: Long = 0, following: List<Long> = emptyList()) =
-		FitsCandidate(UUID.randomUUID(), group, minutes?.times(MINUTE), watched * MINUTE, following.map { it * MINUTE })
+		FitsCandidate(UUID.randomUUID(), group, minutes?.times(MINUTE), watched * MINUTE, following.map { it * MINUTE },
+			following.map { UUID.randomUUID() })
 
 	test("a resume counts only the time left") {
 		val movie = candidate(FitsGroup.RESUME, 133, watched = 95)
@@ -42,6 +43,15 @@ class FitsTonightTests : FunSpec({
 		val pick = pickFits(listOf(sitcom), 60)[FitsGroup.NEXT_EPISODE]!!.single()
 		pick.episodes shouldBe 2
 		pick.minutes shouldBe 44
+		// Plays exactly the episodes that fit, in order
+		pick.playQueue shouldContainExactly listOf(sitcom.id, sitcom.followingIds[0])
+	}
+
+	test("a single title plays on its own") {
+		val movie = candidate(FitsGroup.SOMETHING_NEW, 90)
+		pickFits(listOf(movie), 120)[FitsGroup.SOMETHING_NEW]!!.single().playQueue shouldContainExactly listOf(movie.id)
+		val longEpisode = candidate(FitsGroup.NEXT_EPISODE, 50, following = listOf(50))
+		pickFits(listOf(longEpisode), 60)[FitsGroup.NEXT_EPISODE]!!.single().playQueue shouldContainExactly listOf(longEpisode.id)
 	}
 
 	test("groups come in order, and the title that uses the time best comes first") {

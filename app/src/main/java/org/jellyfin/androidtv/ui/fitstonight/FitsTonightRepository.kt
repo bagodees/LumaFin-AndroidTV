@@ -67,15 +67,17 @@ class FitsTonightRepository(private val api: ApiClient) {
 
 			val items = linkedMapOf<UUID, BaseItemDto>()
 			val candidates = mutableListOf<FitsCandidate>()
-			fun add(item: BaseItemDto, group: FitsGroup, followingTicks: List<Long> = emptyList()) {
-				if (item.id in items) return
+			fun add(item: BaseItemDto, group: FitsGroup, followingEpisodes: List<BaseItemDto> = emptyList()) {
+				if (candidates.any { it.id == item.id }) return
 				items[item.id] = item
-				candidates += FitsCandidate(item.id, group, item.runTimeTicks, item.userData?.playbackPositionTicks ?: 0, followingTicks)
+				// Stop at the first episode without a known length, so back to back never guesses
+				val known = followingEpisodes.takeWhile { (it.runTimeTicks ?: 0) > 0 }
+				known.forEach { items[it.id] = it }
+				candidates += FitsCandidate(item.id, group, item.runTimeTicks, item.userData?.playbackPositionTicks ?: 0,
+					known.map { it.runTimeTicks!! }, known.map { it.id })
 			}
 			resume.await().forEach { add(it, FitsGroup.RESUME) }
-			nextEpisodes.forEach { episode ->
-				add(episode, FitsGroup.NEXT_EPISODE, following[episode.id].orEmpty().mapNotNull { it.runTimeTicks })
-			}
+			nextEpisodes.forEach { episode -> add(episode, FitsGroup.NEXT_EPISODE, following[episode.id].orEmpty()) }
 			(favorites.await() + rated.await()).forEach { add(it, FitsGroup.SOMETHING_NEW) }
 			FitsCandidates(candidates, items)
 		}

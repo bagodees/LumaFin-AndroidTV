@@ -382,6 +382,8 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 			HomeSectionType.LATEST_BOOKS -> rows.add(helper.loadLatestBooks())
 			HomeSectionType.LATEST_AUDIOBOOKS -> rows.add(helper.loadLatestAudiobooks())
 
+			HomeSectionType.FITS_TONIGHT -> rows.add(HomeFragmentFitsTonightRow(api))
+
 			HomeSectionType.NONE -> Unit
 		}
 		// Seerr discover rows through the SeerrFin plugin (#100); a probe also tells settings it's there

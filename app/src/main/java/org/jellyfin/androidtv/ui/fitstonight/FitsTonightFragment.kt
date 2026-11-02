@@ -73,13 +73,26 @@ import org.jellyfin.sdk.api.client.ApiClient
 import org.jellyfin.sdk.model.api.BaseItemDto
 import org.jellyfin.sdk.model.api.BaseItemKind
 import org.jellyfin.sdk.model.api.ImageType
+import kotlinx.coroutines.launch
+import org.jellyfin.androidtv.ui.navigation.Destinations
+import org.jellyfin.androidtv.ui.navigation.NavigationRepository
+import org.jellyfin.androidtv.ui.playback.PlaybackLauncher
+import org.jellyfin.androidtv.util.PlaybackHelper
+import org.koin.android.ext.android.inject
 import org.koin.compose.koinInject
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.Brush
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 /** "Fits tonight" (#87): pick how much time you have and see what fits, with why each was chosen. */
 class FitsTonightFragment : Fragment() {
+	private val playbackLauncher: PlaybackLauncher by inject()
+	private val playbackHelper: PlaybackHelper by inject()
+	private val navigationRepository: NavigationRepository by inject()
+
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
 		// Same readability gradient as Home, libraries and search over the backdrop
@@ -99,6 +112,8 @@ class FitsTonightFragment : Fragment() {
 		val available = if (choice == FitsTime.UNTIL) minutesUntil(now, LocalTime.ofSecondOfDay(until * 60L)) else choice.minutes
 		val groups = remember(loaded, available) { loaded?.let { pickFits(it.candidates, available) } }
 		val chipFocus = remember { FocusRequester() }
+		val listState = rememberLazyListState()
+		val scope = rememberCoroutineScope()
 		LaunchedEffect(Unit) {
 			withFrameNanos { }
 			runCatching { chipFocus.requestFocus() }
@@ -136,8 +151,11 @@ class FitsTonightFragment : Fragment() {
 				when {
 					groups == null -> SetupStatus(stringResource(R.string.fits_loading), busy = true)
 					groups.isEmpty() -> Text(stringResource(R.string.fits_nothing), color = LumaFinPalette.SecondaryText, fontSize = 16.sp)
-					else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(bottom = 32.dp)) {
-						for ((group, picks) in groups) item(key = group) {
+					else -> Box(Modifier.fillMaxSize()) {
+						LazyColumn(state = listState, verticalArrangement = Arrangement.spacedBy(14.dp),
+							contentPadding = PaddingValues(top = 6.dp, bottom = 400.dp)) {
+						for ((groupIndex, entry) in groups.entries.withIndex()) item(key = entry.key) {
+							val (group, picks) = entry
 							Column {
 								Text(stringResource(groupLabel(group)), color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
 								Spacer(Modifier.height(8.dp))
@@ -145,15 +163,29 @@ class FitsTonightFragment : Fragment() {
 									contentPadding = PaddingValues(vertical = 8.dp, horizontal = 4.dp)) {
 									items(picks, key = { it.candidate.id }) { pick ->
 										val item = loaded?.items?.get(pick.candidate.id) ?: return@items
-										FitsCard(item, pick, now, api)
+										FitsCard(item, pick, now, api,
+											onPlay = { play(pick, loaded?.items.orEmpty()) },
+											onDetails = { navigationRepository.navigate(Destinations.itemDetails(item.id)) },
+											onFocused = { scope.launch { listState.animateScrollToItem(groupIndex) } })
 									}
 								}
 							}
 						}
+						}
+						// Rows slide under the time choices through a fade, never half-hidden behind them
+						Box(Modifier.fillMaxWidth().height(18.dp).background(
+							Brush.verticalGradient(listOf(LumaFinPalette.Background, Color.Transparent))))
 					}
 				}
 			}
 		}
+	}
+
+	/** One title plays the usual way (resume point, intros, next episodes); "2 episodes fit" plays exactly those. */
+	private fun play(pick: FitsPick, items: Map<java.util.UUID, BaseItemDto>) {
+		val queue = pick.playQueue.mapNotNull(items::get)
+		if (queue.size > 1) playbackLauncher.launch(requireContext(), queue, position = 0)
+		else playbackHelper.retrieveAndPlay(pick.candidate.id, false, requireContext())
 	}
 
 	private fun pickUntil(now: LocalTime, onPicked: (Int) -> Unit) {
@@ -209,12 +241,20 @@ private fun TimeChip(label: String, selected: Boolean, onClick: () -> Unit, modi
 }
 
 @Composable
-private fun FitsCard(item: BaseItemDto, pick: FitsPick, now: LocalTime, api: ApiClient) {
-	val context = LocalContext.current
+private fun FitsCard(
+	item: BaseItemDto,
+	pick: FitsPick,
+	now: LocalTime,
+	api: ApiClient,
+	onPlay: () -> Unit,
+	onDetails: () -> Unit,
+	onFocused: () -> Unit,
+) {
 	val interactions = remember { MutableInteractionSource() }
 	val focused by interactions.collectIsFocusedAsState()
 	val accessibility = rememberAccessibilityOptions()
 	val scale by animateFloatAsState(if (focused) 1.05f else 1f)
+	LaunchedEffect(focused) { if (focused) onFocused() }
 	val shape = RoundedCornerShape(10.dp)
 	val episode = item.type == BaseItemKind.EPISODE
 	val image = remember(item.id) {
@@ -235,7 +275,8 @@ private fun FitsCard(item: BaseItemDto, pick: FitsPick, now: LocalTime, api: Api
 	}
 	Column(Modifier.width(240.dp)) {
 		ButtonBase(
-			onClick = { Toast.makeText(context, R.string.fits_mockup_no_playback, Toast.LENGTH_SHORT).show() },
+			onClick = onPlay,
+			onLongClick = onDetails,
 			interactionSource = interactions,
 			shape = shape,
 			colors = ButtonDefaults.colors(containerColor = LumaFinPalette.Raised, focusedContainerColor = LumaFinPalette.Raised),
