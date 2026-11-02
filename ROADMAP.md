@@ -157,7 +157,9 @@ The owner decided on October 27 to skip a 1.1.3 release unless something urgent 
 
 ## 1.3: setup and personal touches
 
-Status: Planned. Milestone: [1.3](https://github.com/bagodees/LumaFin-AndroidTV/milestone/4).
+Status: In progress on the `lumafin-1.3` branch. Milestone: [1.3](https://github.com/bagodees/LumaFin-AndroidTV/milestone/4).
+
+Started November 2 with the owner's approval while 1.2.2 waits only on device tests. `lumafin-main` stays the 1.2.2 release line (fixes and test builds go there); 1.3 merges in after 1.2.2 ships.
 
 1. [ ] Guided first-run setup ([#88](https://github.com/bagodees/LumaFin-AndroidTV/issues/88))
 2. [ ] "Fits tonight": pick how much time you have ([#87](https://github.com/bagodees/LumaFin-AndroidTV/issues/87))
