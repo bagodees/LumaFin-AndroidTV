@@ -62,7 +62,7 @@ import org.jellyfin.androidtv.auth.repository.ServerRepository
 import org.jellyfin.androidtv.ui.base.JellyfinTheme
 import org.jellyfin.androidtv.ui.base.LumaFinPalette
 import org.jellyfin.androidtv.ui.base.Text
-import org.jellyfin.androidtv.ui.base.button.Button
+import org.jellyfin.androidtv.ui.setup.SetupButton
 import org.jellyfin.androidtv.ui.setup.FirstRunSetup
 import org.jellyfin.androidtv.ui.setup.SetupProblem
 import org.jellyfin.androidtv.ui.setup.SetupScreen
@@ -188,16 +188,16 @@ class UserLoginFragment : Fragment() {
 			Spacer(Modifier.height(18.dp))
 			Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
 				if (current == Method.QUICK_CONNECT) {
-					Button(onClick = { method.value = Method.PASSWORD }, modifier = Modifier.focusRequester(switchFocus)) {
+					SetupButton(onClick = { method.value = Method.PASSWORD }, modifier = Modifier.focusRequester(switchFocus)) {
 						Text(stringResource(R.string.first_run_use_password))
 					}
 				} else if (quickConnect != UnavailableQuickConnectState) {
-					Button(onClick = {
+					SetupButton(onClick = {
 						userLoginViewModel.clearLoginState()
 						method.value = Method.QUICK_CONNECT
 					}) { Text(stringResource(R.string.action_use_quickconnect)) }
 				}
-				Button(onClick = ::cancel) { Text(stringResource(R.string.btn_cancel)) }
+				SetupButton(onClick = ::cancel) { Text(stringResource(R.string.btn_cancel)) }
 			}
 			Spacer(Modifier.height(16.dp))
 			LoginStatus(loginState)
@@ -263,7 +263,7 @@ class UserLoginFragment : Fragment() {
 				onAction = ::submit,
 				onCreated = { passwordField = it },
 			)
-			Button(onClick = ::submit, enabled = !busy) { Text(stringResource(R.string.first_run_sign_in_action)) }
+			SetupButton(onClick = ::submit, enabled = !busy) { Text(stringResource(R.string.first_run_sign_in_action)) }
 			if (emptyName) SetupProblem(title = stringResource(R.string.login_username_field_empty), message = null)
 		}
 	}

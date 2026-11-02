@@ -54,7 +54,6 @@ import org.jellyfin.androidtv.preference.UserPreferences
 import org.jellyfin.androidtv.preference.constant.HomeStyle
 import org.jellyfin.androidtv.ui.base.LumaFinPalette
 import org.jellyfin.androidtv.ui.base.Text
-import org.jellyfin.androidtv.ui.base.button.Button
 import org.jellyfin.androidtv.ui.base.button.ButtonBase
 import org.jellyfin.androidtv.ui.base.button.ButtonDefaults
 import org.jellyfin.androidtv.ui.base.dialog.DialogBase
@@ -130,18 +129,18 @@ fun PersonalizeScreen(
 			}
 			Spacer(Modifier.height(18.dp))
 			Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-				Button(onClick = { autoplay = !autoplay }) {
+				SetupButton(onClick = { autoplay = !autoplay }) {
 					Text(stringResource(if (autoplay) R.string.first_run_autoplay_on else R.string.first_run_autoplay_off))
 				}
-				Button(onClick = { settings.showRoute(Routes.SETUP_SUBTITLES) }) {
+				SetupButton(onClick = { settings.showRoute(Routes.SETUP_SUBTITLES) }) {
 					Text(stringResource(R.string.first_run_subtitles))
 				}
 				Spacer(Modifier.weight(1f))
 				if (request.firstRun) {
-					Button(onClick = onSkip) { Text(stringResource(R.string.first_run_skip)) }
-					Button(onClick = onFinish) { Text(stringResource(R.string.first_run_finish)) }
+					SetupButton(onClick = onSkip) { Text(stringResource(R.string.first_run_skip)) }
+					SetupButton(onClick = onFinish) { Text(stringResource(R.string.first_run_finish)) }
 				} else {
-					Button(onClick = onFinish) { Text(stringResource(R.string.first_run_close)) }
+					SetupButton(onClick = onFinish) { Text(stringResource(R.string.first_run_close)) }
 				}
 			}
 		}

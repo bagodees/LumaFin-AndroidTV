@@ -52,7 +52,7 @@ import org.jellyfin.androidtv.ui.base.CircularProgressIndicator
 import org.jellyfin.androidtv.ui.base.JellyfinTheme
 import org.jellyfin.androidtv.ui.base.LumaFinPalette
 import org.jellyfin.androidtv.ui.base.Text
-import org.jellyfin.androidtv.ui.base.button.Button
+import org.jellyfin.androidtv.ui.setup.SetupButton
 import org.jellyfin.androidtv.ui.setup.FirstRunSetup
 import org.jellyfin.androidtv.ui.setup.SetupCard
 import org.jellyfin.androidtv.ui.setup.SetupError
@@ -171,8 +171,8 @@ class SelectServerFragment : Fragment() {
 			Spacer(Modifier.height(16.dp))
 			Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
 				val enterModifier = if (stored.isEmpty() && discovered.isEmpty()) Modifier.focusRequester(firstFocus) else Modifier
-				Button(onClick = ::openAddress, modifier = enterModifier) { Text(stringResource(R.string.connect_manually_by_address)) }
-				Button(onClick = { startupViewModel.loadDiscoveryServers() }, enabled = !discovering) {
+				SetupButton(onClick = ::openAddress, modifier = enterModifier) { Text(stringResource(R.string.connect_manually_by_address)) }
+				SetupButton(onClick = { startupViewModel.loadDiscoveryServers() }, enabled = !discovering) {
 					Text(stringResource(R.string.first_run_search_again))
 				}
 			}

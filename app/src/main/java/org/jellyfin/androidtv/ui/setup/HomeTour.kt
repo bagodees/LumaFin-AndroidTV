@@ -33,7 +33,6 @@ import org.jellyfin.androidtv.R
 import org.jellyfin.androidtv.preference.UserPreferences
 import org.jellyfin.androidtv.ui.base.LumaFinPalette
 import org.jellyfin.androidtv.ui.base.Text
-import org.jellyfin.androidtv.ui.base.button.Button
 import org.jellyfin.androidtv.ui.base.dialog.DialogBase
 import org.koin.compose.koinInject
 
@@ -78,10 +77,10 @@ fun HomeTour(onDone: () -> Unit) {
 			Text(stringResource(card.text), color = LumaFinPalette.SecondaryText, fontSize = 17.sp)
 			Spacer(Modifier.height(28.dp))
 			Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-				Button(onClick = { if (last) onDone() else index++ }, modifier = Modifier.focusRequester(nextFocus)) {
+				SetupButton(onClick = { if (last) onDone() else index++ }, modifier = Modifier.focusRequester(nextFocus)) {
 					Text(stringResource(if (last) R.string.first_run_tour_done else R.string.first_run_tour_next))
 				}
-				if (!last) Button(onClick = onDone) { Text(stringResource(R.string.first_run_close)) }
+				if (!last) SetupButton(onClick = onDone) { Text(stringResource(R.string.first_run_close)) }
 			}
 		}
 	}

@@ -13,6 +13,7 @@ import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -44,8 +45,11 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.widget.doAfterTextChanged
 import org.jellyfin.androidtv.R
 import org.jellyfin.androidtv.ui.base.CircularProgressIndicator
+import org.jellyfin.androidtv.ui.base.LocalTextStyle
 import org.jellyfin.androidtv.ui.base.LumaFinPalette
+import org.jellyfin.androidtv.ui.base.ProvideTextStyle
 import org.jellyfin.androidtv.ui.base.Text
+import org.jellyfin.androidtv.ui.base.button.Button
 import org.jellyfin.androidtv.ui.base.button.ButtonBase
 import org.jellyfin.androidtv.ui.base.button.ButtonDefaults
 import org.jellyfin.androidtv.ui.base.rememberAccessibilityOptions
@@ -100,6 +104,37 @@ fun SetupScreen(
 		}
 	}
 }
+
+/**
+ * The setup screens' button: white, larger, semi-bold text on a lighter navy, so labels read from the
+ * couch; navy text on cyan when focused.
+ */
+@Composable
+fun SetupButton(
+	onClick: () -> Unit,
+	modifier: Modifier = Modifier,
+	enabled: Boolean = true,
+	content: @Composable RowScope.() -> Unit,
+) {
+	Button(
+		onClick = onClick,
+		modifier = modifier,
+		enabled = enabled,
+		colors = ButtonDefaults.colors(
+			containerColor = SetupButtonColor,
+			contentColor = Color.White,
+			disabledContainerColor = SetupButtonColor.copy(alpha = 0.5f),
+			disabledContentColor = LumaFinPalette.SecondaryText,
+		),
+		contentPadding = PaddingValues(horizontal = 24.dp, vertical = 12.dp),
+	) {
+		ProvideTextStyle(LocalTextStyle.current.copy(fontSize = 18.sp, fontWeight = FontWeight.SemiBold)) {
+			content()
+		}
+	}
+}
+
+private val SetupButtonColor = Color(0xFF26395E)
 
 /** A focusable row card: a round badge, a name and a detail line, and an optional trailing status. */
 @Composable

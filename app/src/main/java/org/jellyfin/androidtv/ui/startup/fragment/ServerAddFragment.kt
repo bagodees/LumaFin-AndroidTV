@@ -35,7 +35,7 @@ import org.jellyfin.androidtv.auth.model.ConnectingState
 import org.jellyfin.androidtv.auth.model.UnableToConnectState
 import org.jellyfin.androidtv.ui.base.JellyfinTheme
 import org.jellyfin.androidtv.ui.base.Text
-import org.jellyfin.androidtv.ui.base.button.Button
+import org.jellyfin.androidtv.ui.setup.SetupButton
 import org.jellyfin.androidtv.ui.setup.FirstRunSetup
 import org.jellyfin.androidtv.ui.setup.SetupProblem
 import org.jellyfin.androidtv.ui.setup.SetupScreen
@@ -125,8 +125,8 @@ class ServerAddFragment : Fragment() {
 			)
 			Spacer(Modifier.height(16.dp))
 			Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-				Button(onClick = ::submit, enabled = !connecting) { Text(stringResource(R.string.action_connect)) }
-				Button(onClick = { parentFragmentManager.popBackStack() }) { Text(stringResource(R.string.btn_cancel)) }
+				SetupButton(onClick = ::submit, enabled = !connecting) { Text(stringResource(R.string.action_connect)) }
+				SetupButton(onClick = { parentFragmentManager.popBackStack() }) { Text(stringResource(R.string.btn_cancel)) }
 			}
 			Spacer(Modifier.height(20.dp))
 			when (val current = state) {
