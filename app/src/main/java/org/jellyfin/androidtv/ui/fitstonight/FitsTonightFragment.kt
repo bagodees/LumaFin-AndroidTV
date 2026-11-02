@@ -93,10 +93,23 @@ class FitsTonightFragment : Fragment() {
 	private val playbackHelper: PlaybackHelper by inject()
 	private val navigationRepository: NavigationRepository by inject()
 
+	// The card focused last, so coming back from playback or details returns to it
+	private var lastFocused: FocusRequester? = null
+
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
 		// Same readability gradient as Home, libraries and search over the backdrop
 		view.setBackgroundResource(R.drawable.details_readability_gradient)
+		// Coming back, this view gets focus again and Compose would pick the side menu item nearest to
+		// where the card was; move it back to the card instead
+		view.viewTreeObserver.addOnGlobalFocusChangeListener { old, new ->
+			if (old == null && new != null && view.findFocus() === new) view.post { lastFocused?.let { runCatching { it.requestFocus() } } }
+		}
+	}
+
+	override fun onDestroyView() {
+		super.onDestroyView()
+		lastFocused = null
 	}
 
 	override fun onCreateView(inflater: android.view.LayoutInflater, container: android.view.ViewGroup?, savedInstanceState: Bundle?) = content {
@@ -166,7 +179,10 @@ class FitsTonightFragment : Fragment() {
 										FitsCard(item, pick, now, api,
 											onPlay = { play(pick, loaded?.items.orEmpty()) },
 											onDetails = { navigationRepository.navigate(Destinations.itemDetails(item.id)) },
-											onFocused = { scope.launch { listState.animateScrollToItem(groupIndex) } })
+											onFocused = { focusRequester ->
+												lastFocused = focusRequester
+												scope.launch { listState.animateScrollToItem(groupIndex) }
+											})
 									}
 								}
 							}
@@ -248,13 +264,14 @@ private fun FitsCard(
 	api: ApiClient,
 	onPlay: () -> Unit,
 	onDetails: () -> Unit,
-	onFocused: () -> Unit,
+	onFocused: (FocusRequester) -> Unit,
 ) {
 	val interactions = remember { MutableInteractionSource() }
 	val focused by interactions.collectIsFocusedAsState()
+	val focusRequester = remember { FocusRequester() }
 	val accessibility = rememberAccessibilityOptions()
 	val scale by animateFloatAsState(if (focused) 1.05f else 1f)
-	LaunchedEffect(focused) { if (focused) onFocused() }
+	LaunchedEffect(focused) { if (focused) onFocused(focusRequester) }
 	val shape = RoundedCornerShape(10.dp)
 	val episode = item.type == BaseItemKind.EPISODE
 	val image = remember(item.id) {
@@ -280,7 +297,7 @@ private fun FitsCard(
 			interactionSource = interactions,
 			shape = shape,
 			colors = ButtonDefaults.colors(containerColor = LumaFinPalette.Raised, focusedContainerColor = LumaFinPalette.Raised),
-			modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).graphicsLayer { scaleX = scale; scaleY = scale }
+			modifier = Modifier.focusRequester(focusRequester).fillMaxWidth().aspectRatio(16f / 9f).graphicsLayer { scaleX = scale; scaleY = scale }
 				.border(3.dp, if (!focused) Color.Transparent else if (accessibility.strongFocus) Color.White else LumaFinPalette.Cyan, shape),
 		) {
 			Box(Modifier.fillMaxSize().clip(shape)) {
