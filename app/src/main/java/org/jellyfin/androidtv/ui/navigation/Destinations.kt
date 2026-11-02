@@ -41,6 +41,7 @@ object Destinations {
 	fun search(query: String? = null) = fragmentDestination<SearchFragment> {
 		putString(SearchFragment.EXTRA_QUERY, query)
 	}
+	val fitsTonight = fragmentDestination<org.jellyfin.androidtv.ui.fitstonight.FitsTonightFragment>()
 
 	// Browsing
 	// TODO only pass item id instead of complete JSON to browsing destinations

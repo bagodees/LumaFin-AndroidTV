@@ -319,6 +319,10 @@ fun MainSideRail(
 		RailItem(R.drawable.ic_search, stringResource(R.string.lbl_search), expanded, active = active == MainToolbarActiveButton.Search, modifier = item(MainToolbarActiveButton.Search)) {
 			if (!onActiveScreen || active != MainToolbarActiveButton.Search) navigationRepository.navigate(Destinations.search())
 		}
+		RailItem(R.drawable.ic_time, stringResource(R.string.fits_tonight), expanded, active = active == MainToolbarActiveButton.FitsTonight,
+			modifier = item(MainToolbarActiveButton.FitsTonight)) {
+			if (!onActiveScreen || active != MainToolbarActiveButton.FitsTonight) navigationRepository.navigate(Destinations.fitsTonight)
+		}
 		for (entry in shownLibraries) {
 			RailItem(libraryIcon(entry.collectionType), entry.name.orEmpty(), expanded, active = entry == activeLibrary, modifier = item(entry.id)) {
 				// Already on this library's own screen

@@ -48,6 +48,7 @@ enum class MainToolbarActiveButton {
 	Home,
 	Libraries,
 	Search,
+	FitsTonight,
 
 	None,
 }

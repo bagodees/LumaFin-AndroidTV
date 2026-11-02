@@ -126,6 +126,7 @@ fun HomeTopBar(
 			navigationRepository.navigate(Destinations.libraries)
 		}
 		Spacer(Modifier.weight(1f))
+		TopBarIcon(R.drawable.ic_time, stringResource(R.string.fits_tonight), toContent) { navigationRepository.navigate(Destinations.fitsTonight) }
 		TopBarIcon(R.drawable.ic_search, stringResource(R.string.lbl_search), toContent) { navigationRepository.navigate(Destinations.search()) }
 		TopBarIcon(R.drawable.ic_settings, stringResource(R.string.settings), toContent) { settingsViewModel.show() }
 		ButtonBase(

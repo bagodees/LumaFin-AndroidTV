@@ -114,6 +114,9 @@ class UserPreferences(context: Context, storage: SharedPreferences = PreferenceM
 	companion object {
 		val setupGuideSeen = booleanPreference("setup_guide_seen_v1", false)
 		val setupTourSeen = booleanPreference("setup_tour_seen_v1", false)
+		/** "Fits tonight": the time chosen, in minutes, or -1 for "Until" a clock time (minutes after midnight). */
+		val fitsTonightMinutes = intPreference("fits_tonight_minutes", 60)
+		val fitsTonightUntil = intPreference("fits_tonight_until", 23 * 60)
 		val cardLongPressAction = enumPreference("card_long_press_action", org.jellyfin.androidtv.preference.constant.CardLongPressAction.MENU)
 		/* Display */
 		/**
