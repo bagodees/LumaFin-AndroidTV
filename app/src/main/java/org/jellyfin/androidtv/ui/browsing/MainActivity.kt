@@ -94,6 +94,7 @@ class MainActivity : FragmentActivity() {
 					)
 					InAppScreensaver()
 					MainActivitySettings()
+					org.jellyfin.androidtv.ui.setup.FirstRunSetupHost()
 				}
 			}
 		}

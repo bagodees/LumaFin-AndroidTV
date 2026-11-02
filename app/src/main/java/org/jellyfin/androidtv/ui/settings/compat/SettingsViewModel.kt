@@ -7,16 +7,17 @@ import kotlinx.coroutines.flow.asStateFlow
 class SettingsViewModel : ViewModel() {
 	private val _visible = MutableStateFlow(false)
 	val visible get() = _visible.asStateFlow()
-	var openSetupGuide = false
+	/** A settings screen to open instead of the usual Home settings, for the next show. */
+	var openRoute: String? = null
 		private set
 
 	fun show() {
-		openSetupGuide = false
+		openRoute = null
 		_visible.value = true
 	}
 
-	fun showSetupGuide() {
-		openSetupGuide = true
+	fun showRoute(route: String) {
+		openRoute = route
 		_visible.value = true
 	}
 

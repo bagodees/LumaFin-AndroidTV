@@ -19,6 +19,7 @@ import androidx.fragment.app.replace
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.launch
 import org.jellyfin.androidtv.R
@@ -44,6 +45,8 @@ import org.jellyfin.androidtv.ui.startup.StartupViewModel
 import org.jellyfin.androidtv.util.MarkdownRenderer
 import org.jellyfin.androidtv.util.createBundle
 import org.jellyfin.sdk.model.serializer.toUUIDOrNull
+import org.jellyfin.androidtv.ui.setup.FirstRunSetup
+import org.jellyfin.androidtv.ui.setup.directSignIn
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
 
@@ -57,6 +60,9 @@ class ServerFragment : Fragment() {
 	private val serverUserRepository: ServerUserRepository by inject()
 	private val sessionRepository: SessionRepository by inject()
 	private val markdownRenderer: MarkdownRenderer by inject()
+	private val firstRunSetup: FirstRunSetup by inject()
+	// Only skip "Who's watching?" once; Back from sign-in shows it
+	private var skippedToSignIn = false
 	private var authenticationJob: Job? = null
 	private var authenticating by mutableStateOf(false)
 	private var selectedServer by mutableStateOf<Server?>(null)
@@ -87,6 +93,7 @@ class ServerFragment : Fragment() {
 						embedded = true,
 						busyOverride = authenticating,
 						notice = serverNotice(currentServer),
+						stepLabel = firstRunSetup.stepLabel(requireContext(), FirstRunSetup.STEP_USER),
 					)
 				}
 			}
@@ -104,6 +111,15 @@ class ServerFragment : Fragment() {
 		startupViewModel.loadUsers(server)
 		viewLifecycleOwner.lifecycleScope.launch {
 			if (startupViewModel.updateServer(server)) selectedServer = startupViewModel.getServer(server.id) ?: server
+		}
+		if (firstRunSetup.guided && !skippedToSignIn) viewLifecycleOwner.lifecycleScope.launch {
+			startupViewModel.usersLoadedFor.first { it == server.id }
+			val stored = serverUserRepository.getStoredServerUsers(server)
+			val storedIds = stored.map { it.id }.toSet()
+			val public = startupViewModel.users.value.filter { it.serverId == server.id && it.id !in storedIds }
+			val direct = directSignIn(stored, public) ?: return@launch
+			skippedToSignIn = true
+			openLogin(server, direct.username)
 		}
 		val failedTarget = sessionRepository.lastSwitchTarget
 		if (sessionRepository.currentSession.value == null && failedTarget?.serverId == server.id) {

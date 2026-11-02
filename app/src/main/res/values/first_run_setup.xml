@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="first_run_step">Step %1$d of %2$d</string>
+
+    <!-- Step 1: find your server -->
+    <string name="first_run_searching">Looking for servers on this network…</string>
+    <string name="first_run_none_found">No servers found on this network. Your server may be on another network, or it may not answer searches. Enter its address instead, or search again.</string>
+    <string name="first_run_search_again">Search again</string>
+    <string name="first_run_addresses_tried">Addresses tried: %1$s</string>
+
+    <string name="first_run_find_title">Find your server</string>
+    <string name="first_run_find_caption">Choose your Jellyfin server, or enter its address.</string>
+    <string name="first_run_on_network">On this network</string>
+    <string name="first_run_connect_failed">Couldn’t connect</string>
+    <string name="first_run_address_caption">Use the address you open Jellyfin with, such as 192.168.1.20:8096 or jellyfin.example.com.</string>
+    <string name="first_run_address_hint">Server address</string>
+
+    <!-- Step 3: sign in -->
+    <string name="first_run_sign_in_title">Sign in</string>
+    <string name="first_run_sign_in_to">to %1$s</string>
+    <string name="first_run_sign_in_as">as %1$s on %2$s</string>
+    <string name="first_run_qc_code_label">Your Quick Connect code</string>
+    <string name="first_run_qc_loading">Getting a code…</string>
+    <string name="first_run_qc_help">On your phone or computer, open Jellyfin, choose your profile, then Quick Connect, and enter this code.</string>
+    <string name="first_run_qc_waiting">Waiting for approval…</string>
+    <string name="first_run_use_password">Use a password instead</string>
+    <string name="first_run_username_hint">Username</string>
+    <string name="first_run_password_hint">Password</string>
+    <string name="first_run_sign_in_action">Sign in</string>
+
+    <!-- Step 4: make it yours -->
+    <string name="first_run_personalize_title">Make it yours</string>
+    <string name="first_run_personalize_intro">Optional. You can change all of this later in Settings.</string>
+    <string name="first_run_home_style">Home style</string>
+    <string name="first_run_selected">Selected</string>
+    <string name="first_run_autoplay_on">Autoplay next episode: On</string>
+    <string name="first_run_autoplay_off">Autoplay next episode: Off</string>
+    <string name="first_run_subtitles">Subtitle language and look</string>
+    <string name="first_run_skip">Skip</string>
+    <string name="first_run_finish">Finish</string>
+    <string name="first_run_close">Close</string>
+
+    <!-- Home tour -->
+    <string name="first_run_tour_progress">%1$d of %2$d</string>
+    <string name="first_run_tour_home_title">Make Home your own</string>
+    <string name="first_run_tour_home_text">In Settings, under Home, pick a layout preset, choose which rows show and put them in your order.</string>
+    <string name="first_run_tour_settings_title">Settings are always close</string>
+    <string name="first_run_tour_settings_text">Open Settings from the gear at the bottom of the side menu, or at the top right with the top bar style.</string>
+    <string name="first_run_tour_menu_title">Hold OK for more</string>
+    <string name="first_run_tour_menu_text">Press and hold OK, or press Menu, on a title for more choices, like marking it watched or adding it to your favorites.</string>
+    <string name="first_run_tour_next">Next</string>
+    <string name="first_run_tour_done">Start watching</string>
+</resources>

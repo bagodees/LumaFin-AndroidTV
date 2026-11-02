@@ -33,6 +33,11 @@ class StartupViewModel(
 
 	private val _users = MutableStateFlow<List<User>>(emptyList())
 	val users = _users.asStateFlow()
+	private val _usersLoadedFor = MutableStateFlow<UUID?>(null)
+	/** The server whose users (saved and public) have finished loading. */
+	val usersLoadedFor = _usersLoadedFor.asStateFlow()
+	private val _discovering = MutableStateFlow(false)
+	val discovering = _discovering.asStateFlow()
 	private var usersJob: Job? = null
 	private var usersGeneration = 0
 
@@ -52,6 +57,7 @@ class StartupViewModel(
 	fun loadUsers(server: Server) {
 		val generation = ++usersGeneration
 		usersJob?.cancel()
+		_usersLoadedFor.value = null
 		usersJob = viewModelScope.launch {
 			val storedUsers = serverUserRepository.getStoredServerUsers(server)
 			_users.value = storedUsers.sortedWith(userComparator)
@@ -61,6 +67,7 @@ class StartupViewModel(
 				.filterNot { it.id in storedUserIds }
 			if (generation != usersGeneration) return@launch
 			_users.value = (storedUsers + publicUsers).sortedWith(userComparator)
+			_usersLoadedFor.value = server.id
 		}
 	}
 
@@ -80,9 +87,15 @@ class StartupViewModel(
 		// Only run one discovery process at a time
 		if (discoveryMutex.isLocked) return
 
+		// Set before the search starts, so "none found" never flashes while it begins
+		_discovering.value = true
 		viewModelScope.launch(Dispatchers.IO) {
 			discoveryMutex.withLock {
-				serverRepository.loadDiscoveryServers()
+				try {
+					serverRepository.loadDiscoveryServers()
+				} finally {
+					_discovering.value = false
+				}
 			}
 		}
 	}

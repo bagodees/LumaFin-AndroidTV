@@ -156,6 +156,7 @@ fun QuickUserSwitcher(
 	embedded: Boolean = false,
 	busyOverride: Boolean = false,
 	notice: String? = null,
+	stepLabel: String? = null,
 ) {
 	val sessions = koinInject<SessionRepository>()
 	val servers = koinInject<ServerRepository>()
@@ -196,17 +197,22 @@ fun QuickUserSwitcher(
 	}
 	val content: @Composable () -> Unit = {
 		Column(
-			modifier = Modifier.fillMaxSize().background(LumaFinPalette.Background).padding(vertical = 32.dp),
+			// The setup step label needs room; tighten the spacing so the buttons stay on screen
+			modifier = Modifier.fillMaxSize().background(LumaFinPalette.Background).padding(vertical = if (stepLabel != null) 20.dp else 32.dp),
 			horizontalAlignment = Alignment.CenterHorizontally,
 			verticalArrangement = Arrangement.Center,
 		) {
 			Image(androidx.compose.ui.res.painterResource(R.drawable.app_logo), contentDescription = null,
 				modifier = Modifier.height(44.dp))
-			Spacer(Modifier.height(24.dp))
+			Spacer(Modifier.height(if (stepLabel != null) 14.dp else 24.dp))
+			if (stepLabel != null) {
+				Text(stepLabel, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = LumaFinPalette.Cyan)
+				Spacer(Modifier.height(4.dp))
+			}
 			Text(stringResource(R.string.user_switch_heading), fontSize = 32.sp, fontWeight = FontWeight.Bold, color = Color.White)
 			Spacer(Modifier.height(8.dp))
 			Text(server?.name.orEmpty(), fontSize = 14.sp, color = LumaFinPalette.Muted)
-			Spacer(Modifier.height(20.dp))
+			Spacer(Modifier.height(if (stepLabel != null) 10.dp else 20.dp))
 			if (failure == null) LazyRow(
 				modifier = Modifier.fillMaxWidth().focusRequester(retryFocus).focusGroup(),
 				contentPadding = PaddingValues(horizontal = 48.dp, vertical = 12.dp),
@@ -246,7 +252,7 @@ fun QuickUserSwitcher(
 				Text(stringResource(failure!!.message), color = LumaFinPalette.SecondaryText, fontSize = 16.sp, textAlign = TextAlign.Center)
 				Text(stringResource(R.string.connection_account_preserved), color = LumaFinPalette.SecondaryText, fontSize = 14.sp)
 			}
-			Box(Modifier.height(54.dp).fillMaxWidth().padding(horizontal = 48.dp), contentAlignment = Alignment.Center) {
+			Box(Modifier.height(if (stepLabel != null && notice == null && !busy) 24.dp else 54.dp).fillMaxWidth().padding(horizontal = 48.dp), contentAlignment = Alignment.Center) {
 				if (notice != null && !busy) Text(notice, color = LumaFinPalette.SecondaryText, fontSize = 13.sp, textAlign = TextAlign.Center)
 				else if (busy) Text(
 					stringResource(when (result) {

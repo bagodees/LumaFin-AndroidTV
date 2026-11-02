@@ -20,4 +20,9 @@ class ServerAddViewModel(
 			_state.value = state
 		}.launchIn(viewModelScope)
 	}
+
+	/** Forget a finished connection, so coming back to this screen doesn't open the server again. */
+	fun clearState() {
+		_state.value = null
+	}
 }

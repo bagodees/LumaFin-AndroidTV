@@ -54,6 +54,7 @@ class HomeFragment : Fragment() {
 	private val serverRepository by inject<ServerRepository>()
 	private val notificationRepository by inject<NotificationsRepository>()
 	private val userPreferences by inject<UserPreferences>()
+	private val firstRunSetup by inject<org.jellyfin.androidtv.ui.setup.FirstRunSetup>()
 	private val resumeCount = MutableStateFlow(0)
 
 	override fun onCreateView(
@@ -82,8 +83,10 @@ class HomeFragment : Fragment() {
 		// HomeRowsFragment never receives an onResume() call when it closes. Reload manually instead.
 		val settingsViewModel = koinActivityViewModel<SettingsViewModel>()
 		val settingsVisible by settingsViewModel.visible.collectAsState()
-		LaunchedEffect(settingsVisible) {
-			if (!settingsVisible) {
+		// "Make it yours" can change the Home style the same way
+		val personalizing by firstRunSetup.personalize.collectAsState()
+		LaunchedEffect(settingsVisible, personalizing) {
+			if (!settingsVisible && personalizing == null) {
 				newHome = userPreferences[UserPreferences.newHomeEnabled]
 				homeStyle = userPreferences[UserPreferences.homeStyle]
 				rowsSupportFragment.value?.reloadHomeRowsIfSectionsChanged()

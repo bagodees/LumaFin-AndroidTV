@@ -162,6 +162,7 @@ Status: In progress on the `lumafin-1.3` branch. Milestone: [1.3](https://github
 Started November 2 with the owner's approval while 1.2.2 waits only on device tests. `lumafin-main` stays the 1.2.2 release line (fixes and test builds go there); 1.3 merges in after 1.2.2 ships.
 
 1. [ ] Guided first-run setup ([#88](https://github.com/bagodees/LumaFin-AndroidTV/issues/88))
+   - Built November 2, waiting for the owner's review: four steps with "Step N of 4" (find your server, Who's watching?, sign in, Make it yours) on a fresh install only. All setup screens rebuilt in the LumaFin style. Connection problems are explained in plain words on the screen. A server that shows one user or none goes straight to the Quick Connect code. Make it yours previews the Home styles with the viewer's own artwork and is followed by a 3-card Home tour. Checked on the TV emulator; "Who's watching?" with the step label wasn't reachable on the owner's server, which hides its users
 2. [ ] "Fits tonight": pick how much time you have ([#87](https://github.com/bagodees/LumaFin-AndroidTV/issues/87))
 3. [ ] Accent color themes ([#90](https://github.com/bagodees/LumaFin-AndroidTV/issues/90))
 4. [ ] PIN lock for switching users ([#98](https://github.com/bagodees/LumaFin-AndroidTV/issues/98))

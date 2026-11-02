@@ -39,6 +39,8 @@ import org.jellyfin.androidtv.ui.itemhandling.ItemLauncher
 import org.jellyfin.androidtv.ui.navigation.Destinations
 import org.jellyfin.androidtv.ui.navigation.NavigationRepository
 import org.jellyfin.androidtv.ui.playback.MediaManager
+import org.jellyfin.androidtv.ui.setup.FirstRunSetup
+import org.jellyfin.androidtv.ui.setup.shouldStartGuidedSetup
 import org.jellyfin.androidtv.ui.startup.fragment.SelectServerFragment
 import org.jellyfin.androidtv.ui.startup.fragment.ServerFragment
 import org.jellyfin.androidtv.ui.startup.fragment.UserLoginFragment
@@ -82,6 +84,7 @@ open class StartupActivity : FragmentActivity() {
 	private val itemLauncher: ItemLauncher by inject()
 	private val workManager: WorkManager by inject()
 	private val socketListener: SocketHandler by inject()
+	private val firstRunSetup: FirstRunSetup by inject()
 
 	private lateinit var binding: ActivityStartupBinding
 
@@ -132,6 +135,7 @@ open class StartupActivity : FragmentActivity() {
 			if (retainCurrentAccount && session == retainedSession) {
 				// Browsing accounts is reversible. Do not end the active session or
 				// redirect home until a different account has actually authenticated.
+				firstRunSetup.guided = false
 				if (supportFragmentManager.findFragmentById(R.id.content_view) == null) {
 					val server = if (intent.getBooleanExtra(EXTRA_SELECT_SERVER, false)) null
 						else startupViewModel.getLastServer(intent.getStringExtra(EXTRA_SERVER_ID)?.toUUIDOrNull())
@@ -162,6 +166,11 @@ open class StartupActivity : FragmentActivity() {
 
 				val server = if (intent.getBooleanExtra(EXTRA_SELECT_SERVER, false)) null
 					else startupViewModel.getLastServer(sessionRepository.lastSwitchTarget?.serverId)
+				firstRunSetup.guided = shouldStartGuidedSetup(
+					hasSession = false,
+					storedServerCount = startupViewModel.storedServers.value.size,
+					addingAccount = retainCurrentAccount,
+				)
 				if (server != null) showServer(server.id)
 				else showServerSelection()
 			}

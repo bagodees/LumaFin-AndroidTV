@@ -163,7 +163,7 @@ object Routes {
 
 val routes = mapOf<String, RouteComposable>(
 	Routes.REMOTE_SHORTCUTS to { org.jellyfin.androidtv.ui.settings.screen.customization.SettingsRemoteShortcutsScreen() },
-	Routes.SETUP_GUIDE to { context -> org.jellyfin.androidtv.ui.settings.screen.SettingsSetupGuideScreen(context.parameters["firstRun"] == "true") },
+	Routes.SETUP_GUIDE to { org.jellyfin.androidtv.ui.settings.screen.SettingsSetupGuideScreen() },
 	Routes.SETUP_SUBTITLES to { org.jellyfin.androidtv.ui.settings.screen.SettingsSetupSubtitlesScreen() },
 	Routes.HELP to { SettingsHelpScreen() },
 	Routes.STREAMING_SPEED to { org.jellyfin.androidtv.ui.settings.screen.SettingsStreamingSpeedScreen() },
