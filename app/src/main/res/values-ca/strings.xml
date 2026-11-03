@@ -264,13 +264,10 @@
     <string name="grid_direction_horizontal">Horitzontal</string>
     <string name="grid_direction">Direcció de la graella</string>
     <string name="pref_device_model">Model de dispositiu</string>
-    <string name="pref_app_theme">Tema de l\'aplicació</string>
     <string name="watch_now">Mostra-ho ara</string>
     <string name="pref_next_up_timeout_title">Duració del temporitzador del següent</string>
     <string name="pref_next_up_timeout_summary">Temps d\'espera abans de reproduir l\'element següent</string>
     <string name="pref_about_title">Quant a</string>
-    <string name="pref_theme_emerald">Esmeralda clàssica</string>
-    <string name="pref_theme_dark">Fosc (Per defecte)</string>
     <string name="lbl_my_media">El meu contingut multimèdia</string>
     <string name="lbl_image_size">Mida de la imatge</string>
     <string name="server_issue_ssl_handshake">Ha fallat l\'emparellament SSL</string>
@@ -338,7 +335,6 @@
     <string name="saved_servers">Servidors desats</string>
     <string name="press_to_close">Pitgeu per a tancar</string>
     <string name="no_network_permissions">Jellyfin requereix permisos per a funcionar</string>
-    <string name="pref_theme_muted_purple">Morat silenciat</string>
     <string name="lbl_switch_user">Canvia de compte</string>
     <string name="user_picker_last_user_summary">Fes servir l\'últim compte actiu</string>
     <string name="user_picker_last_user_title">Més utilitzats recentment</string>

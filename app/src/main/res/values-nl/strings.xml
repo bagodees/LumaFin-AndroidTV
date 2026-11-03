@@ -221,10 +221,7 @@
     <string name="watch_now">Nu kijken</string>
     <string name="pref_next_up_timeout_summary">Hoe lang te wachten voordat het volgende item wordt afgespeeld</string>
     <string name="pref_about_title">Over</string>
-    <string name="pref_app_theme">App-thema</string>
     <string name="pref_next_up_timeout_title">Tijdsduur timer \'Volgende\'</string>
-    <string name="pref_theme_emerald">Klassiek smaragd</string>
-    <string name="pref_theme_dark">Donker (standaard)</string>
     <string name="grid_direction_vertical">Verticaal</string>
     <string name="grid_direction_horizontal">Horizontaal</string>
     <string name="grid_direction">Rasterrichting</string>
@@ -307,7 +304,6 @@
     <string name="lbl_sign_out_content">De volgende keer is aanmelden vereist</string>
     <string name="no_network_permissions">Jellyfin heeft netwerktoestemming nodig om te functioneren</string>
     <string name="lbl_switch_user">Account wisselen</string>
-    <string name="pref_theme_muted_purple">Muted purple</string>
     <string name="lbl_hide_unwatched_count">Als het item is gekeken</string>
     <string name="pref_watched_indicator">Gekeken-vinkjes tonen</string>
     <string name="press_to_close">Druk om te sluiten</string>

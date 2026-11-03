@@ -206,13 +206,10 @@
     <string name="lbl_favorite">Favorito</string>
     <string name="pref_authentication_cat">Autenticación</string>
     <string name="loading">Cargando…</string>
-    <string name="pref_app_theme">Tema de la aplicación</string>
     <string name="watch_now">Ver ahora</string>
     <string name="pref_next_up_timeout_title">Duración del temporizador de «A continuación»</string>
     <string name="pref_next_up_timeout_summary">Cuánto tiempo hay que esperar antes de reproducir el siguiente elemento</string>
     <string name="pref_about_title">Acerca de</string>
-    <string name="pref_theme_emerald">Esmeralda clásico</string>
-    <string name="pref_theme_dark">Oscuro (Por defecto)</string>
     <string name="lbl_my_media">Mis medios</string>
     <string name="lbl_image_size">Tamaño de imagen</string>
     <string name="lbl_image_type">Tipo de imagen</string>
@@ -288,7 +285,6 @@
     <string name="lbl_always">Siempre</string>
     <string name="pref_clock_display">Mostrar reloj</string>
     <string name="no_network_permissions">Jellyfin requiere permisos de acceso a red para funcionar</string>
-    <string name="pref_theme_muted_purple">Púrpura silencioso</string>
     <string name="lbl_switch_user">Cambiar de cuenta</string>
     <string name="user_picker_last_user_summary">Utilizar la última cuenta activa</string>
     <string name="user_picker_last_user_title">Utilizado recientemente</string>

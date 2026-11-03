@@ -19,7 +19,7 @@ object SettingsValueLabels {
 		"home_latest_movies_limit" to R.string.backup_latest_movies, "home_latest_shows_limit" to R.string.backup_latest_shows,
 		"home_recently_added_movies_limit" to R.string.backup_recent_movies, "home_recently_added_shows_limit" to R.string.backup_recent_shows,
 		"home_latest_movies_hide_watched" to R.string.backup_hide_latest, "home_recently_added_movies_hide_watched" to R.string.backup_hide_recent,
-		"app_theme" to R.string.pref_app_theme, "backdrop_behavior" to R.string.lbl_show_backdrop,
+		"app_theme" to R.string.pref_accent_color, "backdrop_behavior" to R.string.lbl_show_backdrop,
 		"media_card_size" to R.string.media_card_size, "home_style" to R.string.home_style, "card_shape_continue_watching" to R.string.card_shape_continue_watching, "card_shape_home_rows" to R.string.card_shape_home_rows, "card_shape_libraries" to R.string.card_shape_libraries, "pref_clock_behavior" to R.string.pref_clock_display,
 		"pref_watched_indicator_behavior" to R.string.pref_watched_indicator, "reduced_motion" to R.string.reduced_motion,
 		"hide_unwatched_episode_artwork" to R.string.hide_unwatched_episode_artwork,

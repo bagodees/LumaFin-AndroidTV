@@ -1,5 +1,6 @@
 package org.jellyfin.androidtv.ui.itemdetail
 
+import org.jellyfin.androidtv.ui.base.LumaFinPalette
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -101,7 +102,7 @@ private class TabView(context: Context) : AppCompatTextView(context) {
 			cornerRadius = 18.dp(context).toFloat()
 			if (border != null) setStroke((if (strong) 3 else 2).dp(context), border)
 		}
-		val focusBorder = if (strong) Color.WHITE else color(R.color.lumafin_cyan)
+		val focusBorder = if (strong) Color.WHITE else LumaFinPalette.accentArgb
 		// The picked season is a light pill; focus adds the usual outline
 		background = StateListDrawable().apply {
 			addState(intArrayOf(android.R.attr.state_focused, android.R.attr.state_checked), pill(color(R.color.lumafin_text), focusBorder))

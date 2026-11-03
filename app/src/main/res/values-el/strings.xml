@@ -168,7 +168,6 @@
     <string name="pref_next_up_timeout_title">Χρόνος πριν την έναρξη αναπαραγωγής του επομένου</string>
     <string name="pref_next_up_timeout_summary">Χρόνος αναμονής πριν την αναπαραγωγή του επόμενου στοιχείου</string>
     <string name="pref_about_title">Περί</string>
-    <string name="pref_theme_dark">Σκοτεινό (Προεπιλογή)</string>
     <string name="lbl_my_media">Τα πολυμέσα μου</string>
     <string name="lbl_unwatched">Δεν προβλήθηκε</string>
     <string name="lbl_song_title">Τίτλος τραγουδιού</string>
@@ -220,7 +219,6 @@
     <string name="lbl_always">Πάντα</string>
     <string name="pref_clock_display">Δείξε το ρολόι</string>
     <string name="lbl_sign_in">Παρακαλώ συνδεθείτε</string>
-    <string name="pref_theme_emerald">Κλασσικό σμαραγδί</string>
     <string name="lbl_image_size">Μέγεθος εικόνας</string>
     <string name="lbl_image_type">Τύπος εικόνας</string>
     <string name="lbl_start_favorites">Βάλε τα αγαπημένα στην αρχή</string>
@@ -369,7 +367,6 @@
     <string name="episode_missing_message">Αυτό το επεισόδιο λείπει από τη βιβλιοθήκη σας. Θέλετε να το προσπεράσετε και να συνεχίσετε στο επόμενο;</string>
     <string name="episode_missing">Λείπει επεισόδιο</string>
     <string name="bitrate_mbit">%1$,.0f Mbit/s</string>
-    <string name="pref_app_theme">Θέμα Εφαρμογής</string>
     <string name="pref_next_up_timeout_disabled">∞</string>
     <string name="lbl_playback_speed">Ταχύτητα αναπαραγωγής</string>
     <string name="lbl_fit">Κανονικό</string>
@@ -406,7 +403,6 @@
     <string name="image_type_poster">Aφίσα</string>
     <string name="watch_count_overflow">99+</string>
     <string name="lbl_quality_profile">Προφίλ ποιότητας</string>
-    <string name="pref_theme_muted_purple">Μουντό μωβ</string>
     <string name="pref_video">Βίντεο</string>
     <string name="server_unsupported_notification">Αυτός ο διακομιστής χρησιμοποιεί την έκδοση Jellyfin %1$s, η οποία δεν υποστηρίζεται. Παρακαλούμε ενημερώστε σε Jellyfin %2$s ή νεότερη για να συνεχίσετε να χρησιμοποιείτε την εφαρμογή.</string>
     <string name="pref_customization">Προσαρμογή</string>

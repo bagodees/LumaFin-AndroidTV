@@ -145,7 +145,7 @@ class SelectServerFragment : Fragment() {
 				item {
 					Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
 						SectionHeading(stringResource(R.string.first_run_on_network), Modifier.weight(1f))
-						if (discovering) CircularProgressIndicator(modifier = Modifier.size(16.dp), color = LumaFinPalette.Cyan)
+						if (discovering) CircularProgressIndicator(modifier = Modifier.size(16.dp), color = LumaFinPalette.Accent)
 					}
 				}
 				if (discovered.isEmpty()) item {
@@ -159,7 +159,7 @@ class SelectServerFragment : Fragment() {
 						onClick = { connectDiscovered(server) },
 						modifier = if (stored.isEmpty() && server == discovered.first()) Modifier.focusRequester(firstFocus) else Modifier,
 						trailing = when (state) {
-							is ConnectingState -> ({ CircularProgressIndicator(modifier = Modifier.size(20.dp), color = LumaFinPalette.Cyan) })
+							is ConnectingState -> ({ CircularProgressIndicator(modifier = Modifier.size(20.dp), color = LumaFinPalette.Accent) })
 							is UnableToConnectState -> ({
 								Text(stringResource(R.string.first_run_connect_failed), color = SetupError, fontSize = 13.sp)
 							})

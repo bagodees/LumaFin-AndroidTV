@@ -174,13 +174,10 @@
     <string name="grid_direction_horizontal">Vodoravno</string>
     <string name="grid_direction">Detekcija mreže</string>
     <string name="pref_device_model">Model uređaja</string>
-    <string name="pref_app_theme">Tema aplikacije</string>
     <string name="watch_now">Gledaj sada</string>
     <string name="pref_next_up_timeout_title">Trajanje brojača do reprodukcije iduće stavke</string>
     <string name="pref_next_up_timeout_summary">Koliko čekati prije reprodukcije iduće stavke</string>
     <string name="pref_about_title">O</string>
-    <string name="pref_theme_emerald">Klasični Smaragd</string>
-    <string name="pref_theme_dark">Tamno (Zadano)</string>
     <string name="lbl_my_media">Moji mediji</string>
     <string name="lbl_image_size">Veličina slike</string>
     <string name="lbl_image_type">Vrsta slike</string>
@@ -334,7 +331,6 @@
     <string name="welcome_title">Dobro došli u Jellyfin!</string>
     <string name="press_to_close">Pritisni za zatvaranje</string>
     <string name="no_network_permissions">Jellyfin zahtijeva mrežna dopuštenja za rad</string>
-    <string name="pref_theme_muted_purple">Prigušena ljubičasta</string>
     <string name="user_picker_disable_summary">Uvijek prikaži ekran za prijavu</string>
     <string name="user_picker_disable_title">Onemogući</string>
     <string name="saved_servers">Spremljeni poslužitelji</string>

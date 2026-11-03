@@ -222,9 +222,6 @@
     <string name="watch_now">Vizionează acum</string>
     <string name="pref_next_up_timeout_title">Durata mesajului: Urmează</string>
     <string name="pref_next_up_timeout_summary">Cât timp să aștepți înainte de a reda următorul articol</string>
-    <string name="pref_app_theme">Tema Aplicației</string>
-    <string name="pref_theme_emerald">Smarald clasic</string>
-    <string name="pref_theme_dark">Întunecat (Implicit)</string>
     <string name="grid_direction_vertical">Verticală</string>
     <string name="grid_direction_horizontal">Orizontală</string>
     <string name="grid_direction">Direcţie grilă</string>
@@ -322,7 +319,6 @@
     <string name="saved_servers">Servere favorite</string>
     <string name="press_to_close">Apasă să închizi</string>
     <string name="no_network_permissions">Jellyfin necesită permisiuni de network pentru a funcționa</string>
-    <string name="pref_theme_muted_purple">Violet stins</string>
     <string name="lbl_switch_user">Schimba contul</string>
     <string name="pref_next_up_behavior_title">Afișează informațiile despre următorul video</string>
     <string name="lbl_fit">Normal</string>

@@ -86,7 +86,7 @@ fun SetupScreen(
 			Image(painterResource(R.drawable.app_logo), contentDescription = null, modifier = Modifier.height(40.dp))
 			Spacer(Modifier.height(20.dp))
 			if (step != null) {
-				Text(step, color = LumaFinPalette.Cyan, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+				Text(step, color = LumaFinPalette.Accent, fontSize = 14.sp, fontWeight = FontWeight.Bold)
 				Spacer(Modifier.height(4.dp))
 			}
 			Text(title, color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
@@ -157,11 +157,11 @@ fun SetupCard(
 		colors = ButtonDefaults.colors(containerColor = LumaFinPalette.Surface, focusedContainerColor = LumaFinPalette.FocusedRow,
 			contentColor = Color.White, focusedContentColor = Color.White),
 		modifier = modifier.fillMaxWidth().graphicsLayer { scaleX = scale; scaleY = scale }
-			.border(2.dp, if (!focused) Color.Transparent else if (accessibility.strongFocus) Color.White else LumaFinPalette.Cyan, shape),
+			.border(2.dp, if (!focused) Color.Transparent else if (accessibility.strongFocus) Color.White else LumaFinPalette.Accent, shape),
 	) {
 		Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
 			Box(Modifier.size(40.dp).background(LumaFinPalette.Raised, CircleShape), contentAlignment = Alignment.Center) {
-				Text(badge, color = LumaFinPalette.Cyan, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+				Text(badge, color = LumaFinPalette.Accent, fontSize = 18.sp, fontWeight = FontWeight.Bold)
 			}
 			Spacer(Modifier.width(14.dp))
 			Column(Modifier.weight(1f)) {
@@ -181,7 +181,7 @@ fun SetupCard(
 fun SetupStatus(text: String, busy: Boolean, modifier: Modifier = Modifier, color: Color = LumaFinPalette.SecondaryText) {
 	Row(modifier, verticalAlignment = Alignment.CenterVertically) {
 		if (busy) {
-			CircularProgressIndicator(modifier = Modifier.size(18.dp), color = LumaFinPalette.Cyan)
+			CircularProgressIndicator(modifier = Modifier.size(18.dp), color = LumaFinPalette.Accent)
 			Spacer(Modifier.width(10.dp))
 		}
 		Text(text, color = color, fontSize = 15.sp)

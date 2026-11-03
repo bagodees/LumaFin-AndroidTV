@@ -363,7 +363,7 @@ class SeerrDetailsFragment : Fragment() {
 			),
 			modifier = modifier
 				.heightIn(min = 36.dp)
-				.then(if (focused && !strongFocus) Modifier.border(2.dp, LumaFinPalette.Cyan, shape) else Modifier),
+				.then(if (focused && !strongFocus) Modifier.border(2.dp, LumaFinPalette.Accent, shape) else Modifier),
 		) {
 			Row(
 				verticalAlignment = Alignment.CenterVertically,

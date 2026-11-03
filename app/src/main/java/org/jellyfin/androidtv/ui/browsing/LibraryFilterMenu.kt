@@ -1,5 +1,6 @@
 package org.jellyfin.androidtv.ui.browsing
 
+import org.jellyfin.androidtv.ui.base.LumaFinPalette
 import android.content.Context
 import android.graphics.Color
 import android.graphics.Typeface
@@ -48,9 +49,9 @@ fun createHideWatchedButton(context: Context) = TextView(context).apply {
 	}
 	background = StateListDrawable().apply {
 		addState(intArrayOf(android.R.attr.state_focused, android.R.attr.state_activated),
-			circle(ContextCompat.getColor(context, R.color.lumafin_cyan), ContextCompat.getColor(context, R.color.lumafin_purple)))
-		addState(intArrayOf(android.R.attr.state_focused), circle(ContextCompat.getColor(context, R.color.lumafin_cyan)))
-		addState(intArrayOf(android.R.attr.state_activated), circle(ContextCompat.getColor(context, R.color.lumafin_raised), ContextCompat.getColor(context, R.color.lumafin_purple)))
+			circle(LumaFinPalette.accentArgb, LumaFinPalette.selectedTextArgb))
+		addState(intArrayOf(android.R.attr.state_focused), circle(LumaFinPalette.accentArgb))
+		addState(intArrayOf(android.R.attr.state_activated), circle(ContextCompat.getColor(context, R.color.lumafin_raised), LumaFinPalette.selectedTextArgb))
 		addState(intArrayOf(), circle(Color.TRANSPARENT))
 	}
 }

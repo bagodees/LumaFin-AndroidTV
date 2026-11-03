@@ -253,7 +253,6 @@
     <string name="lbl_my_media">Моята медия</string>
     <string name="pref_next_up_timeout_disabled">∞</string>
     <string name="watch_now">Гледай сега</string>
-    <string name="pref_app_theme">Тена на приложението</string>
     <string name="grid_direction_horizontal">Хоризонтално</string>
     <string name="bitrate_mbit">%1$,.0f Мбит/с</string>
     <string name="bitrate_kbit">%1$,.0f Кбит/с</string>
@@ -281,7 +280,6 @@
     <string name="lbl_new_episodes">Нови епизоди</string>
     <string name="lbl_live_broadcasts">Предавания на живо</string>
     <string name="lbl_repeat_episodes">Повтори епизодите</string>
-    <string name="pref_theme_dark">Тъмна (по подразбиране)</string>
     <string name="pref_next_up_behavior_title">Покажи информацията на следващото видео</string>
     <string name="grid_direction_vertical">Вертикално</string>
     <string name="pref_button_remapping_description">Натисните бутон на дистанционното за да го назначите</string>
@@ -308,7 +306,6 @@
     <string name="lbl_colored_backgrounds">Цветно кодирани фонове</string>
     <string name="lbl_image_type">Тип изображение</string>
     <string name="lbl_image_size">Размер на изображението</string>
-    <string name="pref_theme_emerald">Класически Смарагд</string>
     <string name="lbl_Reset">Нулиране</string>
     <string name="mark_watched_message">Елементът изглежда не е изгледан докрай. Маркирайте като гледан?</string>
     <string name="audio_error">Неуспешно възпроизвеждане на аудио %1$s</string>
@@ -324,7 +321,6 @@
     <string name="user_picker_last_user_title">Последно използван</string>
     <string name="user_picker_last_user_summary">Използвайте последния активен акаунт</string>
     <string name="lbl_switch_user">Смяна на акаунт</string>
-    <string name="pref_theme_muted_purple">Приглушено лилаво</string>
     <string name="no_network_permissions">Jellyfin изисква мрежови права за да функционира</string>
     <string name="saved_servers">Запазени сървъри</string>
     <string name="welcome_title">Добре дошли в Jellyfin!</string>

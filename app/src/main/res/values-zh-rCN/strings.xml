@@ -222,9 +222,6 @@
     <string name="pref_next_up_timeout_title">自动播放倒计时</string>
     <string name="pref_next_up_timeout_summary">播放下一项目之前的等待时间</string>
     <string name="pref_about_title">关于</string>
-    <string name="pref_app_theme">应用程序主题</string>
-    <string name="pref_theme_emerald">经典翡翠色</string>
-    <string name="pref_theme_dark">暗黑</string>
     <string name="pref_device_model">设备型号</string>
     <string name="grid_direction_vertical">纵向</string>
     <string name="grid_direction_horizontal">横向</string>
@@ -309,7 +306,6 @@
     <string name="auto_sign_in">自动登录</string>
     <string name="lbl_switch_user">切换账户</string>
     <string name="no_network_permissions">Jellyfin需要网络权限才能运行</string>
-    <string name="pref_theme_muted_purple">淡紫色</string>
     <string name="lbl_episode_number">第%1$d集</string>
     <string name="lbl_season_number">第%1$d季</string>
     <string name="add_user">添加帐号</string>

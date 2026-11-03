@@ -77,13 +77,13 @@ fun SkipOverlayComposable(
 							val inset = 2.dp.toPx()
 							val barHeight = 4.dp.toPx()
 							drawRect(
-								color = LumaFinPalette.Cyan,
+								color = LumaFinPalette.Accent,
 								topLeft = Offset(inset, size.height - inset - barHeight),
 								size = Size((size.width - inset * 2) * remaining.value, barHeight),
 							)
 						}
 					}
-					.border(2.dp, LumaFinPalette.Cyan, shape)
+					.border(2.dp, LumaFinPalette.Accent, shape)
 			) {
 				Row(
 					modifier = Modifier.padding(horizontal = 22.dp, vertical = 12.dp),

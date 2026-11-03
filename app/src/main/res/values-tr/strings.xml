@@ -223,13 +223,10 @@
     <string name="grid_direction_horizontal">Yatay</string>
     <string name="grid_direction">Tablo yönü</string>
     <string name="pref_device_model">Cihaz modeli</string>
-    <string name="pref_app_theme">Uygulama teması</string>
     <string name="watch_now">Şimdi izle</string>
     <string name="pref_next_up_timeout_title">Sıradaki öge için zamanlayıcı süresi</string>
     <string name="pref_next_up_timeout_summary">Bir sonraki ögeyi çalmadan önce bekleme süresi</string>
     <string name="pref_about_title">Hakkında</string>
-    <string name="pref_theme_emerald">Klasik zümrüt</string>
-    <string name="pref_theme_dark">Karanlık (Varsayılan)</string>
     <string name="lbl_my_media">Benim medyam</string>
     <string name="lbl_image_size">Resim boyutu</string>
     <string name="lbl_image_type">Resim türü</string>
@@ -280,7 +277,6 @@
     <string name="lbl_episode_range">E%1$d–%2$d</string>
     <string name="lbl_season_number">S%1$d</string>
     <string name="lbl_episode_number">E%1$d</string>
-    <string name="pref_theme_muted_purple">Soluk mor</string>
     <string name="lbl_user_server">%2$s\'da %1$s</string>
     <string name="searchable_settings_description">Medya</string>
     <string name="searchable_hint">Jellyfin\'de ara</string>

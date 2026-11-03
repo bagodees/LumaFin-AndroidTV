@@ -108,7 +108,6 @@
     <string name="lbl_next_item">下一個項目</string>
     <string name="pref_next_up_timeout_summary">播放下一項目之前的等待時間</string>
     <string name="pref_about_title">關於</string>
-    <string name="pref_theme_dark">暗色（預設）</string>
     <string name="lbl_my_media">我的媒體</string>
     <string name="lbl_image_size">圖片尺寸</string>
     <string name="lbl_new_episodes">新集數</string>
@@ -121,7 +120,6 @@
     <string name="lbl_sort_by">排序按照</string>
     <string name="lbl_guest_stars">客串明星</string>
     <string name="watch_now">立即播放</string>
-    <string name="pref_app_theme">應用程式主題</string>
     <string name="msg_burn_sub_warning">燒錄字幕中。這可能需要花幾秒鐘…</string>
     <string name="msg_unable_load_subs">無法讀取字幕</string>
     <string name="msg_subtitles_loading">載入字幕中……</string>
@@ -223,7 +221,6 @@
     <string name="lbl_start_favorites">將我的最愛放在開頭</string>
     <string name="lbl_image_type">圖片格式</string>
     <string name="pref_next_up_timeout_title">自動播放倒數計時時長</string>
-    <string name="pref_theme_emerald">經典翡翠色</string>
     <string name="lbl_show_premieres">顯示該劇集首播</string>
     <string name="pref_device_model">設備型號</string>
     <string name="grid_direction_vertical">縱向</string>
@@ -387,7 +384,6 @@
     <string name="saved_servers">以儲存的伺服器</string>
     <string name="press_to_close">點擊以關閉</string>
     <string name="no_network_permissions">Jellyfin需要網路權限才能運作</string>
-    <string name="pref_theme_muted_purple">淡紫色</string>
     <string name="lbl_switch_user">切換帳號</string>
     <string name="user_picker_last_user_summary">使用最後一個活躍帳號</string>
     <string name="user_picker_last_user_title">最近使用</string>

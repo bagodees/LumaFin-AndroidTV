@@ -2,9 +2,7 @@
 <resources>
     <string name="lbl_live">Suora</string>
     <string name="lbl_instant_mix">Pikasekoitus</string>
-    <string name="pref_app_theme">Sovelluksen teema</string>
     <string name="pref_about_title">Tietoja</string>
-    <string name="pref_theme_dark">Tumma (oletus)</string>
     <string name="lbl_my_media">Oma media</string>
     <string name="lbl_image_size">Kuvan koko</string>
     <string name="lbl_image_type">Kuvan tyyppi</string>
@@ -275,7 +273,6 @@
     <string name="welcome_title">Tervetuloa Jellyfiniin!</string>
     <string name="saved_servers">Tallennetut palvelimet</string>
     <string name="no_network_permissions">Jellyfin tarvitsee toimiakseen verkon käyttöoikeuden</string>
-    <string name="pref_theme_muted_purple">Vaimea violetti</string>
     <string name="lbl_switch_user">Vaihda tiliä</string>
     <string name="user_picker_last_user_summary">Käytä viimeksi käytettyä tiliä</string>
     <string name="auto_sign_in">Kirjaudu automaattisesti</string>
@@ -343,7 +340,6 @@
     <string name="watch_now">Katso nyt</string>
     <string name="pref_next_up_timeout_title">Viive seuraavaan toistoon</string>
     <string name="pref_next_up_timeout_summary">Odotusaika ennen seuraavan kohteen toistoa</string>
-    <string name="pref_theme_emerald">Klassinen smaragdi</string>
     <string name="lbl_start_favorites">Sijoita suosikit alkuun</string>
     <string name="pref_behavior">Käytettävyys</string>
     <string name="searchable_settings_description">Media</string>

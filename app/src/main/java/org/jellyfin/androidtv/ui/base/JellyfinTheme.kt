@@ -7,7 +7,8 @@ import androidx.compose.runtime.ReadOnlyComposable
 
 @Composable
 fun JellyfinTheme(
-	colorScheme: ColorScheme = JellyfinTheme.colorScheme,
+	// Built here rather than read from the local, so a new accent color (#90) applies right away
+	colorScheme: ColorScheme = colorScheme(),
 	shapes: Shapes = JellyfinTheme.shapes,
 	typography: Typography = JellyfinTheme.typography,
 	content: @Composable () -> Unit

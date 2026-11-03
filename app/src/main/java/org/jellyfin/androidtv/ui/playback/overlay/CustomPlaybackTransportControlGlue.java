@@ -227,7 +227,7 @@ public class CustomPlaybackTransportControlGlue extends PlaybackTransportControl
         };
         rowPresenter.setDescriptionPresenter(detailsPresenter);
         // LumaFin seek bar: cyan progress, muted blue buffer.
-        rowPresenter.setProgressColor(androidx.core.content.ContextCompat.getColor(getContext(), R.color.lumafin_cyan));
+        rowPresenter.setProgressColor(org.jellyfin.androidtv.ui.base.LumaFinPalette.INSTANCE.getAccentArgb());
         rowPresenter.setSecondaryProgressColor(androidx.core.content.ContextCompat.getColor(getContext(), R.color.lumafin_blue) & 0x80FFFFFF);
         return rowPresenter;
     }

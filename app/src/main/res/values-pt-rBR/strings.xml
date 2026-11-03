@@ -222,9 +222,6 @@
     <string name="pref_next_up_timeout_summary">Quanto tempo esperar antes de iniciar o próximo item</string>
     <string name="pref_about_title">Sobre</string>
     <string name="lbl_my_media">Minha mídia</string>
-    <string name="pref_app_theme">Tema do aplicativo</string>
-    <string name="pref_theme_emerald">Esmeralda clássica</string>
-    <string name="pref_theme_dark">Escuro (Padrão)</string>
     <string name="grid_direction_vertical">Vertical</string>
     <string name="grid_direction_horizontal">Horizontal</string>
     <string name="grid_direction">Direção da grade</string>
@@ -340,7 +337,6 @@
     <string name="saved_servers">Servidores salvos</string>
     <string name="press_to_close">Pressione para fechar</string>
     <string name="no_network_permissions">Jellyfin requer permissões de rede para funcionar</string>
-    <string name="pref_theme_muted_purple">Roxo suave</string>
     <string name="pref_next_up_behavior_title">Mostrar as informações do próximo vídeo</string>
     <string name="lbl_fit">Normal</string>
     <string name="lbl_stretch">Esticar</string>

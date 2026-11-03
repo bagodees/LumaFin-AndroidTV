@@ -108,9 +108,7 @@
     <string name="lbl_save">Зачувај</string>
     <string name="lbl_tv_filter_status">за следните %1$d часови</string>
     <string name="lbl_hd_programs">HD програми</string>
-    <string name="pref_theme_dark">Темно (Зададено)</string>
     <string name="pref_next_up_behavior_title">Прикажи инфо за следно видео</string>
-    <string name="pref_app_theme">Тема на апликација</string>
     <string name="mark_watched_message">Оваа ставка не беше пуштена до крај. Да се означи како гледано\?</string>
     <string name="episode_missing">Недостасува епизода</string>
     <string name="episode_missing_message">Оваа епизода недостасува во вашата библиотека. Дали би сакале да ја прескокнете и да продолжите со следната\?</string>
@@ -354,7 +352,6 @@
     <string name="image_size_smallest">Најмало</string>
     <string name="image_size_small">Мало</string>
     <string name="pref_watched_indicator">Прикажи показатели за изгледано</string>
-    <string name="pref_theme_muted_purple">Стишена лилава</string>
     <string name="who_is_watching">Кој гледа\?</string>
     <string name="lbl_season_number">С%1$d</string>
     <string name="lbl_next_up_minimal">Без сликички</string>
@@ -450,7 +447,6 @@
     <string name="lbl_start_favorites">Постави омилени на почеток</string>
     <string name="lbl_repeat_episodes">Повтори епизоди</string>
     <string name="lbl_image_type">Тип на слика</string>
-    <string name="pref_theme_emerald">Класичен смарагд</string>
     <string name="pref_about_title">За</string>
     <string name="pref_next_up_timeout_title">Следно времетраење на тајмерот</string>
     <string name="no_player_message">Изгледа немате инсталирано апликација за видео. Оваа опција бара да инсталирате независна апликација за пуштање на видео содржини.</string>

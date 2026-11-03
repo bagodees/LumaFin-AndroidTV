@@ -196,8 +196,8 @@ private fun StyleChoice(
 	val scale by animateFloatAsState(if (focused) 1.04f else 1f)
 	val shape = RoundedCornerShape(12.dp)
 	val border = when {
-		focused -> if (accessibility.strongFocus) Color.White else LumaFinPalette.Cyan
-		selected -> LumaFinPalette.Purple
+		focused -> if (accessibility.strongFocus) Color.White else LumaFinPalette.Accent
+		selected -> LumaFinPalette.SelectedText
 		else -> Color.Transparent
 	}
 	Column(Modifier.width(320.dp)) {
@@ -221,7 +221,7 @@ private fun StyleChoice(
 				fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
 			if (selected) {
 				Spacer(Modifier.width(10.dp))
-				Text(stringResource(R.string.first_run_selected), color = LumaFinPalette.Purple, fontSize = 12.sp,
+				Text(stringResource(R.string.first_run_selected), color = LumaFinPalette.SelectedText, fontSize = 12.sp,
 					fontWeight = FontWeight.SemiBold,
 					modifier = Modifier.background(LumaFinPalette.Selected, RoundedCornerShape(12.dp)).padding(horizontal = 10.dp, vertical = 3.dp))
 			}
@@ -243,7 +243,7 @@ private fun SideMenuPreview(art: PreviewArt?) {
 			horizontalAlignment = Alignment.CenterHorizontally,
 			verticalArrangement = Arrangement.spacedBy(7.dp),
 		) {
-			repeat(5) { index -> Block(Modifier.size(12.dp, 5.dp), if (index == 0) LumaFinPalette.Cyan else LumaFinPalette.Raised) }
+			repeat(5) { index -> Block(Modifier.size(12.dp, 5.dp), if (index == 0) LumaFinPalette.Accent else LumaFinPalette.Raised) }
 		}
 		Column(Modifier.weight(1f).fillMaxHeight()) {
 			Box(Modifier.fillMaxWidth().weight(1.3f)) {
@@ -269,7 +269,7 @@ private fun TopBarPreview(art: PreviewArt?) {
 		Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, LumaFinPalette.Background))))
 		Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(LumaFinPalette.Background.copy(alpha = 0.85f), Color.Transparent))))
 		Row(Modifier.fillMaxWidth().padding(10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-			Block(Modifier.size(24.dp, 7.dp), LumaFinPalette.Cyan)
+			Block(Modifier.size(24.dp, 7.dp), LumaFinPalette.Accent)
 			repeat(3) { Block(Modifier.size(20.dp, 7.dp), LumaFinPalette.Raised) }
 			Spacer(Modifier.weight(1f))
 			Block(Modifier.size(7.dp), LumaFinPalette.Raised)
@@ -291,7 +291,7 @@ private fun InfoBlock(title: String?, modifier: Modifier) {
 		else Block(Modifier.size(70.dp, 8.dp), LumaFinPalette.Text)
 		Block(Modifier.size(90.dp, 4.dp), LumaFinPalette.Muted)
 		Block(Modifier.size(60.dp, 4.dp), LumaFinPalette.Muted)
-		Block(Modifier.size(28.dp, 8.dp), LumaFinPalette.Cyan)
+		Block(Modifier.size(28.dp, 8.dp), LumaFinPalette.Accent)
 	}
 }
 
@@ -302,7 +302,7 @@ private fun CardRow(art: PreviewArt?, modifier: Modifier) {
 			val shape = RoundedCornerShape(3.dp)
 			Box(
 				Modifier.weight(1f).aspectRatio(16f / 9f).clip(shape).background(LumaFinPalette.Raised)
-					.border(if (index == 0) 1.5.dp else 0.dp, if (index == 0) LumaFinPalette.Cyan else Color.Transparent, shape),
+					.border(if (index == 0) 1.5.dp else 0.dp, if (index == 0) LumaFinPalette.Accent else Color.Transparent, shape),
 			) {
 				Artwork(art?.cards?.getOrNull(index))
 			}

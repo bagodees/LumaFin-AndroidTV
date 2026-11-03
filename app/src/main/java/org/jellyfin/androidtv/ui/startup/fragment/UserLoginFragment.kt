@@ -213,7 +213,7 @@ class UserLoginFragment : Fragment() {
 			Text(stringResource(R.string.first_run_qc_code_label), color = LumaFinPalette.Muted, fontSize = 13.sp, fontWeight = FontWeight.Bold)
 			Spacer(Modifier.height(6.dp))
 			if (state is PendingQuickConnectState) {
-				Text(state.code.chunked(3).joinToString(" "), color = LumaFinPalette.Cyan, fontSize = 52.sp, fontWeight = FontWeight.Bold)
+				Text(state.code.chunked(3).joinToString(" "), color = LumaFinPalette.Accent, fontSize = 52.sp, fontWeight = FontWeight.Bold)
 			} else {
 				SetupStatus(stringResource(if (state == ConnectedQuickConnectState) R.string.login_authenticating else R.string.first_run_qc_loading),
 					busy = true, modifier = Modifier.padding(vertical = 18.dp))

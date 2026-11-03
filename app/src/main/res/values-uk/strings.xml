@@ -144,8 +144,6 @@
     <string name="pref_next_up_timeout_title">Тривалість відображення інформації</string>
     <string name="pref_next_up_timeout_summary">Як довго чекати, перш ніж відтворити наступний елемент</string>
     <string name="pref_about_title">Про додаток</string>
-    <string name="pref_theme_emerald">Класична (смарагдова)</string>
-    <string name="pref_theme_dark">Темна (за замовчуванням)</string>
     <string name="lbl_my_media">Мої медіафайли</string>
     <string name="lbl_image_size">Розмір зображення</string>
     <string name="lbl_image_type">Тип зображення</string>
@@ -266,7 +264,6 @@
     <string name="grid_direction_horizontal">Горизонтальний</string>
     <string name="grid_direction">Напрямок сітки</string>
     <string name="pref_device_model">Модель пристрою</string>
-    <string name="pref_app_theme">Тема додатку</string>
     <string name="lbl_record_all">Записуватиме всі епізоди</string>
     <string name="lbl_record_only_new">Записуватиме тільки нові епізоди</string>
     <string name="lbl_episode_range">Епізоди %1$d–%2$d</string>
@@ -366,7 +363,6 @@
     <string name="saved_servers">Збережені сервери</string>
     <string name="press_to_close">Натисніть для закриття</string>
     <string name="no_network_permissions">Jellyfin вимагає дозволів мережі для функціонування</string>
-    <string name="pref_theme_muted_purple">Приглушена (фіолетова)</string>
     <string name="lbl_switch_user">Переключити обліковий запис</string>
     <string name="user_picker_last_user_summary">Використовувати останній активний обліковий запис</string>
     <string name="user_picker_last_user_title">Нещодавно використані</string>

@@ -193,7 +193,6 @@
     <string name="lbl_views">Vidoj</string>
     <string name="chapters">Ĉapitroj</string>
     <string name="pref_authentication_cat">Aŭtentigo</string>
-    <string name="pref_theme_muted_purple">Malserena Purpura</string>
     <string name="video_error_unknown_error">Malsukcesis ŝargi videon</string>
     <string name="last_use">Plej lastatempe uzata</string>
     <string name="lbl_on_any_channel">Sur Ajna Kanalo</string>
@@ -252,10 +251,7 @@
     <string name="grid_direction_vertical">Vertikala</string>
     <string name="grid_direction">Krada Direkto</string>
     <string name="pref_device_model">Aparata modelo</string>
-    <string name="pref_app_theme">Apa Temo</string>
     <string name="watch_now">Spekti nun</string>
-    <string name="pref_theme_emerald">Klasika Smeraldo</string>
-    <string name="pref_theme_dark">Malhela (Defaŭlta)</string>
     <string name="lbl_image_size">Bilda Grandeco</string>
     <string name="lbl_new_only">Nova Nur</string>
     <string name="lbl_song_title">Kanta Titolo</string>

@@ -314,8 +314,6 @@
     <string name="grid_direction_horizontal">水平方向</string>
     <string name="watch_now">今すぐ見る</string>
     <string name="pref_next_up_timeout_summary">次のアイテムを再生するまでどのくらい待つか</string>
-    <string name="pref_theme_dark">ダークモード（デフォルト）</string>
-    <string name="pref_app_theme">アプリのテーマ</string>
     <string name="pref_next_up_behavior_title">次のビデオの情報を表示する</string>
     <string name="lbl_my_media">私のメディア</string>
     <string name="lbl_fit">通常</string>
@@ -345,7 +343,6 @@
     <string name="pref_accounts">アカウント</string>
     <string name="no_player">プレイヤーがありません</string>
     <string name="color_darkgrey">灰色</string>
-    <string name="pref_theme_emerald">定番の緑色</string>
     <string name="bitrate_mbit">%1$,.0f Mbit/s</string>
     <string name="bitrate_kbit">%1$,.0f Kbit/s</string>
     <string name="just_one">一度だけ</string>
@@ -361,7 +358,6 @@
     <string name="lbl_ends">終わりに</string>
     <string name="pref_device_model">デバイスモデル</string>
     <string name="state_disabled">無効</string>
-    <string name="pref_theme_muted_purple">紫紺</string>
     <string name="color_yellow">黄色</string>
     <string name="color_cyan">シアン</string>
     <string name="pref_video">ビデオ</string>

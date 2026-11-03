@@ -1,5 +1,6 @@
 package org.jellyfin.androidtv.ui.base.dialog
 
+import org.jellyfin.androidtv.ui.base.LumaFinPalette
 import android.app.Dialog
 import android.content.Context
 import android.content.DialogInterface
@@ -98,7 +99,7 @@ internal class LumaFinMenuDialog(
 			// an empty ring for other options and a chevron where another menu opens.
 			val indicator = ImageView(context).apply {
 				when (selected) {
-					true -> { setImageResource(R.drawable.ic_check); setColorFilter(color(R.color.lumafin_cyan)) }
+					true -> { setImageResource(R.drawable.ic_check); setColorFilter(LumaFinPalette.accentArgb) }
 					false -> setImageDrawable(GradientDrawable().apply {
 						shape = GradientDrawable.OVAL
 						setStroke(2.dp(context), color(R.color.lumafin_muted))
@@ -173,7 +174,7 @@ internal class LumaFinMenuDialog(
 			background = focusBackground()
 		}
 		fun render() {
-			track.background = shape(color(if (state) R.color.lumafin_cyan else R.color.lumafin_muted).let { if (state) it else Color.argb(128, Color.red(it), Color.green(it), Color.blue(it)) }, 11)
+			track.background = shape((if (state) LumaFinPalette.accentArgb else color(R.color.lumafin_muted)).let { if (state) it else Color.argb(128, Color.red(it), Color.green(it), Color.blue(it)) }, 11)
 			thumb.background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(color(if (state) R.color.lumafin_background else R.color.lumafin_text)) }
 			(thumb.layoutParams as FrameLayout.LayoutParams).gravity = Gravity.CENTER_VERTICAL or (if (state) Gravity.END else Gravity.START)
 			thumb.requestLayout()
@@ -271,8 +272,8 @@ internal class LumaFinMenuDialog(
 		if (stroke != null) setStroke((if (strongFocus) 3 else 2).dp(context), stroke)
 	}
 	private fun focusBackground(primary: Boolean = false) = StateListDrawable().apply {
-		addState(intArrayOf(android.R.attr.state_focused), shape(color(if (primary) R.color.lumafin_cyan else R.color.lumafin_focus_row), 12,
-			if (strongFocus || primary) Color.WHITE else color(R.color.lumafin_cyan)))
-		addState(intArrayOf(), shape(color(if (primary) R.color.lumafin_cyan else R.color.lumafin_raised), 12))
+		addState(intArrayOf(android.R.attr.state_focused), shape(if (primary) LumaFinPalette.accentArgb else color(R.color.lumafin_focus_row), 12,
+			if (strongFocus || primary) Color.WHITE else LumaFinPalette.accentArgb))
+		addState(intArrayOf(), shape(if (primary) LumaFinPalette.accentArgb else color(R.color.lumafin_raised), 12))
 	}
 }

@@ -73,7 +73,7 @@ fun SettingsAppearanceStyleScreen() {
 	val backdrop by rememberPreference(userPreferences, UserPreferences.backdropBehavior)
 	SettingsColumn {
 		item { GroupHeading(R.string.appearance_style) }
-		item { PageRow(Routes.CUSTOMIZATION_THEME, R.string.pref_app_theme, R.string.pref_app_theme_description, stringResource(appTheme.nameRes)) }
+		item { PageRow(Routes.CUSTOMIZATION_THEME, R.string.pref_accent_color, R.string.pref_accent_color_description, stringResource(appTheme.nameRes)) }
 		item { PageRow(Routes.CUSTOMIZATION_CLOCK, R.string.pref_clock_display, R.string.pref_clock_display_description, stringResource(clock.nameRes)) }
 		item { PageRow(Routes.CUSTOMIZATION_WATCHED_INDICATOR, R.string.pref_watched_indicator, R.string.pref_watched_indicator_description, stringResource(watched.nameRes)) }
 		item { PageRow(Routes.CUSTOMIZATION_BACKDROP, R.string.lbl_show_backdrop, R.string.lbl_show_backdrop_description, stringResource(backdrop.nameRes)) }

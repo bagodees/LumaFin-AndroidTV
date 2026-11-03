@@ -253,7 +253,7 @@ private fun LetterStrip(letters: String, selected: String, onLetter: (String) ->
 				shape = RoundedCornerShape(6.dp),
 				colors = ButtonDefaults.colors(
 					containerColor = Color.Transparent,
-					contentColor = if (isSelected) LumaFinPalette.Cyan else LumaFinPalette.SecondaryText,
+					contentColor = if (isSelected) LumaFinPalette.Accent else LumaFinPalette.SecondaryText,
 				),
 				modifier = Modifier.weight(1f).fillMaxWidth(),
 			) {

@@ -206,7 +206,7 @@ fun QuickUserSwitcher(
 				modifier = Modifier.height(44.dp))
 			Spacer(Modifier.height(if (stepLabel != null) 14.dp else 24.dp))
 			if (stepLabel != null) {
-				Text(stepLabel, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = LumaFinPalette.Cyan)
+				Text(stepLabel, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = LumaFinPalette.Accent)
 				Spacer(Modifier.height(4.dp))
 			}
 			Text(stringResource(R.string.user_switch_heading), fontSize = 32.sp, fontWeight = FontWeight.Bold, color = Color.White)
@@ -315,7 +315,7 @@ private fun UserProfileCard(
 			colors = ButtonDefaults.colors(containerColor = color, focusedContainerColor = color, contentColor = Color.White,
 				focusedContentColor = Color.White, disabledContainerColor = color.copy(alpha = 0.5f)),
 			modifier = modifier.size(128.dp).graphicsLayer { scaleX = scale; scaleY = scale }
-				.border(3.dp, if (!focused) Color.Transparent else if (accessibility.strongFocus) Color.White else LumaFinPalette.Cyan, shape)
+				.border(3.dp, if (!focused) Color.Transparent else if (accessibility.strongFocus) Color.White else LumaFinPalette.Accent, shape)
 				.semantics { contentDescription = if (current) "$name, $currentLabel" else name },
 		) {
 			Box(Modifier.fillMaxSize().padding(4.dp).clip(RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
@@ -333,7 +333,7 @@ private fun UserProfileCard(
 			textAlign = TextAlign.Center, maxLines = 2, minLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth())
 		// Current account uses the purple "active" chip from the rest of the app; the empty slot keeps cards aligned.
 		Box(Modifier.height(24.dp), contentAlignment = Alignment.Center) {
-			if (current) Text(currentLabel, color = LumaFinPalette.Purple, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+			if (current) Text(currentLabel, color = LumaFinPalette.SelectedText, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
 				modifier = Modifier.background(LumaFinPalette.Selected, RoundedCornerShape(12.dp)).padding(horizontal = 10.dp, vertical = 3.dp))
 		}
 	}

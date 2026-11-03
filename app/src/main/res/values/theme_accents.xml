@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Accent colors (#90) for the classic views; Compose reads the same choice from LumaFinPalette.Accent -->
+    <color name="lumafin_accent_violet">#B9A4FF</color>
+    <color name="lumafin_accent_mint">#4FE0B0</color>
+    <color name="lumafin_accent_amber">#FFC857</color>
+    <color name="lumafin_accent_rose">#FF8FC8</color>
+
+    <style name="Theme.Jellyfin.Violet" parent="Theme.Jellyfin">
+        <item name="android:colorAccent">@color/lumafin_accent_violet</item>
+        <item name="colorAccent">@color/lumafin_accent_violet</item>
+        <item name="defaultSearchColor">@color/lumafin_accent_violet</item>
+        <item name="buttonDefaultHighlightBackground">@color/lumafin_accent_violet</item>
+        <item name="controlIconForegroundActive">@color/lumafin_accent_violet</item>
+        <item name="android:dialogTheme">@style/Theme.Jellyfin.Dialog.Violet</item>
+    </style>
+
+    <style name="Theme.Jellyfin.Dialog.Violet" parent="Theme.Jellyfin.Dialog">
+        <item name="colorAccent">@color/lumafin_accent_violet</item>
+        <item name="android:colorAccent">@color/lumafin_accent_violet</item>
+    </style>
+
+    <style name="Theme.Jellyfin.Mint" parent="Theme.Jellyfin">
+        <item name="android:colorAccent">@color/lumafin_accent_mint</item>
+        <item name="colorAccent">@color/lumafin_accent_mint</item>
+        <item name="defaultSearchColor">@color/lumafin_accent_mint</item>
+        <item name="buttonDefaultHighlightBackground">@color/lumafin_accent_mint</item>
+        <item name="controlIconForegroundActive">@color/lumafin_accent_mint</item>
+        <item name="android:dialogTheme">@style/Theme.Jellyfin.Dialog.Mint</item>
+    </style>
+
+    <style name="Theme.Jellyfin.Dialog.Mint" parent="Theme.Jellyfin.Dialog">
+        <item name="colorAccent">@color/lumafin_accent_mint</item>
+        <item name="android:colorAccent">@color/lumafin_accent_mint</item>
+    </style>
+
+    <style name="Theme.Jellyfin.Amber" parent="Theme.Jellyfin">
+        <item name="android:colorAccent">@color/lumafin_accent_amber</item>
+        <item name="colorAccent">@color/lumafin_accent_amber</item>
+        <item name="defaultSearchColor">@color/lumafin_accent_amber</item>
+        <item name="buttonDefaultHighlightBackground">@color/lumafin_accent_amber</item>
+        <item name="controlIconForegroundActive">@color/lumafin_accent_amber</item>
+        <item name="android:dialogTheme">@style/Theme.Jellyfin.Dialog.Amber</item>
+    </style>
+
+    <style name="Theme.Jellyfin.Dialog.Amber" parent="Theme.Jellyfin.Dialog">
+        <item name="colorAccent">@color/lumafin_accent_amber</item>
+        <item name="android:colorAccent">@color/lumafin_accent_amber</item>
+    </style>
+
+    <style name="Theme.Jellyfin.Rose" parent="Theme.Jellyfin">
+        <item name="android:colorAccent">@color/lumafin_accent_rose</item>
+        <item name="colorAccent">@color/lumafin_accent_rose</item>
+        <item name="defaultSearchColor">@color/lumafin_accent_rose</item>
+        <item name="buttonDefaultHighlightBackground">@color/lumafin_accent_rose</item>
+        <item name="controlIconForegroundActive">@color/lumafin_accent_rose</item>
+        <item name="android:dialogTheme">@style/Theme.Jellyfin.Dialog.Rose</item>
+    </style>
+
+    <style name="Theme.Jellyfin.Dialog.Rose" parent="Theme.Jellyfin.Dialog">
+        <item name="colorAccent">@color/lumafin_accent_rose</item>
+        <item name="android:colorAccent">@color/lumafin_accent_rose</item>
+    </style>
+</resources>

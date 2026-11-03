@@ -297,7 +297,7 @@ private fun LibraryTabButton(label: String, selected: Boolean, modifier: Modifie
 		modifier = modifier
 			.height(40.dp)
 			.onFocusChanged { if (it.isFocused) onFocused() }
-			.then(if (isFocused) Modifier.border(if (strongFocus) 3.dp else 2.dp, if (strongFocus) Color.White else LumaFinPalette.Cyan, shape) else Modifier),
+			.then(if (isFocused) Modifier.border(if (strongFocus) 3.dp else 2.dp, if (strongFocus) Color.White else LumaFinPalette.Accent, shape) else Modifier),
 	) {
 		Column(
 			horizontalAlignment = Alignment.CenterHorizontally,
@@ -307,7 +307,7 @@ private fun LibraryTabButton(label: String, selected: Boolean, modifier: Modifie
 			// The open tab keeps an underline when focus is elsewhere
 			Box(
 				Modifier.padding(top = 3.dp).width(28.dp).height(2.dp)
-					.background(if (selected && !isFocused) LumaFinPalette.Cyan else Color.Transparent, RoundedCornerShape(1.dp))
+					.background(if (selected && !isFocused) LumaFinPalette.Accent else Color.Transparent, RoundedCornerShape(1.dp))
 			)
 		}
 	}
@@ -572,7 +572,7 @@ private fun NameTile(name: String, logoUrl: String?, cardUrl: String?, backdropU
 			.height(112.dp)
 			// The remote's Menu key opens the same menu as holding OK
 			.onPreviewKeyEvent { if (it.key == Key.Menu) { if (it.type == KeyEventType.KeyUp) onMenu(); true } else false }
-			.then(if (focused) Modifier.border(if (strongFocus) 3.dp else 2.dp, if (strongFocus) Color.White else LumaFinPalette.Cyan, shape) else Modifier),
+			.then(if (focused) Modifier.border(if (strongFocus) 3.dp else 2.dp, if (strongFocus) Color.White else LumaFinPalette.Accent, shape) else Modifier),
 	) {
 		when {
 			// Compose's own image loading: the wrapped image view could start before a tile had a size and never draw

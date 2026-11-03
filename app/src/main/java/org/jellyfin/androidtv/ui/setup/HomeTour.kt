@@ -65,10 +65,10 @@ fun HomeTour(onDone: () -> Unit) {
 			modifier = Modifier.width(560.dp).background(LumaFinPalette.Surface, RoundedCornerShape(16.dp)).padding(32.dp),
 		) {
 			Text(stringResource(R.string.first_run_tour_progress, index + 1, tourCards.size),
-				color = LumaFinPalette.Cyan, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+				color = LumaFinPalette.Accent, fontSize = 14.sp, fontWeight = FontWeight.Bold)
 			Spacer(Modifier.height(14.dp))
 			Row(verticalAlignment = Alignment.CenterVertically) {
-				Image(painterResource(card.icon), contentDescription = null, colorFilter = ColorFilter.tint(LumaFinPalette.Cyan),
+				Image(painterResource(card.icon), contentDescription = null, colorFilter = ColorFilter.tint(LumaFinPalette.Accent),
 					modifier = Modifier.size(32.dp))
 				Spacer(Modifier.width(14.dp))
 				Text(stringResource(card.title), color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)

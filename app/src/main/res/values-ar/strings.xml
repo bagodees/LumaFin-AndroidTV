@@ -160,14 +160,11 @@
     <string name="lbl_unknown_key">غير معروف (%1s)</string>
     <string name="grid_direction_horizontal">أفقي</string>
     <string name="pref_device_model">طراز الجهاز</string>
-    <string name="pref_app_theme">سمة التطبيق</string>
     <string name="pref_next_up_behavior_title">عرض معلومات الفيديو التالي</string>
     <string name="watch_now">شاهد الآن</string>
     <string name="pref_next_up_timeout_title">مدة مؤقت \'التالي\'</string>
     <string name="pref_next_up_timeout_summary">مدة الانتظار قبل تشغيل العنصر التالي</string>
     <string name="pref_about_title">حول</string>
-    <string name="pref_theme_dark">داكن (الافتراضي)</string>
-    <string name="pref_theme_emerald">زمردي كلاسيكي</string>
     <string name="lbl_my_media">محتواي</string>
     <string name="lbl_image_size">حجم الصورة</string>
     <string name="lbl_image_type">نوع الصورة</string>
@@ -239,7 +236,6 @@
     <string name="lbl_episode_range">ح%1$d–%2$d</string>
     <string name="lbl_episode_number">ح%1$d</string>
     <string name="lbl_season_number">م%1$d</string>
-    <string name="pref_theme_muted_purple">أرجواني هادئ</string>
     <string name="always_authenticate">طلب بيانات الاعتماد دائمًا</string>
     <string name="last_use">آخر استخدام</string>
     <string name="lbl_start_end_on_schedule">يبدأ وينتهي في الموعد المحدد</string>

@@ -1,8 +1,12 @@
 package org.jellyfin.androidtv.ui.base
 
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import org.jellyfin.design.Tokens
 
 /** Logo-derived palette. Classic views use the matching lumafin_* resources. */
@@ -18,6 +22,16 @@ internal object LumaFinPalette {
 	val Text = Color(0xFFF2F5FF)
 	val SecondaryText = Color(0xFFB6C3DC)
 	val Muted = Color(0xFF9BAFD0)
+
+	/** The chosen accent color (#90); Compose redraws when it changes. Set from the app theme setting. */
+	var Accent by mutableStateOf(Cyan)
+
+	/** Text on [Selected]: purple, or cyan when the accent is already purple so selected and focused differ. */
+	val SelectedText: Color get() = if (Accent == Purple) Cyan else Purple
+
+	/** [Accent] for classic views, which build their drawables when created. */
+	val accentArgb: Int get() = Accent.toArgb()
+	val selectedTextArgb: Int get() = SelectedText.toArgb()
 }
 
 fun colorScheme(): ColorScheme = ColorScheme(
@@ -25,23 +39,23 @@ fun colorScheme(): ColorScheme = ColorScheme(
 	onBackground = LumaFinPalette.Text,
 	button = LumaFinPalette.Raised,
 	onButton = LumaFinPalette.SecondaryText,
-	buttonFocused = LumaFinPalette.Cyan,
+	buttonFocused = LumaFinPalette.Accent,
 	onButtonFocused = LumaFinPalette.Background,
 	buttonDisabled = LumaFinPalette.Raised.copy(alpha = 0.4f),
 	onButtonDisabled = LumaFinPalette.Muted.copy(alpha = 0.65f),
 	buttonActive = LumaFinPalette.Selected,
-	onButtonActive = LumaFinPalette.Purple,
+	onButtonActive = LumaFinPalette.SelectedText,
 	input = LumaFinPalette.Muted,
 	onInput = LumaFinPalette.SecondaryText,
-	inputFocused = LumaFinPalette.Cyan,
+	inputFocused = LumaFinPalette.Accent,
 	onInputFocused = LumaFinPalette.Text,
 	rangeControlBackground = LumaFinPalette.Raised,
 	rangeControlFill = LumaFinPalette.Blue,
-	rangeControlKnob = LumaFinPalette.Cyan,
+	rangeControlKnob = LumaFinPalette.Accent,
 	seekbarBuffer = LumaFinPalette.Muted,
 	recording = Tokens.Color.colorRed300,
 	onRecording = Tokens.Color.colorRed25,
-	badge = LumaFinPalette.Cyan,
+	badge = LumaFinPalette.Accent,
 	onBadge = LumaFinPalette.Background,
 	listHeader = LumaFinPalette.Text,
 	listOverline = LumaFinPalette.Muted,

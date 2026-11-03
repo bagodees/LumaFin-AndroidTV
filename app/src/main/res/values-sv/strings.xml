@@ -222,9 +222,6 @@
     <string name="lbl_programs">Program</string>
     <string name="pref_live_tv_cat">Direktsänd-TV</string>
     <string name="lbl_recorded_tv">Inspelad TV</string>
-    <string name="pref_theme_dark">Mörk (Standard)</string>
-    <string name="pref_theme_emerald">Klassisk smaragd</string>
-    <string name="pref_app_theme">Apptema</string>
     <string name="grid_direction">Rutnätsriktning</string>
     <string name="pref_device_model">Enhetens modell</string>
     <string name="grid_direction_vertical">Vertikal</string>
@@ -341,7 +338,6 @@
     <string name="lbl_next_up_extended">Med miniatyrbild</string>
     <string name="lbl_episode_range">E%1$d–%2$d</string>
     <string name="no_network_permissions">Jellyfin kräver nätverksprivilegier för att fungera</string>
-    <string name="pref_theme_muted_purple">Dämpad lila</string>
     <string name="lbl_fit">Normal</string>
     <string name="lbl_stretch">Sträck ut</string>
     <string name="lbl_auto_crop">Automatisk beskärning</string>

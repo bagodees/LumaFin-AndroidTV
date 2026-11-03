@@ -45,7 +45,6 @@
     <string name="saved_servers">സംരക്ഷിച്ച സെർവറുകൾ</string>
     <string name="press_to_close">അടയ്‌ക്കാൻ അമർത്തുക</string>
     <string name="no_network_permissions">പ്രവർത്തിക്കാൻ ജെല്ലിഫിന് നെറ്റ്‌വർക്ക് അനുമതികൾ ആവശ്യമാണ്</string>
-    <string name="pref_theme_muted_purple">നിശബ്ദമാക്കിയ പർപ്പിൾ</string>
     <string name="lbl_switch_user">ഉപയോക്താവിനെ മാറ്റുക</string>
     <string name="user_picker_last_user_summary">അവസാന സജീവ ഉപയോക്താവ് ഉപയോഗിക്കുക</string>
     <string name="user_picker_last_user_title">ഏറ്റവും സമീപകാലത്ത് ഉപയോഗിച്ചു</string>
@@ -108,14 +107,11 @@
     <string name="pref_audio_track_button">ഓഡിയോ ട്രാക്ക് ബട്ടൺ</string>
     <string name="grid_direction_horizontal">തിരശ്ചീന</string>
     <string name="pref_device_model">ഉപകരണ മോഡൽ</string>
-    <string name="pref_app_theme">അപ്ലിക്കേഷൻ തീം</string>
     <string name="pref_next_up_behavior_title">അടുത്ത വീഡിയോ വിവരം കാണിക്കുക</string>
     <string name="watch_now">ഇപ്പോൾ കാണുക</string>
     <string name="pref_next_up_timeout_title">അടുത്ത അപ് ടൈമർ ദൈർഘ്യം</string>
     <string name="pref_next_up_timeout_summary">അടുത്ത ഇനം പ്ലേ ചെയ്യുന്നതിന് മുമ്പ് എത്രത്തോളം കാത്തിരിക്കണം</string>
     <string name="pref_about_title">കുറിച്ച്</string>
-    <string name="pref_theme_emerald">ക്ലാസിക് എമറാൾഡ്</string>
-    <string name="pref_theme_dark">ഇരുണ്ടത് (സ്ഥിരസ്ഥിതി)</string>
     <string name="lbl_my_media">എന്റെ മീഡിയ</string>
     <string name="lbl_image_size">ചിത്രത്തിന്റെ അളവ്</string>
     <string name="lbl_image_type">ചിത്ര തരം</string>

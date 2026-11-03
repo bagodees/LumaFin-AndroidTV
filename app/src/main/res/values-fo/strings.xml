@@ -135,12 +135,9 @@
     <string name="lbl_repeat_episodes">Endursendingar</string>
     <string name="lbl_image_size">Myndastødd</string>
     <string name="lbl_my_media">Mínir miðlar</string>
-    <string name="pref_theme_dark">Myrkt (Forsett)</string>
-    <string name="pref_theme_emerald">Klassiskur smaragd</string>
     <string name="pref_about_title">Um</string>
     <string name="pref_external_player">Brúka ytri spælara</string>
     <string name="pref_next_up_timeout_disabled">∞</string>
-    <string name="pref_app_theme">App-snið</string>
     <string name="grid_direction_horizontal">Vatnrøtt</string>
     <string name="grid_direction_vertical">Loddrøtt</string>
     <string name="pref_audio_track_button">Ljóðsporknøttur</string>
@@ -510,7 +507,6 @@
     <string name="color_presets">Tøkir litir</string>
     <string name="pref_crash_report_logs">Umfata gerðalistar</string>
     <string name="home_section_resume_audio">Hald áfram at lurta</string>
-    <string name="pref_theme_muted_purple">Mjúkur purpur</string>
     <string name="lbl_none">Ongan</string>
     <string name="home_section_none">Einki</string>
     <string name="no_program_data">Ongin skrá tøk</string>

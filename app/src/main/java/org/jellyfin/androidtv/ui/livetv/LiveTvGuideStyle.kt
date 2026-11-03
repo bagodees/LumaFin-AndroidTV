@@ -1,5 +1,6 @@
 package org.jellyfin.androidtv.ui.livetv
 
+import org.jellyfin.androidtv.ui.base.LumaFinPalette
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -52,7 +53,7 @@ object LiveTvGuideStyle {
 		}
 		val rest = if (tint != 0) ColorUtils.compositeColors(tint, color(R.color.lumafin_surface)) else color(R.color.lumafin_surface)
 		val states = StateListDrawable().apply {
-			addState(intArrayOf(android.R.attr.state_focused), shape(color(R.color.lumafin_focus_row), if (strong) Color.WHITE else color(R.color.lumafin_cyan)))
+			addState(intArrayOf(android.R.attr.state_focused), shape(color(R.color.lumafin_focus_row), if (strong) Color.WHITE else LumaFinPalette.accentArgb))
 			addState(intArrayOf(), shape(rest))
 		}
 		// Leaves a thin gap between cells instead of the old border lines

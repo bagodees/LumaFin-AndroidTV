@@ -246,7 +246,7 @@ private fun TimeChip(label: String, selected: Boolean, onClick: () -> Unit, modi
 		shape = RoundedCornerShape(50),
 		colors = ButtonDefaults.colors(
 			containerColor = if (selected) LumaFinPalette.Selected else Color(0xFF26395E),
-			contentColor = if (selected) LumaFinPalette.Purple else Color.White,
+			contentColor = if (selected) LumaFinPalette.SelectedText else Color.White,
 		),
 		modifier = modifier.height(44.dp),
 	) {
@@ -298,7 +298,7 @@ private fun FitsCard(
 			shape = shape,
 			colors = ButtonDefaults.colors(containerColor = LumaFinPalette.Raised, focusedContainerColor = LumaFinPalette.Raised),
 			modifier = Modifier.focusRequester(focusRequester).fillMaxWidth().aspectRatio(16f / 9f).graphicsLayer { scaleX = scale; scaleY = scale }
-				.border(3.dp, if (!focused) Color.Transparent else if (accessibility.strongFocus) Color.White else LumaFinPalette.Cyan, shape),
+				.border(3.dp, if (!focused) Color.Transparent else if (accessibility.strongFocus) Color.White else LumaFinPalette.Accent, shape),
 		) {
 			Box(Modifier.fillMaxSize().clip(shape)) {
 				if (image != null) {
@@ -310,7 +310,7 @@ private fun FitsCard(
 				if (pick.candidate.group == FitsGroup.RESUME) {
 					val progress = item.userData?.playedPercentage?.toFloat()?.div(100f) ?: 0f
 					Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(4.dp).background(Color.Black.copy(alpha = 0.5f))) {
-						Box(Modifier.fillMaxWidth(progress.coerceIn(0f, 1f)).height(4.dp).background(LumaFinPalette.Cyan))
+						Box(Modifier.fillMaxWidth(progress.coerceIn(0f, 1f)).height(4.dp).background(LumaFinPalette.Accent))
 					}
 				}
 			}
@@ -323,7 +323,7 @@ private fun FitsCard(
 			item.name,
 		).joinToString(" · ") else item.productionYear?.toString()
 		if (!detail.isNullOrBlank()) Text(detail, color = LumaFinPalette.Muted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-		Text(reason, color = LumaFinPalette.Cyan, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+		Text(reason, color = LumaFinPalette.Accent, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
 		if (pick.candidate.group != FitsGroup.UNKNOWN_LENGTH) {
 			Text(stringResource(R.string.fits_ends_at, formatClock(now.plusMinutes(pick.minutes.toLong()))),
 				color = LumaFinPalette.SecondaryText, fontSize = 13.sp)
