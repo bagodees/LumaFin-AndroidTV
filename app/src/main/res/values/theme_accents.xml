@@ -1,10 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Accent colors (#90) for the classic views; Compose reads the same choice from LumaFinPalette.Accent -->
+    <!-- Accent colors (#90) for the classic views; the backgrounds take the accent's hue like LumaFinPalette does -->
     <color name="lumafin_accent_violet">#B9A4FF</color>
+    <color name="lumafin_violet_background">#0D081C</color>
+    <color name="lumafin_violet_surface">#17102D</color>
+    <color name="lumafin_violet_raised">#251B45</color>
+    <color name="lumafin_violet_focus_row">#322364</color>
     <color name="lumafin_accent_mint">#4FE0B0</color>
+    <color name="lumafin_mint_background">#081C15</color>
+    <color name="lumafin_mint_surface">#102D23</color>
+    <color name="lumafin_mint_raised">#1B4537</color>
+    <color name="lumafin_mint_focus_row">#23644E</color>
     <color name="lumafin_accent_amber">#FFC857</color>
+    <color name="lumafin_amber_background">#1C1508</color>
+    <color name="lumafin_amber_surface">#2D2410</color>
+    <color name="lumafin_amber_raised">#45371B</color>
+    <color name="lumafin_amber_focus_row">#644F23</color>
     <color name="lumafin_accent_rose">#FF8FC8</color>
+    <color name="lumafin_rose_background">#1C0812</color>
+    <color name="lumafin_rose_surface">#2D101F</color>
+    <color name="lumafin_rose_raised">#451B30</color>
+    <color name="lumafin_rose_focus_row">#642344</color>
 
     <style name="Theme.Jellyfin.Violet" parent="Theme.Jellyfin">
         <item name="android:colorAccent">@color/lumafin_accent_violet</item>
@@ -12,12 +28,22 @@
         <item name="defaultSearchColor">@color/lumafin_accent_violet</item>
         <item name="buttonDefaultHighlightBackground">@color/lumafin_accent_violet</item>
         <item name="controlIconForegroundActive">@color/lumafin_accent_violet</item>
+        <item name="progressPrimary">@color/lumafin_accent_violet</item>
+        <item name="android:colorPrimary">@color/lumafin_violet_raised</item>
+        <item name="android:colorPrimaryDark">@color/lumafin_violet_raised</item>
+        <item name="android:colorButtonNormal">@color/lumafin_violet_raised</item>
+        <item name="cardImageBackground">@color/lumafin_violet_raised</item>
+        <item name="android:colorBackground">@color/lumafin_violet_background</item>
+        <item name="android:colorBackgroundFloating">@color/lumafin_violet_surface</item>
+        <item name="lumafinFocusRow">@color/lumafin_violet_focus_row</item>
         <item name="android:dialogTheme">@style/Theme.Jellyfin.Dialog.Violet</item>
     </style>
 
     <style name="Theme.Jellyfin.Dialog.Violet" parent="Theme.Jellyfin.Dialog">
         <item name="colorAccent">@color/lumafin_accent_violet</item>
         <item name="android:colorAccent">@color/lumafin_accent_violet</item>
+        <item name="android:colorBackground">@color/lumafin_violet_surface</item>
+        <item name="android:colorBackgroundFloating">@color/lumafin_violet_surface</item>
     </style>
 
     <style name="Theme.Jellyfin.Mint" parent="Theme.Jellyfin">
@@ -26,12 +52,22 @@
         <item name="defaultSearchColor">@color/lumafin_accent_mint</item>
         <item name="buttonDefaultHighlightBackground">@color/lumafin_accent_mint</item>
         <item name="controlIconForegroundActive">@color/lumafin_accent_mint</item>
+        <item name="progressPrimary">@color/lumafin_accent_mint</item>
+        <item name="android:colorPrimary">@color/lumafin_mint_raised</item>
+        <item name="android:colorPrimaryDark">@color/lumafin_mint_raised</item>
+        <item name="android:colorButtonNormal">@color/lumafin_mint_raised</item>
+        <item name="cardImageBackground">@color/lumafin_mint_raised</item>
+        <item name="android:colorBackground">@color/lumafin_mint_background</item>
+        <item name="android:colorBackgroundFloating">@color/lumafin_mint_surface</item>
+        <item name="lumafinFocusRow">@color/lumafin_mint_focus_row</item>
         <item name="android:dialogTheme">@style/Theme.Jellyfin.Dialog.Mint</item>
     </style>
 
     <style name="Theme.Jellyfin.Dialog.Mint" parent="Theme.Jellyfin.Dialog">
         <item name="colorAccent">@color/lumafin_accent_mint</item>
         <item name="android:colorAccent">@color/lumafin_accent_mint</item>
+        <item name="android:colorBackground">@color/lumafin_mint_surface</item>
+        <item name="android:colorBackgroundFloating">@color/lumafin_mint_surface</item>
     </style>
 
     <style name="Theme.Jellyfin.Amber" parent="Theme.Jellyfin">
@@ -40,12 +76,22 @@
         <item name="defaultSearchColor">@color/lumafin_accent_amber</item>
         <item name="buttonDefaultHighlightBackground">@color/lumafin_accent_amber</item>
         <item name="controlIconForegroundActive">@color/lumafin_accent_amber</item>
+        <item name="progressPrimary">@color/lumafin_accent_amber</item>
+        <item name="android:colorPrimary">@color/lumafin_amber_raised</item>
+        <item name="android:colorPrimaryDark">@color/lumafin_amber_raised</item>
+        <item name="android:colorButtonNormal">@color/lumafin_amber_raised</item>
+        <item name="cardImageBackground">@color/lumafin_amber_raised</item>
+        <item name="android:colorBackground">@color/lumafin_amber_background</item>
+        <item name="android:colorBackgroundFloating">@color/lumafin_amber_surface</item>
+        <item name="lumafinFocusRow">@color/lumafin_amber_focus_row</item>
         <item name="android:dialogTheme">@style/Theme.Jellyfin.Dialog.Amber</item>
     </style>
 
     <style name="Theme.Jellyfin.Dialog.Amber" parent="Theme.Jellyfin.Dialog">
         <item name="colorAccent">@color/lumafin_accent_amber</item>
         <item name="android:colorAccent">@color/lumafin_accent_amber</item>
+        <item name="android:colorBackground">@color/lumafin_amber_surface</item>
+        <item name="android:colorBackgroundFloating">@color/lumafin_amber_surface</item>
     </style>
 
     <style name="Theme.Jellyfin.Rose" parent="Theme.Jellyfin">
@@ -54,11 +100,21 @@
         <item name="defaultSearchColor">@color/lumafin_accent_rose</item>
         <item name="buttonDefaultHighlightBackground">@color/lumafin_accent_rose</item>
         <item name="controlIconForegroundActive">@color/lumafin_accent_rose</item>
+        <item name="progressPrimary">@color/lumafin_accent_rose</item>
+        <item name="android:colorPrimary">@color/lumafin_rose_raised</item>
+        <item name="android:colorPrimaryDark">@color/lumafin_rose_raised</item>
+        <item name="android:colorButtonNormal">@color/lumafin_rose_raised</item>
+        <item name="cardImageBackground">@color/lumafin_rose_raised</item>
+        <item name="android:colorBackground">@color/lumafin_rose_background</item>
+        <item name="android:colorBackgroundFloating">@color/lumafin_rose_surface</item>
+        <item name="lumafinFocusRow">@color/lumafin_rose_focus_row</item>
         <item name="android:dialogTheme">@style/Theme.Jellyfin.Dialog.Rose</item>
     </style>
 
     <style name="Theme.Jellyfin.Dialog.Rose" parent="Theme.Jellyfin.Dialog">
         <item name="colorAccent">@color/lumafin_accent_rose</item>
         <item name="android:colorAccent">@color/lumafin_accent_rose</item>
+        <item name="android:colorBackground">@color/lumafin_rose_surface</item>
+        <item name="android:colorBackgroundFloating">@color/lumafin_rose_surface</item>
     </style>
 </resources>

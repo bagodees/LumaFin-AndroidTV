@@ -245,7 +245,7 @@ private fun TimeChip(label: String, selected: Boolean, onClick: () -> Unit, modi
 		onClick = onClick,
 		shape = RoundedCornerShape(50),
 		colors = ButtonDefaults.colors(
-			containerColor = if (selected) LumaFinPalette.Selected else Color(0xFF26395E),
+			containerColor = if (selected) LumaFinPalette.Selected else LumaFinPalette.Control,
 			contentColor = if (selected) LumaFinPalette.SelectedText else Color.White,
 		),
 		modifier = modifier.height(44.dp),

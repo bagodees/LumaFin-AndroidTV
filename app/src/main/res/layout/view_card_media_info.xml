@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="170dp"
     android:layout_height="wrap_content"
-    android:background="@color/grey"
+    android:background="?attr/cardImageBackground"
     android:orientation="vertical">
 
     <TextView

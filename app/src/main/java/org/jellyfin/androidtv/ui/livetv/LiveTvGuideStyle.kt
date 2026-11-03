@@ -51,9 +51,9 @@ object LiveTvGuideStyle {
 			cornerRadius = 8.dp(context).toFloat()
 			if (border != null) setStroke((if (strong) 3 else 2).dp(context), border)
 		}
-		val rest = if (tint != 0) ColorUtils.compositeColors(tint, color(R.color.lumafin_surface)) else color(R.color.lumafin_surface)
+		val rest = if (tint != 0) ColorUtils.compositeColors(tint, LumaFinPalette.surfaceArgb) else LumaFinPalette.surfaceArgb
 		val states = StateListDrawable().apply {
-			addState(intArrayOf(android.R.attr.state_focused), shape(color(R.color.lumafin_focus_row), if (strong) Color.WHITE else LumaFinPalette.accentArgb))
+			addState(intArrayOf(android.R.attr.state_focused), shape(LumaFinPalette.focusedRowArgb, if (strong) Color.WHITE else LumaFinPalette.accentArgb))
 			addState(intArrayOf(), shape(rest))
 		}
 		// Leaves a thin gap between cells instead of the old border lines
@@ -70,14 +70,14 @@ object LiveTvGuideStyle {
 	@JvmStatic
 	fun apply(binding: LiveTvGuideBinding) {
 		val context = binding.root.context
-		val background = ContextCompat.getColor(context, R.color.lumafin_background)
+		val background = LumaFinPalette.backgroundArgb
 		listOf(binding.channelScroller, binding.programVScroller, binding.timelineHScroller, binding.displayDate)
 			.forEach { it.setBackgroundColor(background) }
 		binding.clock.homeButton.visibility = View.GONE
 		binding.title.typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
 		binding.title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 28f)
 		binding.title.setTextColor(ContextCompat.getColor(context, R.color.lumafin_text))
-		binding.summary.setTextColor(ContextCompat.getColor(context, R.color.lumafin_secondary_text))
+		binding.summary.setTextColor(LumaFinPalette.secondaryTextArgb)
 		binding.programImage.clipToOutline = true
 		binding.programImage.background = GradientDrawable().apply { cornerRadius = 12.dp(context).toFloat(); setColor(Color.TRANSPARENT) }
 		// Same rounded buttons as the details pages
@@ -126,7 +126,7 @@ object LiveTvGuideStyle {
 	/** Timeline labels in the secondary text color. */
 	@JvmStatic
 	fun styleTimeLabel(label: TextView) {
-		label.setTextColor(ColorStateList.valueOf(ContextCompat.getColor(label.context, R.color.lumafin_secondary_text)))
+		label.setTextColor(ColorStateList.valueOf(LumaFinPalette.secondaryTextArgb))
 		label.typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
 	}
 }

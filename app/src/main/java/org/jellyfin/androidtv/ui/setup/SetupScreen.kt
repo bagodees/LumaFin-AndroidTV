@@ -121,9 +121,9 @@ fun SetupButton(
 		modifier = modifier,
 		enabled = enabled,
 		colors = ButtonDefaults.colors(
-			containerColor = SetupButtonColor,
+			containerColor = LumaFinPalette.Control,
 			contentColor = Color.White,
-			disabledContainerColor = SetupButtonColor.copy(alpha = 0.5f),
+			disabledContainerColor = LumaFinPalette.Control.copy(alpha = 0.5f),
 			disabledContentColor = LumaFinPalette.SecondaryText,
 		),
 		contentPadding = PaddingValues(horizontal = 24.dp, vertical = 12.dp),
@@ -133,8 +133,6 @@ fun SetupButton(
 		}
 	}
 }
-
-private val SetupButtonColor = Color(0xFF26395E)
 
 /** A focusable row card: a round badge, a name and a detail line, and an optional trailing status. */
 @Composable

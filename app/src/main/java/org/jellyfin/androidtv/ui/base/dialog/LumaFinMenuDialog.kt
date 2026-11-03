@@ -38,7 +38,7 @@ internal class LumaFinMenuDialog(
 	private val root = LinearLayout(context).apply {
 		orientation = LinearLayout.VERTICAL
 		setPadding(20.dp(context), 20.dp(context), 20.dp(context), 16.dp(context))
-		background = shape(color(R.color.lumafin_surface), 20)
+		background = shape(LumaFinPalette.surfaceArgb, 20)
 	}
 	private val rows = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
 	private val footer = LinearLayout(context).apply { gravity = Gravity.END; orientation = LinearLayout.HORIZONTAL }
@@ -57,7 +57,7 @@ internal class LumaFinMenuDialog(
 		if (!description.isNullOrBlank()) root.addView(text(description, 13f).apply {
 			message = this
 			setPadding(0, 6.dp(context), 0, 12.dp(context))
-			setTextColor(color(if (highContrast) R.color.lumafin_text else R.color.lumafin_secondary_text))
+			setTextColor(if (highContrast) color(R.color.lumafin_text) else LumaFinPalette.secondaryTextArgb)
 		})
 		val scroll = ScrollView(context).apply {
 			isFillViewport = false
@@ -90,7 +90,7 @@ internal class LumaFinMenuDialog(
 		val labels = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
 		labels.addView(text(label, 16f, true).apply { setTextColor(color(R.color.lumafin_text)) })
 		if (value != null) labels.addView(text(value, 13f).apply {
-			setTextColor(color(if (highContrast) R.color.lumafin_text else R.color.lumafin_secondary_text))
+			setTextColor(if (highContrast) color(R.color.lumafin_text) else LumaFinPalette.secondaryTextArgb)
 			setPadding(0, 3.dp(context), 0, 0)
 		})
 		row.addView(labels, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
@@ -102,10 +102,10 @@ internal class LumaFinMenuDialog(
 					true -> { setImageResource(R.drawable.ic_check); setColorFilter(LumaFinPalette.accentArgb) }
 					false -> setImageDrawable(GradientDrawable().apply {
 						shape = GradientDrawable.OVAL
-						setStroke(2.dp(context), color(R.color.lumafin_muted))
+						setStroke(2.dp(context), LumaFinPalette.mutedArgb)
 						setSize(18.dp(context), 18.dp(context))
 					})
-					null -> { setImageResource(R.drawable.ic_settings_chevron); setColorFilter(color(R.color.lumafin_muted)) }
+					null -> { setImageResource(R.drawable.ic_settings_chevron); setColorFilter(LumaFinPalette.mutedArgb) }
 				}
 				scaleType = ImageView.ScaleType.CENTER_INSIDE
 			}
@@ -136,12 +136,12 @@ internal class LumaFinMenuDialog(
 		val content = LinearLayout(context).apply {
 			orientation = LinearLayout.VERTICAL
 			setPadding(16.dp(context), 16.dp(context), 16.dp(context), 16.dp(context))
-			background = shape(color(R.color.lumafin_raised), 12)
+			background = shape(LumaFinPalette.raisedArgb, 12)
 		}
 		content.addView(text(label, 16f, true).apply { setTextColor(color(R.color.lumafin_text)) })
 		if (!detail.isNullOrBlank()) content.addView(text(detail, 13f).apply {
 			setPadding(0, 6.dp(context), 0, 0)
-			setTextColor(color(if (highContrast) R.color.lumafin_text else R.color.lumafin_secondary_text))
+			setTextColor(if (highContrast) color(R.color.lumafin_text) else LumaFinPalette.secondaryTextArgb)
 		})
 		rows.addView(content)
 	}
@@ -174,8 +174,8 @@ internal class LumaFinMenuDialog(
 			background = focusBackground()
 		}
 		fun render() {
-			track.background = shape((if (state) LumaFinPalette.accentArgb else color(R.color.lumafin_muted)).let { if (state) it else Color.argb(128, Color.red(it), Color.green(it), Color.blue(it)) }, 11)
-			thumb.background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(color(if (state) R.color.lumafin_background else R.color.lumafin_text)) }
+			track.background = shape((if (state) LumaFinPalette.accentArgb else LumaFinPalette.mutedArgb).let { if (state) it else Color.argb(128, Color.red(it), Color.green(it), Color.blue(it)) }, 11)
+			thumb.background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(if (state) LumaFinPalette.backgroundArgb else color(R.color.lumafin_text)) }
 			(thumb.layoutParams as FrameLayout.LayoutParams).gravity = Gravity.CENTER_VERTICAL or (if (state) Gravity.END else Gravity.START)
 			thumb.requestLayout()
 			row.contentDescription = "$label, ${if (state) on else off}"
@@ -196,7 +196,7 @@ internal class LumaFinMenuDialog(
 			gravity = Gravity.CENTER
 			minimumHeight = 42.dp(context)
 			setPadding(18.dp(context), 8.dp(context), 18.dp(context), 8.dp(context))
-			setTextColor(color(if (primary) R.color.lumafin_background else R.color.lumafin_text))
+			setTextColor(if (primary) LumaFinPalette.backgroundArgb else color(R.color.lumafin_text))
 			background = focusBackground(primary)
 			isFocusable = true
 			isClickable = true
@@ -272,8 +272,8 @@ internal class LumaFinMenuDialog(
 		if (stroke != null) setStroke((if (strongFocus) 3 else 2).dp(context), stroke)
 	}
 	private fun focusBackground(primary: Boolean = false) = StateListDrawable().apply {
-		addState(intArrayOf(android.R.attr.state_focused), shape(if (primary) LumaFinPalette.accentArgb else color(R.color.lumafin_focus_row), 12,
+		addState(intArrayOf(android.R.attr.state_focused), shape(if (primary) LumaFinPalette.accentArgb else LumaFinPalette.focusedRowArgb, 12,
 			if (strongFocus || primary) Color.WHITE else LumaFinPalette.accentArgb))
-		addState(intArrayOf(), shape(if (primary) LumaFinPalette.accentArgb else color(R.color.lumafin_raised), 12))
+		addState(intArrayOf(), shape(if (primary) LumaFinPalette.accentArgb else LumaFinPalette.raisedArgb, 12))
 	}
 }

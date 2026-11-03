@@ -106,13 +106,13 @@ private class TabView(context: Context) : AppCompatTextView(context) {
 		// The picked season is a light pill; focus adds the usual outline
 		background = StateListDrawable().apply {
 			addState(intArrayOf(android.R.attr.state_focused, android.R.attr.state_checked), pill(color(R.color.lumafin_text), focusBorder))
-			addState(intArrayOf(android.R.attr.state_focused), pill(color(R.color.lumafin_focus_row), focusBorder))
+			addState(intArrayOf(android.R.attr.state_focused), pill(LumaFinPalette.focusedRowArgb, focusBorder))
 			addState(intArrayOf(android.R.attr.state_checked), pill(color(R.color.lumafin_text)))
-			addState(intArrayOf(), pill(color(R.color.lumafin_raised)))
+			addState(intArrayOf(), pill(LumaFinPalette.raisedArgb))
 		}
 		setTextColor(ColorStateList(
 			arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf(android.R.attr.state_focused), intArrayOf()),
-			intArrayOf(color(R.color.lumafin_background), color(R.color.lumafin_text), color(R.color.lumafin_secondary_text)),
+			intArrayOf(LumaFinPalette.backgroundArgb, color(R.color.lumafin_text), LumaFinPalette.secondaryTextArgb),
 		))
 		typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
 		textSize = 14f

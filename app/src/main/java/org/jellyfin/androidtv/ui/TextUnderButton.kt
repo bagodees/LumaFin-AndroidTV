@@ -1,5 +1,6 @@
 package org.jellyfin.androidtv.ui
 
+import org.jellyfin.androidtv.ui.base.LumaFinPalette
 import android.content.Context
 import android.util.AttributeSet
 import android.util.TypedValue
@@ -57,7 +58,7 @@ class TextUnderButton @JvmOverloads constructor(
 		val separator = label.indexOf('\n')
 		if (separator >= 0) binding.label.text = android.text.SpannableString(label).apply {
 			setSpan(android.text.style.AbsoluteSizeSpan(11, true), separator + 1, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-			setSpan(android.text.style.ForegroundColorSpan(androidx.core.content.ContextCompat.getColor(context, org.jellyfin.androidtv.R.color.lumafin_secondary_text)),
+			setSpan(android.text.style.ForegroundColorSpan(LumaFinPalette.secondaryTextArgb),
 				separator + 1, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
 		}
 		binding.label.isDuplicateParentStateEnabled = true

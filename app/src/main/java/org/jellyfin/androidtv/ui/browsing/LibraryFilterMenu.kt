@@ -51,7 +51,7 @@ fun createHideWatchedButton(context: Context) = TextView(context).apply {
 		addState(intArrayOf(android.R.attr.state_focused, android.R.attr.state_activated),
 			circle(LumaFinPalette.accentArgb, LumaFinPalette.selectedTextArgb))
 		addState(intArrayOf(android.R.attr.state_focused), circle(LumaFinPalette.accentArgb))
-		addState(intArrayOf(android.R.attr.state_activated), circle(ContextCompat.getColor(context, R.color.lumafin_raised), LumaFinPalette.selectedTextArgb))
+		addState(intArrayOf(android.R.attr.state_activated), circle(LumaFinPalette.raisedArgb, LumaFinPalette.selectedTextArgb))
 		addState(intArrayOf(), circle(Color.TRANSPARENT))
 	}
 }
