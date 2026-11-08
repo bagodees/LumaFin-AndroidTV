@@ -70,6 +70,8 @@ import org.jellyfin.androidtv.ui.base.button.Button
 import org.jellyfin.androidtv.ui.base.button.ButtonBase
 import org.jellyfin.androidtv.ui.base.button.ButtonDefaults
 import org.jellyfin.androidtv.ui.base.dialog.DialogBase
+import org.jellyfin.androidtv.ui.itemdetail.ThemeMusic
+import androidx.compose.runtime.DisposableEffect
 import org.jellyfin.androidtv.ui.base.Text
 import org.jellyfin.androidtv.ui.base.LumaFinPalette
 import org.jellyfin.androidtv.ui.base.rememberAccessibilityOptions
@@ -171,6 +173,12 @@ fun QuickUserSwitcher(
 	val scope = rememberCoroutineScope()
 	val controller = remember { QuickUserSwitchController(sessions, preferences) }
 	val pinLock = koinInject<PinLock>()
+	// Over a details page the picker covers the page without pausing it, so it quiets the theme song itself (#99)
+	val themeMusic = koinInject<ThemeMusic>()
+	if (!embedded) DisposableEffect(Unit) {
+		themeMusic.setOverlay("user_switcher", true)
+		onDispose { themeMusic.setOverlay("user_switcher", false) }
+	}
 	// The user waiting on their PIN (#98); the picker comes back if it's cancelled
 	var pinFor by remember { mutableStateOf<User?>(null) }
 	var pinCancelled by remember { mutableStateOf(false) }
@@ -241,7 +249,7 @@ fun QuickUserSwitcher(
 						modifier = if (index == 0) Modifier.focusRequester(initialFocus) else Modifier,
 						name = user.name,
 						imageUrl = server?.let { authentication.getUserImageUrl(it, user) },
-						color = profileColors[Math.floorMod(user.id.hashCode(), profileColors.size)],
+						color = LumaFinPalette.profileColor(user.id.hashCode()),
 						current = current,
 						enabled = !busy,
 						onClick = {
@@ -315,7 +323,6 @@ fun QuickUserSwitcher(
 		scrimColor = LumaFinPalette.Background) { content() }
 }
 
-private val profileColors = listOf(Color(0xFF285788), Color(0xFF544288), Color(0xFF236477), Color(0xFF35458A), Color(0xFF674576))
 
 @Composable
 private fun UserProfileCard(
@@ -360,8 +367,9 @@ private fun UserProfileCard(
 		Text(name, color = if (focused) Color.White else LumaFinPalette.SecondaryText, fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
 			textAlign = TextAlign.Center, maxLines = 2, minLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth())
 		// Current account uses the purple "active" chip from the rest of the app; the empty slot keeps cards aligned.
+		// Nothing here is selected-but-unfocused, so the label stays purple with the violet accent too (no cyan swap).
 		Box(Modifier.height(24.dp), contentAlignment = Alignment.Center) {
-			if (current) Text(currentLabel, color = LumaFinPalette.SelectedText, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+			if (current) Text(currentLabel, color = LumaFinPalette.Purple, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
 				modifier = Modifier.background(LumaFinPalette.Selected, RoundedCornerShape(12.dp)).padding(horizontal = 10.dp, vertical = 3.dp))
 		}
 	}

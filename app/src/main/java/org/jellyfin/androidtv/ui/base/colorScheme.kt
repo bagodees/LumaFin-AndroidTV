@@ -33,6 +33,10 @@ internal object LumaFinPalette {
 	/** Progress fill: LumaFin's blue beside cyan, otherwise the accent itself. */
 	val Blue: Color get() = if (Accent == Cyan) Color(0xFF679BFF) else Accent
 
+	/** Profile tiles without a picture: LumaFin's blues, or the accent's hue at the same depths. */
+	private val profileNavies = longArrayOf(0xFF285788, 0xFF544288, 0xFF236477, 0xFF35458A, 0xFF674576)
+	fun profileColor(seed: Int): Color = tinted(profileNavies[Math.floorMod(seed, profileNavies.size)])
+
 	/** [navy] with the accent's hue, keeping its saturation and lightness. */
 	private fun tinted(navy: Long): Color {
 		if (Accent == Cyan) return Color(navy)

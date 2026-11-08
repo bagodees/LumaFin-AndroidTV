@@ -1,7 +1,13 @@
 package org.jellyfin.androidtv.ui.settings.screen.authentication
 
 import android.widget.Toast
+import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,7 +50,13 @@ fun SignInSettingsLock(content: @Composable () -> Unit) {
 	val current = session
 	var unlocked by remember { mutableStateOf(false) }
 	if (current == null || unlocked || !pinLock.hasPin(current.serverId, current.userId) || pinLock.settingsUnlocked()) {
-		content()
+		// Right after the PIN, the pad that had focus is gone: hand focus to this page, not the menu beside it
+		val pageFocus = remember { FocusRequester() }
+		Box(Modifier.focusRequester(pageFocus).focusGroup()) { content() }
+		if (unlocked) LaunchedEffect(Unit) {
+			withFrameNanos { }
+			runCatching { pageFocus.requestFocus() }
+		}
 		return
 	}
 	PinGate(
@@ -77,6 +89,17 @@ fun SettingsAuthenticationPinScreen() {
 	var step by remember { mutableStateOf(PinStep.NONE) }
 	var firstPin by remember { mutableStateOf("") }
 	var mismatch by remember { mutableStateOf(false) }
+	// Back from the pad (saved or cancelled), focus returns to Set/Change PIN rather than the menu beside it
+	val setFocus = remember { FocusRequester() }
+	var returning by remember { mutableStateOf(false) }
+	LaunchedEffect(step) {
+		if (step != PinStep.NONE) returning = true
+		else if (returning) {
+			withFrameNanos { }
+			runCatching { setFocus.requestFocus() }
+			returning = false
+		}
+	}
 
 	when (step) {
 		PinStep.NEW -> PinPadScreen(
@@ -126,7 +149,7 @@ fun SettingsAuthenticationPinScreen() {
 				SettingsButton(
 					headingContent = { Text(stringResource(if (hasPin) R.string.pin_change else R.string.pin_set)) },
 					onClick = { mismatch = false; step = PinStep.NEW },
-					modifier = Modifier.focusKey("pin_set"),
+					modifier = Modifier.focusKey("pin_set", setFocus),
 				)
 			}
 			if (hasPin) item {
@@ -135,6 +158,8 @@ fun SettingsAuthenticationPinScreen() {
 					onClick = {
 						pinLock.removePin(session.serverId, session.userId)
 						hasPin = false
+						// This button goes away with the PIN; keep focus on the page
+						runCatching { setFocus.requestFocus() }
 						Toast.makeText(context, R.string.pin_removed, Toast.LENGTH_SHORT).show()
 					},
 					modifier = Modifier.focusKey("pin_remove"),

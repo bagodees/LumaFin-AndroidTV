@@ -60,10 +60,16 @@ class ThemeMusic(
 	private var loadJob: Job? = null
 	private var fadeJob: Job? = null
 	private var leaveJob: Job? = null
+	/** The details page showing now, so the song can come back when something covering it closes. */
+	private var detailsItem: BaseItemDto? = null
+	/** Settings or the profile picker open over the page; they don't pause it, so they say so here. */
+	private val overlays = mutableSetOf<String>()
 
 	/** A details page for [item] is showing. */
 	fun onDetails(item: BaseItemDto) {
 		leaveJob?.cancel()
+		detailsItem = item
+		if (overlays.isNotEmpty()) return
 		val volume = userPreferences[UserPreferences.themeMusic].volume
 		val key = themeMusicKey(item)
 		if (volume <= 0f || key == null) {
@@ -93,10 +99,23 @@ class ThemeMusic(
 
 	/** The details page went away; stop unless another page of the same show takes over. */
 	fun onLeave() {
+		detailsItem = null
 		leaveJob?.cancel()
 		leaveJob = scope.launch {
 			delay(LEAVE_GRACE_MS)
 			stop()
+		}
+	}
+
+	/**
+	 * Something that covers the details page without pausing it ([name]: Settings, the profile picker) opened or
+	 * closed. The song stops under it and starts again when the page is back in view, with any new setting.
+	 */
+	fun setOverlay(name: String, shown: Boolean) {
+		if (shown) {
+			if (overlays.add(name)) stop()
+		} else if (overlays.remove(name) && overlays.isEmpty()) {
+			detailsItem?.let(::onDetails)
 		}
 	}
 

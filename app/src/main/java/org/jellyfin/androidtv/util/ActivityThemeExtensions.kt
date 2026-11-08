@@ -44,7 +44,7 @@ fun FragmentActivity.applyTheme() {
 	val viewModel by viewModels<ThemeViewModel>()
 	val userPreferences by inject<UserPreferences>()
 	val theme = userPreferences[UserPreferences.appTheme]
-	LumaFinPalette.Accent = Color(theme.accent)
+	applyAccent(userPreferences)
 	val textScale = userPreferences[UserPreferences.textScale]
 
 	// Text size is applied in attachBaseContext, so a change needs a fresh activity.
@@ -68,6 +68,14 @@ fun FragmentActivity.applyTheme() {
 			setTheme(theme.style)
 		}
 	}
+}
+
+/**
+ * Points the Compose accent at the active account's choice (#90). The accent is saved per account, so screens shown
+ * after the account loads but before a new activity (the startup PIN screen, #98) call this again.
+ */
+fun applyAccent(userPreferences: UserPreferences) {
+	LumaFinPalette.Accent = Color(userPreferences[UserPreferences.appTheme].accent)
 }
 
 /**

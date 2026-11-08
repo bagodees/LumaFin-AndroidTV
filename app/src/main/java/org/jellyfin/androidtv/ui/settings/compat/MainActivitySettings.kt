@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
+import org.jellyfin.androidtv.ui.itemdetail.ThemeMusic
 import org.jellyfin.androidtv.ui.navigation.Destinations
 import org.jellyfin.androidtv.ui.navigation.LocalRouter
 import org.jellyfin.androidtv.ui.navigation.NavigationRepository
@@ -21,6 +22,9 @@ fun MainActivitySettings() {
 	val viewModel = koinActivityViewModel<SettingsViewModel>()
 	val visible by viewModel.visible.collectAsState()
 	val navigationRepository = koinInject<NavigationRepository>()
+	// Settings cover a details page without pausing it: stop its theme song, and start it again after (#99)
+	val themeMusic = koinInject<ThemeMusic>()
+	LaunchedEffect(visible) { themeMusic.setOverlay("settings", visible) }
 
 	ProvideRouter(routes, Routes.MAIN) {
 		val router = LocalRouter.current

@@ -122,7 +122,11 @@ class FitsTonightFragment : Fragment() {
 		LaunchedEffect(Unit) { loaded = repository.load() }
 
 		val now = remember(choice, until, loaded) { LocalTime.now() }
-		val available = if (choice == FitsTime.UNTIL) minutesUntil(now, LocalTime.ofSecondOfDay(until * 60L)) else choice.minutes
+		val untilTime = LocalTime.ofSecondOfDay(until * 60L)
+		// A finish time from an earlier evening has gone by: show "Until…" and fall back to the usual hour
+		val untilAhead = untilIsAhead(now, untilTime)
+		val selected = if (choice == FitsTime.UNTIL && !untilAhead) FitsTime.Default else choice
+		val available = if (selected == FitsTime.UNTIL) minutesUntil(now, untilTime) else selected.minutes
 		val groups = remember(loaded, available) { loaded?.let { pickFits(it.candidates, available) } }
 		val chipFocus = remember { FocusRequester() }
 		val listState = rememberLazyListState()
@@ -144,11 +148,14 @@ class FitsTonightFragment : Fragment() {
 				Spacer(Modifier.height(14.dp))
 				Row(Modifier.focusRestorer().focusGroup(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
 					for (time in FitsTime.entries) {
-						val label = if (time == FitsTime.UNTIL) stringResource(R.string.fits_time_until, formatClock(LocalTime.ofSecondOfDay(until * 60L)))
-							else stringResource(timeLabel(time))
+						val label = when {
+							time != FitsTime.UNTIL -> stringResource(timeLabel(time))
+							untilAhead -> stringResource(R.string.fits_time_until, formatClock(untilTime))
+							else -> stringResource(R.string.fits_time_until_pick)
+						}
 						TimeChip(
 							label = label,
-							selected = time == choice,
+							selected = time == selected,
 							onClick = {
 								if (time == FitsTime.UNTIL) pickUntil(now) { minutes ->
 									until = minutes
@@ -156,7 +163,7 @@ class FitsTonightFragment : Fragment() {
 									choose(FitsTime.UNTIL)
 								} else choose(time)
 							},
-							modifier = if (time == choice) Modifier.focusRequester(chipFocus) else Modifier,
+							modifier = if (time == selected) Modifier.focusRequester(chipFocus) else Modifier,
 						)
 					}
 				}

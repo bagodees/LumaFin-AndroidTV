@@ -51,6 +51,8 @@ import org.jellyfin.androidtv.ui.startup.fragment.SplashFragment
 import org.jellyfin.androidtv.ui.startup.fragment.StartupToolbarFragment
 import org.jellyfin.androidtv.util.applyTextScale
 import org.jellyfin.androidtv.util.installFocusOutline
+import org.jellyfin.androidtv.preference.UserPreferences
+import org.jellyfin.androidtv.util.applyAccent
 import org.jellyfin.androidtv.util.applyTheme
 import org.jellyfin.androidtv.util.createBundle
 import org.jellyfin.sdk.api.client.ApiClient
@@ -89,6 +91,7 @@ open class StartupActivity : FragmentActivity() {
 	private val socketListener: SocketHandler by inject()
 	private val firstRunSetup: FirstRunSetup by inject()
 	private val pinLock: PinLock by inject()
+	private val userPreferences: UserPreferences by inject()
 
 	private lateinit var binding: ActivityStartupBinding
 
@@ -172,8 +175,9 @@ open class StartupActivity : FragmentActivity() {
 				val currentUser = userRepository.currentUser.first { it != null }
 				Timber.i("CurrentUser changed to ${currentUser?.id} while waiting for startup.")
 
-				// Opening straight into a PIN-protected account asks for the PIN first (#98)
+				// Opening straight into a PIN-protected account asks for the PIN first (#98), in that account's accent
 				if (pinLock.needsPin(session.serverId, session.userId)) {
+					applyAccent(userPreferences)
 					showPinGate(session.serverId, session.userId)
 					return@onEach
 				}
@@ -182,7 +186,10 @@ open class StartupActivity : FragmentActivity() {
 				lifecycleScope.launch {
 					openNextActivity()
 				}
-			} else showAccountPicker()
+			} else {
+				applyAccent(userPreferences)
+				showAccountPicker()
+			}
 		}.launchIn(lifecycleScope)
 
 	private suspend fun showAccountPicker() {

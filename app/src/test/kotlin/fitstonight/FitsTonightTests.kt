@@ -9,6 +9,7 @@ import org.jellyfin.androidtv.ui.fitstonight.FitsTime
 import org.jellyfin.androidtv.ui.fitstonight.MAX_PICKS
 import org.jellyfin.androidtv.ui.fitstonight.minutesUntil
 import org.jellyfin.androidtv.ui.fitstonight.pickFits
+import org.jellyfin.androidtv.ui.fitstonight.untilIsAhead
 import java.time.LocalTime
 import java.util.UUID
 
@@ -74,5 +75,13 @@ class FitsTonightTests : FunSpec({
 		minutesUntil(LocalTime.of(23, 30), LocalTime.of(0, 30)) shouldBe 60
 		FitsTime.fromMinutes(90) shouldBe FitsTime.HOUR_AND_HALF
 		FitsTime.fromMinutes(7) shouldBe FitsTime.Default
+	}
+
+	test("A finish time that has gone by isn't offered as tonight's") {
+		untilIsAhead(LocalTime.of(21, 0), LocalTime.of(23, 0)) shouldBe true
+		untilIsAhead(LocalTime.of(23, 30), LocalTime.of(1, 0)) shouldBe true
+		// 11:00 PM saved, now 11:47 PM: that was 47 minutes ago, not 23 hours ahead
+		untilIsAhead(LocalTime.of(23, 47), LocalTime.of(23, 0)) shouldBe false
+		untilIsAhead(LocalTime.of(9, 0), LocalTime.of(23, 0)) shouldBe false
 	}
 })

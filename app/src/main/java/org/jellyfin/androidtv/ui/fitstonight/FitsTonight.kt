@@ -26,6 +26,12 @@ fun minutesUntil(now: LocalTime, until: LocalTime): Int {
 	return if (difference > 0) difference else difference + 24 * 60
 }
 
+/** The longest an "Until" time can still be ahead; one further off is a past evening's time (the picker offers six hours). */
+private const val UNTIL_AHEAD_MINUTES = 12 * 60
+
+/** Whether a saved "Until" time is still to come tonight, rather than a time that has already gone by. */
+fun untilIsAhead(now: LocalTime, until: LocalTime): Boolean = minutesUntil(now, until) <= UNTIL_AHEAD_MINUTES
+
 enum class FitsGroup { RESUME, NEXT_EPISODE, SOMETHING_NEW, UNKNOWN_LENGTH }
 
 /**
