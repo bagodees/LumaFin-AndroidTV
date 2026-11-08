@@ -148,6 +148,7 @@ public class FullDetailsFragment extends Fragment implements RecordingIndicatorV
     private final Lazy<DataRefreshService> dataRefreshService = inject(DataRefreshService.class);
     private final Lazy<BackgroundService> backgroundService = inject(BackgroundService.class);
     final Lazy<MediaManager> mediaManager = inject(MediaManager.class);
+    private final Lazy<ThemeMusic> themeMusic = inject(ThemeMusic.class);
     private final Lazy<MarkdownRenderer> markdownRenderer = inject(MarkdownRenderer.class);
     private final Lazy<CustomMessageRepository> customMessageRepository = inject(CustomMessageRepository.class);
     final Lazy<NavigationRepository> navigationRepository = inject(NavigationRepository.class);
@@ -243,6 +244,8 @@ public class FullDetailsFragment extends Fragment implements RecordingIndicatorV
     public void onResume() {
         super.onResume();
         seriesFocus.returning();
+        // Back from a season or episode of the same show keeps its theme song going
+        if (mBaseItem != null && mChannelId == null) themeMusic.getValue().onDetails(mBaseItem);
         final boolean restoreExtras = returnToExtras;
         returnToExtras = false;
 
@@ -303,6 +306,7 @@ public class FullDetailsFragment extends Fragment implements RecordingIndicatorV
     @Override
     public void onPause() {
         seriesFocus.leaving();
+        themeMusic.getValue().onLeave();
         super.onPause();
         stopClock();
     }
@@ -530,6 +534,7 @@ public class FullDetailsFragment extends Fragment implements RecordingIndicatorV
         // The side menu highlights the library this item lives in
         SideMenuFrame.setLibrary(getView(), item);
         backgroundService.getValue().setBackground(item);
+        if (item != null && mChannelId == null) themeMusic.getValue().onDetails(item);
         if (mBaseItem != null) {
             if (mChannelId != null) {
                 mBaseItem = JavaCompat.copyWithParentId(mBaseItem, mChannelId);
@@ -1396,6 +1401,7 @@ public class FullDetailsFragment extends Fragment implements RecordingIndicatorV
                 }
 
                 interactionTracker.getValue().notifyStartSession(item, response);
+                themeMusic.getValue().stopForPlayback();
                 KoinJavaComponent.<PlaybackLauncher>get(PlaybackLauncher.class).launch(getContext(), response, pos, false, 0, shuffle);
             }
         });
@@ -1404,6 +1410,7 @@ public class FullDetailsFragment extends Fragment implements RecordingIndicatorV
     void play(final List<BaseItemDto> items, final int pos, final boolean shuffle) {
         if (items.isEmpty()) return;
         if (shuffle) Collections.shuffle(items);
+        themeMusic.getValue().stopForPlayback();
         KoinJavaComponent.<PlaybackLauncher>get(PlaybackLauncher.class).launch(getContext(), items, pos);
     }
 }

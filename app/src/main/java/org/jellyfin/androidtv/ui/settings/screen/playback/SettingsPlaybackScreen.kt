@@ -116,6 +116,19 @@ fun SettingsPlaybackScreen() {
 		}
 
 		item {
+			val themeMusic by rememberPreference(userPreferences, UserPreferences.themeMusic)
+			ListButton(
+				navigates = true,
+				leadingContent = { Icon(painterResource(R.drawable.ic_music_album), contentDescription = null) },
+				headingContent = { Text(stringResource(R.string.theme_music)) },
+				captionContent = { Text(stringResource(R.string.theme_music_caption)) },
+				trailingContent = { SettingsValue(stringResource(themeMusic.nameRes)) },
+				onClick = { router.push(Routes.PLAYBACK_THEME_MUSIC) },
+				modifier = Modifier.focusKey(Routes.PLAYBACK_THEME_MUSIC)
+			)
+		}
+
+		item {
 			val quality by rememberPreference(userPreferences, UserPreferences.streamingQuality)
 			ListButton(
 				navigates = true,

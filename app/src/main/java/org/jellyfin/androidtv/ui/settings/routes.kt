@@ -131,6 +131,7 @@ object Routes {
 	const val PLAYBACK_PHOTO_PLAYER = "/playback/photo-player"
 	const val PLAYBACK_AUTOPLAY = "/playback/autoplay"
 	const val PLAYBACK_NEXT_UP = "/playback/next-up"
+	const val PLAYBACK_THEME_MUSIC = "/playback/theme-music"
 	const val PLAYBACK_NEXT_UP_BEHAVIOR = "/playback/next-up/behavior"
 	const val PLAYBACK_INACTIVITY_PROMPT = "/playback/inactivity-prompt"
 	const val PLAYBACK_PREROLLS = "/playback/prerolls"
@@ -303,6 +304,9 @@ val routes = mapOf<String, RouteComposable>(
 	},
 	Routes.PLAYBACK_AUTOPLAY to {
 		SettingsPlaybackAutoplayScreen()
+	},
+	Routes.PLAYBACK_THEME_MUSIC to {
+		org.jellyfin.androidtv.ui.settings.screen.playback.SettingsPlaybackThemeMusicScreen()
 	},
 	Routes.PLAYBACK_NEXT_UP to {
 		SettingsPlaybackNextUpScreen()

@@ -193,6 +193,9 @@ class UserPreferences(context: Context, storage: SharedPreferences = PreferenceM
 		 */
 		var cinemaModeEnabled = booleanPreference("pref_enable_cinema_mode", true)
 
+		/** Theme music on details pages (#99), off by default */
+		val themeMusic = enumPreference("theme_music", org.jellyfin.androidtv.preference.constant.ThemeMusicVolume.OFF)
+
 		/**
 		 * Enable still watching
 		 */
