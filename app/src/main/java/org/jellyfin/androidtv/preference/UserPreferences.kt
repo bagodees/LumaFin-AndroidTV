@@ -193,6 +193,10 @@ class UserPreferences(context: Context, storage: SharedPreferences = PreferenceM
 		 */
 		var cinemaModeEnabled = booleanPreference("pref_enable_cinema_mode", true)
 
+		/** Which tab Movies and TV libraries open on (#114), and each library's last tab for "Last used" */
+		val libraryStartTab = enumPreference("library_start_tab", org.jellyfin.androidtv.preference.constant.LibraryStartTab.RECOMMENDED)
+		val libraryLastTabs = stringPreference("library_last_tabs", "")
+
 		/** Theme music on details pages (#99), off by default */
 		val themeMusic = enumPreference("theme_music", org.jellyfin.androidtv.preference.constant.ThemeMusicVolume.OFF)
 

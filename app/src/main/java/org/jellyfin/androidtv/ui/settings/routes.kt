@@ -118,6 +118,7 @@ object Routes {
 	const val CUSTOMIZATION_SUBTITLES_BACKGROUND_COLOR = "/customization/subtitles/background-color"
 	const val CUSTOMIZATION_SUBTITLES_EDGE_COLOR = "/customization/subtitles/edge-color"
 	const val LIBRARIES = "/libraries"
+	const val LIBRARIES_START_TAB = "/libraries/start-tab"
 	const val LIBRARIES_DISPLAY = "/libraries/display/{itemId}/{displayPreferencesId}"
 	const val LIBRARIES_DISPLAY_IMAGE_SIZE = "/libraries/display/{itemId}/{displayPreferencesId}/image-size"
 	const val LIBRARIES_DISPLAY_IMAGE_TYPE = "/libraries/display/{itemId}/{displayPreferencesId}/image-type"
@@ -259,6 +260,9 @@ val routes = mapOf<String, RouteComposable>(
 	},
 	Routes.CUSTOMIZATION_SUBTITLES_EDGE_COLOR to {
 		SettingsSubtitleTextStrokeColorScreen()
+	},
+	Routes.LIBRARIES_START_TAB to {
+		org.jellyfin.androidtv.ui.settings.screen.library.SettingsLibrariesStartTabScreen()
 	},
 	Routes.LIBRARIES to {
 		SettingsLibrariesScreen()

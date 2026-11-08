@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Which tab libraries open on (#114) -->
+    <string name="library_start_tab">Libraries open on</string>
+    <string name="library_start_tab_caption">The tab Movies and TV libraries show first</string>
+    <string name="library_start_tab_description">Recommended shows what to watch next. Library goes straight to everything. Last used reopens each library on the tab you left it on.</string>
+    <string name="library_start_last_used">Last used</string>
+</resources>

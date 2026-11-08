@@ -3,7 +3,7 @@
     <!-- One line under the highlighted category in the full-screen settings (#124) -->
     <string name="settings_category_home_description">Rows, top bar and card style</string>
     <string name="settings_category_appearance_description">Accent color, cards, spoilers and text size</string>
-    <string name="settings_category_libraries_description">Poster size and grid for each library</string>
+    <string name="settings_category_libraries_description">Start tab, poster size and grid for each library</string>
     <string name="settings_category_playback_description">Player, quality, audio and Next Up</string>
     <string name="settings_category_subtitles_description">Size, color and position</string>
     <string name="settings_category_accounts_description">Servers, users and sign-in</string>

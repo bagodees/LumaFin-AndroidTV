@@ -2,6 +2,10 @@ package org.jellyfin.androidtv.ui.settings.screen.library
 
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
+import org.koin.compose.koinInject
+import org.jellyfin.androidtv.preference.UserPreferences
+import org.jellyfin.androidtv.ui.settings.compat.rememberPreference
+import org.jellyfin.androidtv.ui.settings.composable.SettingsValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -30,6 +34,19 @@ fun SettingsLibrariesScreen() {
 			ListSection(
 				overlineContent = { Text(stringResource(R.string.pref_customization).uppercase()) },
 				headingContent = { Text(stringResource(R.string.pref_libraries)) },
+			)
+		}
+
+		item {
+			val userPreferences = koinInject<UserPreferences>()
+			val startTab by rememberPreference(userPreferences, UserPreferences.libraryStartTab)
+			ListButton(
+				navigates = true,
+				headingContent = { Text(stringResource(R.string.library_start_tab)) },
+				captionContent = { Text(stringResource(R.string.library_start_tab_caption)) },
+				trailingContent = { SettingsValue(stringResource(startTab.nameRes)) },
+				onClick = { router.push(Routes.LIBRARIES_START_TAB) },
+				modifier = Modifier.focusKey(Routes.LIBRARIES_START_TAB)
 			)
 		}
 

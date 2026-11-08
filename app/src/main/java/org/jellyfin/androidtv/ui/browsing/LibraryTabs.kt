@@ -2,6 +2,8 @@ package org.jellyfin.androidtv.ui.browsing
 
 import io.github.bagodees.lumafin.core.toprated.loadTopRated
 import android.os.Bundle
+import org.jellyfin.androidtv.preference.constant.libraryStartTabName
+import org.jellyfin.androidtv.preference.constant.rememberLibraryTab
 import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage as CoilImage
 import org.jellyfin.sdk.model.api.ImageType
@@ -159,12 +161,21 @@ class LibraryTabsFragment : Fragment() {
 		if (folder.collectionType == CollectionType.TVSHOWS) listOf(LibraryTab.Recommended, LibraryTab.Library, LibraryTab.Genres, LibraryTab.Studios)
 		else listOf(LibraryTab.Recommended, LibraryTab.Library, LibraryTab.Collections, LibraryTab.Genres)
 	}
+	private val userPreferences by inject<UserPreferences>()
 	private val selected = MutableStateFlow(LibraryTab.Recommended)
 	private var content: FrameLayout? = null
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
-		savedInstanceState?.getString(STATE_TAB)?.let { name -> LibraryTab.entries.firstOrNull { it.name == name } }?.let { selected.value = it }
+		val restored = savedInstanceState?.getString(STATE_TAB)
+		// A new visit opens on the tab the user chose in Settings (#114)
+		val start = restored ?: libraryStartTabName(
+			setting = userPreferences[UserPreferences.libraryStartTab],
+			lastTabs = userPreferences[UserPreferences.libraryLastTabs],
+			folderId = folder.id.toString(),
+			available = tabs.map { it.name },
+		)
+		start?.let { name -> tabs.firstOrNull { it.name == name } }?.let { selected.value = it }
 	}
 
 	override fun onSaveInstanceState(outState: Bundle) {
@@ -207,6 +218,8 @@ class LibraryTabsFragment : Fragment() {
 	private fun show(tab: LibraryTab) {
 		if (tab == selected.value) return
 		selected.value = tab
+		userPreferences[UserPreferences.libraryLastTabs] =
+			rememberLibraryTab(userPreferences[UserPreferences.libraryLastTabs], folder.id.toString(), tab.name)
 		replaceContent(tab)
 	}
 
