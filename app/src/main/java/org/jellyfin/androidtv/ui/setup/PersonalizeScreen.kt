@@ -47,11 +47,16 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImagePainter
 import coil3.compose.rememberAsyncImagePainter
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jellyfin.androidtv.R
 import org.jellyfin.androidtv.preference.UserPreferences
 import org.jellyfin.androidtv.preference.constant.HomeStyle
+import org.jellyfin.androidtv.preference.constant.AppTheme
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import org.jellyfin.androidtv.ui.base.LumaFinPalette
 import org.jellyfin.androidtv.ui.base.Text
 import org.jellyfin.androidtv.ui.base.button.ButtonBase
@@ -99,18 +104,21 @@ fun PersonalizeScreen(
 	val settings = koinActivityViewModel<SettingsViewModel>()
 	var homeStyle by rememberPreference(preferences, UserPreferences.homeStyle)
 	var autoplay by rememberPreference(preferences, UserPreferences.mediaQueuingEnabled)
+	var appTheme by rememberPreference(preferences, UserPreferences.appTheme)
 	var art by remember { mutableStateOf<PreviewArt?>(null) }
 	val selectedFocus = remember { FocusRequester() }
 
 	LaunchedEffect(Unit) {
 		art = withTimeoutOrNull(ART_TIMEOUT_MS) { loadPreviewArt(api) }
 	}
-	LaunchedEffect(Unit) {
-		withFrameNanos { }
-		runCatching { selectedFocus.requestFocus() }
-	}
-
 	DialogBase(visible = true, onDismissRequest = onSkip, scrimColor = LumaFinPalette.Background) {
+		// Start on the selected Home style. This runs inside the dialog's content, once it exists, and just after
+		// the dialog's own focus request (which would otherwise land on whichever button it finds first)
+		LaunchedEffect(Unit) {
+			withFrameNanos { }
+			delay(100)
+			runCatching { selectedFocus.requestFocus() }
+		}
 		SetupScreen(
 			title = stringResource(R.string.first_run_personalize_title),
 			step = if (request.guided) stringResource(R.string.first_run_step, FirstRunSetup.STEP_PERSONALIZE, FirstRunSetup.STEP_COUNT) else null,
@@ -127,7 +135,23 @@ fun PersonalizeScreen(
 					)
 				}
 			}
-			Spacer(Modifier.height(18.dp))
+			Spacer(Modifier.height(12.dp))
+			// Accent color (#90): the whole app recolors as soon as one is picked
+			Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+				Text(stringResource(R.string.pref_accent_color), color = LumaFinPalette.SecondaryText, fontSize = 15.sp,
+					fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(end = 6.dp))
+				for (theme in AppTheme.entries) {
+					AccentSwatch(
+						theme = theme,
+						selected = appTheme == theme,
+						onClick = {
+							appTheme = theme
+							LumaFinPalette.Accent = Color(theme.accent)
+						},
+					)
+				}
+			}
+			Spacer(Modifier.height(10.dp))
 			Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
 				SetupButton(onClick = { autoplay = !autoplay }) {
 					Text(stringResource(if (autoplay) R.string.first_run_autoplay_on else R.string.first_run_autoplay_off))
@@ -179,6 +203,31 @@ private suspend fun loadPreviewArt(api: ApiClient): PreviewArt? = withContext(Di
 	)
 }
 
+@Composable
+private fun AccentSwatch(theme: AppTheme, selected: Boolean, onClick: () -> Unit) {
+	val interactions = remember { MutableInteractionSource() }
+	val focused by interactions.collectIsFocusedAsState()
+	val accessibility = rememberAccessibilityOptions()
+	val name = stringResource(theme.nameRes)
+	val selectedLabel = stringResource(R.string.first_run_selected)
+	val ring = when {
+		focused -> if (accessibility.strongFocus) Color.White else LumaFinPalette.Text
+		selected -> LumaFinPalette.SecondaryText
+		else -> Color.Transparent
+	}
+	ButtonBase(
+		onClick = onClick, interactionSource = interactions, shape = CircleShape,
+		colors = ButtonDefaults.colors(containerColor = Color.Transparent, focusedContainerColor = Color.Transparent),
+		modifier = Modifier
+			.size(36.dp)
+			.graphicsLayer { val s = if (focused) 1.12f else 1f; scaleX = s; scaleY = s }
+			.border(3.dp, ring, CircleShape)
+			.semantics { contentDescription = if (selected) "$name, $selectedLabel" else name },
+	) {
+		Box(Modifier.fillMaxSize().padding(5.dp).clip(CircleShape).background(Color(theme.accent)))
+	}
+}
+
 private fun BaseItemDto.backdrop(api: ApiClient, maxWidth: Int): String? =
 	(itemBackdropImages.firstOrNull() ?: parentBackdropImages.firstOrNull())?.getUrl(api, maxWidth = maxWidth)
 
@@ -200,7 +249,8 @@ private fun StyleChoice(
 		selected -> LumaFinPalette.SelectedText
 		else -> Color.Transparent
 	}
-	Column(Modifier.width(320.dp)) {
+	// Sized so the accent row and the buttons fit below on a 540 dp tall screen
+	Column(Modifier.width(280.dp)) {
 		ButtonBase(
 			onClick = onClick, interactionSource = interactions, shape = shape,
 			colors = ButtonDefaults.colors(containerColor = LumaFinPalette.Surface, focusedContainerColor = LumaFinPalette.Surface,

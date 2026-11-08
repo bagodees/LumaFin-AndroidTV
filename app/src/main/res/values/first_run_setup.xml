@@ -33,9 +33,9 @@
     <string name="first_run_personalize_intro">Optional. You can change all of this later in Settings.</string>
     <string name="first_run_home_style">Home style</string>
     <string name="first_run_selected">Selected</string>
-    <string name="first_run_autoplay_on">Autoplay next episode: On</string>
-    <string name="first_run_autoplay_off">Autoplay next episode: Off</string>
-    <string name="first_run_subtitles">Subtitle language and look</string>
+    <string name="first_run_autoplay_on">Autoplay: On</string>
+    <string name="first_run_autoplay_off">Autoplay: Off</string>
+    <string name="first_run_subtitles">Subtitles</string>
     <string name="first_run_skip">Skip</string>
     <string name="first_run_finish">Finish</string>
     <string name="first_run_close">Close</string>
