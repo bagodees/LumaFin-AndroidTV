@@ -15,6 +15,8 @@ import org.jellyfin.androidtv.ui.settings.screen.authentication.SettingsAuthenti
 import org.jellyfin.androidtv.ui.settings.screen.authentication.SettingsAuthenticationServerScreen
 import org.jellyfin.androidtv.ui.settings.screen.authentication.SettingsAuthenticationServerUserScreen
 import org.jellyfin.androidtv.ui.settings.screen.authentication.SettingsAuthenticationSortByScreen
+import org.jellyfin.androidtv.ui.settings.screen.authentication.SettingsAuthenticationPinScreen
+import org.jellyfin.androidtv.ui.settings.screen.authentication.SignInSettingsLock
 import org.jellyfin.androidtv.ui.settings.screen.customization.SettingsCustomizationBackdropScreen
 import org.jellyfin.androidtv.ui.settings.screen.customization.SettingsCustomizationClockScreen
 import org.jellyfin.androidtv.ui.settings.screen.customization.SettingsCustomizationScreen
@@ -97,6 +99,7 @@ object Routes {
 	const val AUTHENTICATION_SERVER_USER = "/authentication/server/{serverId}/user/{userId}"
 	const val AUTHENTICATION_SORT_BY = "/authentication/sort-by"
 	const val AUTHENTICATION_AUTO_SIGN_IN = "/authentication/auto-sign-in"
+	const val AUTHENTICATION_PIN = "/authentication/pin"
 	const val CUSTOMIZATION = "/customization"
 	const val CUSTOMIZATION_STYLE = "/customization/style"
 	const val CUSTOMIZATION_CARDS = "/customization/cards"
@@ -179,27 +182,34 @@ val routes = mapOf<String, RouteComposable>(
 		SettingsMainScreen()
 	},
 	Routes.AUTHENTICATION to {
-		SettingsAuthenticationScreen(false)
+		SignInSettingsLock { SettingsAuthenticationScreen(false) }
+	},
+	Routes.AUTHENTICATION_PIN to {
+		SignInSettingsLock { SettingsAuthenticationPinScreen() }
 	},
 	Routes.AUTHENTICATION_FROM_LOGIN to {
 		SettingsAuthenticationScreen(true)
 	},
 	Routes.AUTHENTICATION_SERVER to { context ->
-		SettingsAuthenticationServerScreen(
-			serverId = context.parameters["serverId"]?.toUUIDOrNull()!!
-		)
+		SignInSettingsLock {
+			SettingsAuthenticationServerScreen(
+				serverId = context.parameters["serverId"]?.toUUIDOrNull()!!
+			)
+		}
 	},
 	Routes.AUTHENTICATION_SERVER_USER to { context ->
-		SettingsAuthenticationServerUserScreen(
-			serverId = context.parameters["serverId"]?.toUUIDOrNull()!!,
-			userId = context.parameters["userId"]?.toUUIDOrNull()!!
-		)
+		SignInSettingsLock {
+			SettingsAuthenticationServerUserScreen(
+				serverId = context.parameters["serverId"]?.toUUIDOrNull()!!,
+				userId = context.parameters["userId"]?.toUUIDOrNull()!!
+			)
+		}
 	},
 	Routes.AUTHENTICATION_SORT_BY to {
-		SettingsAuthenticationSortByScreen()
+		SignInSettingsLock { SettingsAuthenticationSortByScreen() }
 	},
 	Routes.AUTHENTICATION_AUTO_SIGN_IN to {
-		SettingsAuthenticationAutoSignInScreen()
+		SignInSettingsLock { SettingsAuthenticationAutoSignInScreen() }
 	},
 	Routes.CUSTOMIZATION to {
 		SettingsCustomizationScreen()

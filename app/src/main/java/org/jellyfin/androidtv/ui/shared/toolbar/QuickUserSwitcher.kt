@@ -62,6 +62,10 @@ import org.jellyfin.androidtv.auth.repository.ServerRepository
 import org.jellyfin.androidtv.auth.repository.ServerUserRepository
 import org.jellyfin.androidtv.auth.repository.SessionRepository
 import org.jellyfin.androidtv.auth.store.AuthenticationPreferences
+import org.jellyfin.androidtv.auth.pin.PinLock
+import org.jellyfin.androidtv.ui.pin.PinGate
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import org.jellyfin.androidtv.ui.base.button.Button
 import org.jellyfin.androidtv.ui.base.button.ButtonBase
 import org.jellyfin.androidtv.ui.base.button.ButtonDefaults
@@ -166,6 +170,10 @@ fun QuickUserSwitcher(
 	val activity = LocalActivity.current
 	val scope = rememberCoroutineScope()
 	val controller = remember { QuickUserSwitchController(sessions, preferences) }
+	val pinLock = koinInject<PinLock>()
+	// The user waiting on their PIN (#98); the picker comes back if it's cancelled
+	var pinFor by remember { mutableStateOf<User?>(null) }
+	var pinCancelled by remember { mutableStateOf(false) }
 	val result by controller.result.collectAsState()
 	val failure by controller.failure.collectAsState()
 	// Snapshot the old account while it is still active; the new activity owns the next home.
@@ -195,7 +203,15 @@ fun QuickUserSwitcher(
 		// launch the next home, so no old view models or back stack can be reused.
 		activity?.finish()
 	}
-	val content: @Composable () -> Unit = {
+	fun select(user: User, current: Boolean) {
+		if (onSelectUser != null) onSelectUser(user)
+		else if (current) onDismissRequest()
+		else scope.launch { if (controller.switch(user as PrivateUser)) openStartup(false) }
+	}
+	LaunchedEffect(pinFor) {
+		if (pinFor == null && pinCancelled) { withFrameNanos { }; initialFocus.requestFocus(); pinCancelled = false }
+	}
+	val picker: @Composable () -> Unit = {
 		Column(
 			// The setup step label needs room; tighten the spacing so the buttons stay on screen
 			modifier = Modifier.fillMaxSize().background(LumaFinPalette.Background).padding(vertical = if (stepLabel != null) 20.dp else 32.dp),
@@ -229,9 +245,8 @@ fun QuickUserSwitcher(
 						current = current,
 						enabled = !busy,
 						onClick = {
-							if (onSelectUser != null) onSelectUser(user)
-							else if (current) onDismissRequest()
-							else scope.launch { if (controller.switch(user as PrivateUser)) openStartup(false) }
+							if (!current && server != null && pinLock.needsPin(server.id, user.id)) pinFor = user
+							else select(user, current)
 						},
 						onLongClick = onUserLongClick?.let { { it(user) } },
 					)
@@ -282,6 +297,19 @@ fun QuickUserSwitcher(
 				Button(onClick = onDismissRequest, enabled = !busy) { Text(stringResource(android.R.string.cancel)) }
 			}
 		}
+	}
+	val content: @Composable () -> Unit = {
+		val waiting = pinFor
+		if (waiting == null) picker()
+		else PinGate(
+			serverId = waiting.serverId,
+			server = server,
+			userId = waiting.id,
+			userName = waiting.name,
+			imageUrl = server?.let { authentication.getUserImageUrl(it, waiting) },
+			onUnlocked = { pinFor = null; select(waiting, current = false) },
+			onCancel = { pinCancelled = true; pinFor = null },
+		)
 	}
 	if (embedded) content() else DialogBase(visible = true, onDismissRequest = { if (!busy) onDismissRequest() },
 		scrimColor = LumaFinPalette.Background) { content() }

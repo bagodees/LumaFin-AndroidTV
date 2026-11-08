@@ -57,6 +57,7 @@ class AuthenticationRepositoryImpl(
 	private val userRepository: UserRepository,
 	private val authenticationPreferences: AuthenticationPreferences,
 	private val defaultDeviceInfo: DeviceInfo,
+	private val pinLock: org.jellyfin.androidtv.auth.pin.PinLock? = null,
 ) : AuthenticationRepository {
 	override fun authenticate(server: Server, method: AuthenticateMethod): Flow<LoginState> {
 		return when (method) {
@@ -128,6 +129,8 @@ class AuthenticationRepositoryImpl(
 		)
 
 		authenticateFinish(server, userInfo, accessToken)
+		// A password or Quick Connect sign-in already proves who this is, so don't ask for their PIN too (#98)
+		pinLock?.markVerified(server.id, userInfo.id)
 		val success = setActiveSession(user, server)
 		if (success) {
 			emit(AuthenticatedState)

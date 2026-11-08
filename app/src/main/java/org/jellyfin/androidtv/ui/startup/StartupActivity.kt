@@ -18,6 +18,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.work.WorkManager
 import androidx.work.await
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
@@ -42,6 +43,8 @@ import org.jellyfin.androidtv.ui.playback.MediaManager
 import org.jellyfin.androidtv.ui.setup.FirstRunSetup
 import org.jellyfin.androidtv.ui.setup.shouldStartGuidedSetup
 import org.jellyfin.androidtv.ui.startup.fragment.SelectServerFragment
+import org.jellyfin.androidtv.ui.startup.fragment.PinGateFragment
+import org.jellyfin.androidtv.auth.pin.PinLock
 import org.jellyfin.androidtv.ui.startup.fragment.ServerFragment
 import org.jellyfin.androidtv.ui.startup.fragment.UserLoginFragment
 import org.jellyfin.androidtv.ui.startup.fragment.SplashFragment
@@ -85,6 +88,7 @@ open class StartupActivity : FragmentActivity() {
 	private val workManager: WorkManager by inject()
 	private val socketListener: SocketHandler by inject()
 	private val firstRunSetup: FirstRunSetup by inject()
+	private val pinLock: PinLock by inject()
 
 	private lateinit var binding: ActivityStartupBinding
 
@@ -116,6 +120,16 @@ open class StartupActivity : FragmentActivity() {
 
 		if (!intent.getBooleanExtra(EXTRA_HIDE_SPLASH, false)) showSplash()
 
+		supportFragmentManager.setFragmentResultListener(PinGateFragment.RESULT_KEY, this) { _, result ->
+			if (result.getBoolean(PinGateFragment.RESULT_UNLOCKED)) {
+				showSplash()
+				lifecycleScope.launch { openNextActivity() }
+			} else {
+				// Not this person: back to the account picker, without changing auto sign-in
+				sessionRepository.destroyCurrentSession()
+			}
+		}
+
 		// Ensure basic permissions
 		networkPermissionsRequester.launch(arrayOf(Manifest.permission.INTERNET, Manifest.permission.ACCESS_NETWORK_STATE))
 	}
@@ -126,10 +140,11 @@ open class StartupActivity : FragmentActivity() {
 		applyTheme()
 	}
 
-	private fun onPermissionsGranted() = sessionRepository.state
+	// Also follows the session itself, so ending it here (a cancelled PIN, #98) shows the account picker
+	private fun onPermissionsGranted() = combine(sessionRepository.state, sessionRepository.currentSession) { state, session -> state to session }
 		.flowWithLifecycle(lifecycle, Lifecycle.State.RESUMED)
-		.filter { it == SessionRepositoryState.READY }
-		.map { sessionRepository.currentSession.value }
+		.filter { (state) -> state == SessionRepositoryState.READY }
+		.map { (_, session) -> session }
 		.distinctUntilChanged()
 		.onEach { session ->
 			if (retainCurrentAccount && session == retainedSession) {
@@ -157,24 +172,33 @@ open class StartupActivity : FragmentActivity() {
 				val currentUser = userRepository.currentUser.first { it != null }
 				Timber.i("CurrentUser changed to ${currentUser?.id} while waiting for startup.")
 
+				// Opening straight into a PIN-protected account asks for the PIN first (#98)
+				if (pinLock.needsPin(session.serverId, session.userId)) {
+					showPinGate(session.serverId, session.userId)
+					return@onEach
+				}
+				pinLock.markVerified(session.serverId, session.userId)
+
 				lifecycleScope.launch {
 					openNextActivity()
 				}
-			} else {
-				// Clear audio queue in case left over from last run
-				mediaManager.clearAudioQueue()
-
-				val server = if (intent.getBooleanExtra(EXTRA_SELECT_SERVER, false)) null
-					else startupViewModel.getLastServer(sessionRepository.lastSwitchTarget?.serverId)
-				firstRunSetup.guided = shouldStartGuidedSetup(
-					hasSession = false,
-					storedServerCount = startupViewModel.storedServers.value.size,
-					addingAccount = retainCurrentAccount,
-				)
-				if (server != null) showServer(server.id)
-				else showServerSelection()
-			}
+			} else showAccountPicker()
 		}.launchIn(lifecycleScope)
+
+	private suspend fun showAccountPicker() {
+		// Clear audio queue in case left over from last run
+		mediaManager.clearAudioQueue()
+
+		val server = if (intent.getBooleanExtra(EXTRA_SELECT_SERVER, false)) null
+			else startupViewModel.getLastServer(sessionRepository.lastSwitchTarget?.serverId)
+		firstRunSetup.guided = shouldStartGuidedSetup(
+			hasSession = false,
+			storedServerCount = startupViewModel.storedServers.value.size,
+			addingAccount = retainCurrentAccount,
+		)
+		if (server != null) showServer(server.id)
+		else showServerSelection()
+	}
 
 	private suspend fun openNextActivity() {
 		val itemId = when {
@@ -239,6 +263,13 @@ open class StartupActivity : FragmentActivity() {
 		supportFragmentManager.commit {
 			replace<SplashFragment>(R.id.content_view)
 		}
+	}
+
+	private fun showPinGate(serverId: UUID, userId: UUID) = supportFragmentManager.commit {
+		replace<PinGateFragment>(R.id.content_view, args = createBundle {
+			putString(PinGateFragment.ARG_SERVER_ID, serverId.toString())
+			putString(PinGateFragment.ARG_USER_ID, userId.toString())
+		})
 	}
 
 	private fun showServer(id: UUID) = supportFragmentManager.commit {

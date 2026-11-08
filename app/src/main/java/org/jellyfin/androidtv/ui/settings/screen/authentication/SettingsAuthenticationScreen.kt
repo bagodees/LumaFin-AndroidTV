@@ -37,6 +37,8 @@ fun SettingsAuthenticationScreen(launchedFromLogin: Boolean = false) {
 	val serverRepository = koinInject<ServerRepository>()
 	val serverUserRepository = koinInject<ServerUserRepository>()
 	val authenticationPreferences = koinInject<AuthenticationPreferences>()
+	val pinLock = koinInject<org.jellyfin.androidtv.auth.pin.PinLock>()
+	val session by koinInject<org.jellyfin.androidtv.auth.repository.SessionRepository>().currentSession.collectAsState()
 
 	LaunchedEffect(serverRepository) { serverRepository.loadStoredServers() }
 
@@ -80,6 +82,18 @@ fun SettingsAuthenticationScreen(launchedFromLogin: Boolean = false) {
 				},
 				onClick = { router.push(Routes.AUTHENTICATION_AUTO_SIGN_IN) },
 				modifier = Modifier.focusKey(Routes.AUTHENTICATION_AUTO_SIGN_IN)
+			)
+		}
+
+		// PIN lock for the signed-in user (#98); not from the sign-in screen, where nobody is signed in
+		if (!launchedFromLogin && session != null) item {
+			val hasPin = remember(session) { pinLock.hasPin(session!!.serverId, session!!.userId) }
+			ListButton(
+				navigates = true,
+				headingContent = { Text(stringResource(R.string.pin_lock_title)) },
+				trailingContent = { SettingsValue(stringResource(if (hasPin) R.string.pin_lock_on else R.string.pin_lock_off)) },
+				onClick = { router.push(Routes.AUTHENTICATION_PIN) },
+				modifier = Modifier.focusKey(Routes.AUTHENTICATION_PIN)
 			)
 		}
 
