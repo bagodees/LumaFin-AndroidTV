@@ -428,6 +428,13 @@ class UserPreferences(context: Context, storage: SharedPreferences = PreferenceM
 		 * Stores the interval for the photo player.
 		 */
 		var photoPlayerPresentationDelay = longPreference("photo_player_presentation_delay", 8000)
+
+		/**
+		 * Allow fMP4 transcoding.
+		 *
+		 * Temporary preference for the 0.20.z branch because Media3 1.11.1 fails to parse fMP4 segments with negative decode timestamps.
+		 */
+		var fmp4TranscodingEnabled = booleanPreference("fmp4_transcoding_enabled", false)
 	}
 
 	init {

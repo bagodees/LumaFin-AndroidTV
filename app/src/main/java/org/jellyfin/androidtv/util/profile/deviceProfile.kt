@@ -143,6 +143,7 @@ fun createDeviceProfile(
 		userHEVCLevel = userPreferences[UserPreferences.userHEVCLevel].level,
 		forceEnabledHdr = userPreferences.getHdrRangeTypesFor(HdrOverrideMode.ENABLE),
 		forceDisabledHdr = userPreferences.getHdrRangeTypesFor(HdrOverrideMode.DISABLE),
+		fmp4TranscodingEnabled = userPreferences[UserPreferences.fmp4TranscodingEnabled],
 	).withStreamingQuality(userPreferences[UserPreferences.streamingQuality])
 }
 
@@ -159,7 +160,8 @@ fun createDeviceProfile(
 	userAVCLevel: Int?,
 	userHEVCLevel: Int?,
 	forceEnabledHdr: Set<VideoRangeType>,
-	forceDisabledHdr: Set<VideoRangeType>
+	forceDisabledHdr: Set<VideoRangeType>,
+	fmp4TranscodingEnabled: Boolean,
 ) = buildDeviceProfile {
 	val allowedAudioCodecs = when {
 		downMixAudio -> downmixSupportedAudioCodecs
@@ -232,7 +234,7 @@ fun createDeviceProfile(
 		enableSubtitlesInManifest = true
 	}
 
-	transcodingProfile {
+	if (fmp4TranscodingEnabled) transcodingProfile {
 		type = DlnaProfileType.VIDEO
 		context = EncodingContext.STREAMING
 
