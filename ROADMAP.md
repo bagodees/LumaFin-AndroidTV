@@ -219,8 +219,7 @@ settings that keep today's keys), a Compose navigation host, TV components in `d
 are still upstream. Nothing changes on screen except a faster start.
 
 1. [ ] Subtitle language priority with fallback ([#116](https://github.com/bagodees/LumaFin-AndroidTV/issues/116))
-2. [ ] Remember audio and subtitle choices per series ([#134](https://github.com/bagodees/LumaFin-AndroidTV/issues/134))
-3. [ ] Follow the server's Next Up settings, including the date cutoff ([#122](https://github.com/bagodees/LumaFin-AndroidTV/issues/122))
+2. [ ] Follow the server's Next Up settings, including the date cutoff ([#122](https://github.com/bagodees/LumaFin-AndroidTV/issues/122))
 
 ### 1.5: Home, libraries and search
 
