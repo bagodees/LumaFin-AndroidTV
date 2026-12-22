@@ -203,8 +203,8 @@ own. The app keeps its package name and signing key, so people simply update and
 the proven engine until LumaFin's own engine passes the same device tests. Full plan, inventory and licensing notes:
 [docs/2.0/](docs/2.0/) (new screens are written from behavior, not translated from upstream files).
 
-Each version from 1.4 to 1.9 pairs one rebuild step with a few features people have asked for. Issues for the new
-features will be created when each version is planned.
+Each version from 1.4 to 1.9 pairs one rebuild step with a few features people have asked for. Each version has its own
+milestone, with an issue for its rebuild step and for each feature.
 
 - Regular upstream merges stop with 1.4; after that only security and playback fixes are picked up, until 2.1.
 - The phone app's team joins the shared `core/` design after 1.3 ships.
@@ -212,73 +212,73 @@ features will be created when each version is planned.
 
 ### 1.4: foundation
 
-Status: Planned.
+Status: Planned. Milestone: [1.4](https://github.com/bagodees/LumaFin-AndroidTV/milestone/7).
 
-Rebuild: shared data layer in `core/` (sign-in and sessions, library data with one cache, playback information,
+Rebuild ([#128](https://github.com/bagodees/LumaFin-AndroidTV/issues/128)): shared data layer in `core/` (sign-in and sessions, library data with one cache, playback information,
 settings that keep today's keys), a Compose navigation host, TV components in `design/`, and tracking of which files
 are still upstream. Nothing changes on screen except a faster start.
 
 1. [ ] Subtitle language priority with fallback ([#116](https://github.com/bagodees/LumaFin-AndroidTV/issues/116))
-2. [ ] Remember audio and subtitle choices per series
+2. [ ] Remember audio and subtitle choices per series ([#134](https://github.com/bagodees/LumaFin-AndroidTV/issues/134))
 3. [ ] Follow the server's Next Up settings, including the date cutoff ([#122](https://github.com/bagodees/LumaFin-AndroidTV/issues/122))
 
 ### 1.5: Home, libraries and search
 
-Status: Planned.
+Status: Planned. Milestone: [1.5](https://github.com/bagodees/LumaFin-AndroidTV/milestone/8).
 
-Rebuild: Home, library pages, search and Fits tonight on the new screens. The old Home stays available behind a
+Rebuild ([#129](https://github.com/bagodees/LumaFin-AndroidTV/issues/129)): Home, library pages, search and Fits tonight on the new screens. The old Home stays available behind a
 setting for one release.
 
-1. [ ] Option to play straight from Continue Watching and Next Up
-2. [ ] Choose the order of libraries
+1. [ ] Option to play straight from Continue Watching and Next Up ([#135](https://github.com/bagodees/LumaFin-AndroidTV/issues/135))
+2. [ ] Choose the order of libraries ([#136](https://github.com/bagodees/LumaFin-AndroidTV/issues/136))
 3. [ ] Option to hide player controls when pausing ([#121](https://github.com/bagodees/LumaFin-AndroidTV/issues/121))
 
 ### 1.6: details
 
-Status: Planned.
+Status: Planned. Milestone: [1.6](https://github.com/bagodees/LumaFin-AndroidTV/milestone/9).
 
-Rebuild: movie, series, season, episode, person, collection and Seerr pages, with track pickers and theme music.
+Rebuild ([#130](https://github.com/bagodees/LumaFin-AndroidTV/issues/130)): movie, series, season, episode, person, collection and Seerr pages, with track pickers and theme music.
 The Back and resume pass ([#118](https://github.com/bagodees/LumaFin-AndroidTV/issues/118)) starts here.
 
 1. [ ] Series and season redesign ([#91](https://github.com/bagodees/LumaFin-AndroidTV/issues/91))
-2. [ ] Multi-part movies: additional parts shown and queued
-3. [ ] The movie's collection as a row on its details page
-4. [ ] Trailer picker when a title has several trailers
+2. [ ] Multi-part movies: additional parts shown and queued ([#137](https://github.com/bagodees/LumaFin-AndroidTV/issues/137))
+3. [ ] The movie's collection as a row on its details page ([#138](https://github.com/bagodees/LumaFin-AndroidTV/issues/138))
+4. [ ] Trailer picker when a title has several trailers ([#139](https://github.com/bagodees/LumaFin-AndroidTV/issues/139))
 
 ### 1.7: settings, setup and accounts
 
-Status: Planned.
+Status: Planned. Milestone: [1.7](https://github.com/bagodees/LumaFin-AndroidTV/milestone/10).
 
-Rebuild: settings, setup, sign-in, Who's watching? and PIN on the new screens, keeping every setting and sign-in
+Rebuild ([#131](https://github.com/bagodees/LumaFin-AndroidTV/issues/131)): settings, setup, sign-in, Who's watching? and PIN on the new screens, keeping every setting and sign-in
 through the update.
 
-1. [ ] Playback info overlay: codec, bitrate and play method
-2. [ ] Change maximum quality and bitrate during playback
+1. [ ] Playback info overlay: codec, bitrate and play method ([#140](https://github.com/bagodees/LumaFin-AndroidTV/issues/140))
+2. [ ] Change maximum quality and bitrate during playback ([#141](https://github.com/bagodees/LumaFin-AndroidTV/issues/141))
 3. [ ] HDR and Dolby Vision overrides, including an opt-in "Prefer Dolby Vision over HDR10+" (the default Fire TV
-   safety rule stays as it is)
+   safety rule stays as it is) ([#142](https://github.com/bagodees/LumaFin-AndroidTV/issues/142))
 
 ### 1.8: Live TV
 
-Status: Planned.
+Status: Planned. Milestone: [1.8](https://github.com/bagodees/LumaFin-AndroidTV/milestone/11).
 
-Rebuild: guide, channels, recordings and schedule. Needs a working Live TV source for testing first.
+Rebuild ([#132](https://github.com/bagodees/LumaFin-AndroidTV/issues/132)): guide, channels, recordings and schedule. Needs a working Live TV source for testing first.
 
 1. [ ] Live TV stall recovery with Retry ([#102](https://github.com/bagodees/LumaFin-AndroidTV/issues/102))
-2. [ ] Record from the player
-3. [ ] Series recording options: all, not yet recorded, or new only
-4. [ ] Episode titles in the guide
+2. [ ] Record from the player ([#143](https://github.com/bagodees/LumaFin-AndroidTV/issues/143))
+3. [ ] Series recording options: all, not yet recorded, or new only ([#144](https://github.com/bagodees/LumaFin-AndroidTV/issues/144))
+4. [ ] Episode titles in the guide ([#145](https://github.com/bagodees/LumaFin-AndroidTV/issues/145))
 
 ### 1.9: player screen
 
-Status: Planned.
+Status: Planned. Milestone: [1.9](https://github.com/bagodees/LumaFin-AndroidTV/milestone/12).
 
-Rebuild: new player controls and overlays on top of the existing playback engine.
+Rebuild ([#133](https://github.com/bagodees/LumaFin-AndroidTV/issues/133)): new player controls and overlays on top of the existing playback engine.
 
 1. [ ] Show two subtitle tracks at once ([#115](https://github.com/bagodees/LumaFin-AndroidTV/issues/115))
-2. [ ] Subtitle size and position from inside the player
-3. [ ] Audio-only conversion for formats the device can't play, such as DTS
-4. [ ] Skip pre-rolls
-5. [ ] Fire TV voice commands through the media session
+2. [ ] Subtitle size and position from inside the player ([#146](https://github.com/bagodees/LumaFin-AndroidTV/issues/146))
+3. [ ] Audio-only conversion for formats the device can't play, such as DTS ([#147](https://github.com/bagodees/LumaFin-AndroidTV/issues/147))
+4. [ ] Skip pre-rolls ([#148](https://github.com/bagodees/LumaFin-AndroidTV/issues/148))
+5. [ ] Fire TV voice commands through the media session ([#150](https://github.com/bagodees/LumaFin-AndroidTV/issues/150))
 
 ## 2.0: the all-new LumaFin
 
@@ -309,11 +309,11 @@ licence change.
 
 ### After 2.0
 
-Not yet assigned to a version.
+Not yet assigned to a version. Milestone: [After 2.0](https://github.com/bagodees/LumaFin-AndroidTV/milestone/13).
 
 - [ ] Kids mode using the server's access schedules ([#105](https://github.com/bagodees/LumaFin-AndroidTV/issues/105))
 - [ ] SyncPlay group watching ([#104](https://github.com/bagodees/LumaFin-AndroidTV/issues/104))
-- [ ] Dolby Vision profile 7 to 8.1 conversion (experimental; needs real hardware)
+- [ ] Dolby Vision profile 7 to 8.1 conversion (experimental; needs real hardware) ([#149](https://github.com/bagodees/LumaFin-AndroidTV/issues/149))
 
 ---
 
