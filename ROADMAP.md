@@ -180,18 +180,10 @@ These move into a numbered version when it's planned. Unordered.
 
 - [ ] Crash server for store builds: an opt-in setting, with the privacy policy and the Play and Amazon data-safety answers updated first (test builds already report there, October 29)
 
-- [ ] Redesign series and season browsing ([#91](https://github.com/bagodees/LumaFin-AndroidTV/issues/91))
 - [ ] Light theme, once every main screen supports themes ([#93](https://github.com/bagodees/LumaFin-AndroidTV/issues/93))
 - [ ] Install updates from inside the app on Fire TV ([#101](https://github.com/bagodees/LumaFin-AndroidTV/issues/101))
-- [ ] Live TV: quick channel switching and stall recovery ([#102](https://github.com/bagodees/LumaFin-AndroidTV/issues/102))
 - [ ] Evaluate wider playback format support ([#103](https://github.com/bagodees/LumaFin-AndroidTV/issues/103))
-- [ ] SyncPlay group watching ([#104](https://github.com/bagodees/LumaFin-AndroidTV/issues/104))
-- [ ] Kids mode, after the PIN lock ([#105](https://github.com/bagodees/LumaFin-AndroidTV/issues/105))
-- [ ] Show two subtitle tracks at once ([#115](https://github.com/bagodees/LumaFin-AndroidTV/issues/115))
-- [ ] Subtitle language priority with fallback ([#116](https://github.com/bagodees/LumaFin-AndroidTV/issues/116))
 - [ ] Performance check on low-end Fire TV sticks ([#117](https://github.com/bagodees/LumaFin-AndroidTV/issues/117))
-- [ ] Option to hide player controls when pausing ([#121](https://github.com/bagodees/LumaFin-AndroidTV/issues/121))
-- [ ] Follow the server's Next Up settings ([#122](https://github.com/bagodees/LumaFin-AndroidTV/issues/122))
 
 Note for later (October 27): ideas from server plugins whose features other TV players don't offer. No issues yet; the owner will come back to these.
 
@@ -203,13 +195,125 @@ Note for later (October 27): ideas from server plugins whose features other TV p
 
 ---
 
+## The road to 2.0: a fully custom LumaFin
+
+Approved December 22, 2026. LumaFin is rebuilt screen by screen instead of starting over: every screen moves to
+Compose for TV on the `core/` and `design/` modules shared with the phone app, and each version below ships on its
+own. The app keeps its package name and signing key, so people simply update and stay signed in. Playback stays on
+the proven engine until LumaFin's own engine passes the same device tests. Full plan, inventory and licensing notes:
+[docs/2.0/](docs/2.0/) (new screens are written from behavior, not translated from upstream files).
+
+Each version from 1.4 to 1.9 pairs one rebuild step with a few features people have asked for. Issues for the new
+features will be created when each version is planned.
+
+- Regular upstream merges stop with 1.4; after that only security and playback fixes are picked up, until 2.1.
+- The phone app's team joins the shared `core/` design after 1.3 ships.
+- Every release until the last upstream code is gone stays GPL-2.0 with its source public.
+
+### 1.4: foundation
+
+Status: Planned.
+
+Rebuild: shared data layer in `core/` (sign-in and sessions, library data with one cache, playback information,
+settings that keep today's keys), a Compose navigation host, TV components in `design/`, and tracking of which files
+are still upstream. Nothing changes on screen except a faster start.
+
+1. [ ] Subtitle language priority with fallback ([#116](https://github.com/bagodees/LumaFin-AndroidTV/issues/116))
+2. [ ] Remember audio and subtitle choices per series
+3. [ ] Follow the server's Next Up settings, including the date cutoff ([#122](https://github.com/bagodees/LumaFin-AndroidTV/issues/122))
+
+### 1.5: Home, libraries and search
+
+Status: Planned.
+
+Rebuild: Home, library pages, search and Fits tonight on the new screens. The old Home stays available behind a
+setting for one release.
+
+1. [ ] Option to play straight from Continue Watching and Next Up
+2. [ ] Choose the order of libraries
+3. [ ] Option to hide player controls when pausing ([#121](https://github.com/bagodees/LumaFin-AndroidTV/issues/121))
+
+### 1.6: details
+
+Status: Planned.
+
+Rebuild: movie, series, season, episode, person, collection and Seerr pages, with track pickers and theme music.
+The Back and resume pass ([#118](https://github.com/bagodees/LumaFin-AndroidTV/issues/118)) starts here.
+
+1. [ ] Series and season redesign ([#91](https://github.com/bagodees/LumaFin-AndroidTV/issues/91))
+2. [ ] Multi-part movies: additional parts shown and queued
+3. [ ] The movie's collection as a row on its details page
+4. [ ] Trailer picker when a title has several trailers
+
+### 1.7: settings, setup and accounts
+
+Status: Planned.
+
+Rebuild: settings, setup, sign-in, Who's watching? and PIN on the new screens, keeping every setting and sign-in
+through the update.
+
+1. [ ] Playback info overlay: codec, bitrate and play method
+2. [ ] Change maximum quality and bitrate during playback
+3. [ ] HDR and Dolby Vision overrides, including an opt-in "Prefer Dolby Vision over HDR10+" (the default Fire TV
+   safety rule stays as it is)
+
+### 1.8: Live TV
+
+Status: Planned.
+
+Rebuild: guide, channels, recordings and schedule. Needs a working Live TV source for testing first.
+
+1. [ ] Live TV stall recovery with Retry ([#102](https://github.com/bagodees/LumaFin-AndroidTV/issues/102))
+2. [ ] Record from the player
+3. [ ] Series recording options: all, not yet recorded, or new only
+4. [ ] Episode titles in the guide
+
+### 1.9: player screen
+
+Status: Planned.
+
+Rebuild: new player controls and overlays on top of the existing playback engine.
+
+1. [ ] Show two subtitle tracks at once ([#115](https://github.com/bagodees/LumaFin-AndroidTV/issues/115))
+2. [ ] Subtitle size and position from inside the player
+3. [ ] Audio-only conversion for formats the device can't play, such as DTS
+4. [ ] Skip pre-rolls
+5. [ ] Fire TV voice commands through the media session
+
 ## 2.0: the all-new LumaFin
 
 Status: Planned. Milestone: [2.0](https://github.com/bagodees/LumaFin-AndroidTV/milestone/6).
 
+Every screen is new; playback still runs on the proven engine built on jellyfin-androidtv, and the launch says so.
+
 1. [ ] Back and resume consistency pass ([#118](https://github.com/bagodees/LumaFin-AndroidTV/issues/118))
 2. [ ] Remove the old Home and details screens ([#94](https://github.com/bagodees/LumaFin-AndroidTV/issues/94))
 3. [ ] Launch 2.0: store listings, website, README and release notes ([#95](https://github.com/bagodees/LumaFin-AndroidTV/issues/95))
+
+### 2.1 and 2.2: LumaFin's own playback engine
+
+Status: Planned.
+
+A new engine built directly on media3 runs behind a setting (test builds first) and becomes the default only after
+the full device test pass: Sony, Shield, Google TV, Fire TV, Dolby Vision, passthrough and Live TV. The old engine
+stays one more release as a fallback. Formats the device can't decode go to the server for audio conversion; an own
+decoder build is considered only if quality or start time suffers.
+
+### 2.3 or 3.0: the last upstream code
+
+Status: Planned.
+
+The remaining upstream files go (Android TV home channels, remote control, build setup), packages are renamed with
+launcher entry points kept, and the code is checked for anything still derived from upstream. Legal review before any
+licence change.
+
+### After 2.0
+
+Not yet assigned to a version.
+
+- [ ] Kids mode using the server's access schedules ([#105](https://github.com/bagodees/LumaFin-AndroidTV/issues/105))
+- [ ] SyncPlay group watching ([#104](https://github.com/bagodees/LumaFin-AndroidTV/issues/104))
+- [ ] Dolby Vision profile 7 to 8.1 conversion (experimental; needs real hardware)
 
 ---
 
