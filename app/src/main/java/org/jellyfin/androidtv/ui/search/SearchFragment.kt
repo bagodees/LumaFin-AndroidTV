@@ -7,6 +7,7 @@ import android.view.View
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
@@ -28,6 +29,7 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
@@ -163,8 +165,12 @@ class SearchFragment : Fragment() {
 				else -> null
 			}
 			if (statusText != null) {
+				// It takes focus off the keyboard, so it shows focus like everything else
+				var statusFocused by remember { mutableStateOf(false) }
 				Column(Modifier.padding(horizontal = 48.dp, vertical = 16.dp)
 					.background(JellyfinTheme.colorScheme.background.copy(alpha = 0.92f), RoundedCornerShape(8.dp))
+					.then(if (statusFocused) Modifier.border(2.dp, org.jellyfin.androidtv.ui.base.LumaFinPalette.Accent, RoundedCornerShape(8.dp)) else Modifier)
+					.onFocusChanged { statusFocused = it.isFocused }
 					.padding(12.dp).then(
 					if (!state.hasResults) Modifier.focusRequester(resultFocusRequester).focusable() else Modifier
 				)) {

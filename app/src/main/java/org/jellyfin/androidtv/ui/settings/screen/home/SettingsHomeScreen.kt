@@ -17,6 +17,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
@@ -93,6 +96,23 @@ fun SettingsHomeScreen() {
 	val scope = rememberCoroutineScope()
 	val hiddenSections = remember(visibleSections) {
 		HomeSectionType.entries.filter { it != HomeSectionType.NONE && it !in visibleSections }
+	}
+
+	// Hiding or showing a section removes the focused row; focus moves to its neighbour in the same list instead of the menu
+	val sectionFocus = remember { mutableMapOf<HomeSectionType, FocusRequester>() }
+	var pendingFocus by remember { mutableStateOf<HomeSectionType?>(null) }
+	LaunchedEffect(pendingFocus) {
+		val target = pendingFocus ?: return@LaunchedEffect
+		// The list settles over a few frames after a row moves between lists, so ask again until it holds
+		repeat(4) {
+			withFrameNanos { }
+			runCatching { sectionFocus[target]?.requestFocus() }
+		}
+		pendingFocus = null
+	}
+	fun neighbour(list: List<HomeSectionType>, type: HomeSectionType): HomeSectionType? {
+		val index = list.indexOf(type)
+		return list.getOrNull(index + 1) ?: list.getOrNull(index - 1)
 	}
 
 	fun persist(newOrder: List<HomeSectionType>) {
@@ -244,11 +264,16 @@ fun SettingsHomeScreen() {
 					when {
 						isGrabbed && key == Key.DirectionUp -> { move(type, -1); true }
 						isGrabbed && key == Key.DirectionDown -> { move(type, 1); true }
-						!isGrabbed && grabbed == null && key == Key.DirectionLeft -> { persist(visibleSections - type); true }
+						!isGrabbed && grabbed == null && key == Key.DirectionLeft -> {
+							val next = neighbour(visibleSections, type)
+							persist(visibleSections - type)
+							pendingFocus = next
+							true
+						}
 						else -> false
 					}
 				},
-				modifier = Modifier.focusKey("home_section_${type.name}")
+				modifier = Modifier.focusKey("home_section_${type.name}", sectionFocus.getOrPut(type) { FocusRequester() })
 			)
 		}
 
@@ -468,9 +493,15 @@ fun SettingsHomeScreen() {
 					type = type,
 					visible = false,
 					grabbed = false,
-					onClick = { if (grabbed == null) persist(visibleSections + type) },
+					onClick = {
+						if (grabbed == null) {
+							val next = neighbour(hiddenSections, type) ?: type
+							persist(visibleSections + type)
+							pendingFocus = next
+						}
+					},
 					onKey = { false },
-					modifier = Modifier.focusKey("home_section_${type.name}")
+					modifier = Modifier.focusKey("home_section_${type.name}", sectionFocus.getOrPut(type) { FocusRequester() })
 				)
 			}
 		}
@@ -515,13 +546,16 @@ private fun HomeSectionRow(
 ) {
 	val rowColors = ListControlDefaults.colors()
 	val movingColor = Color(0xFF006B9A)
+	// Hidden rows are dimmed, but not while focused: dim text on the focus color is hard to read
+	var focused by remember { mutableStateOf(false) }
 	ListButton(
 		colors = if (grabbed) rowColors.copy(
 			containerColor = movingColor,
 			focusedContainerColor = movingColor,
 		) else rowColors,
 		modifier = modifier
-			.alpha(if (visible) 1f else 0.5f)
+			.onFocusChanged { focused = it.hasFocus }
+			.alpha(if (visible || focused) 1f else 0.5f)
 			.onKeyEvent { event ->
 				if (event.type != KeyEventType.KeyDown) false else onKey(event.key)
 			},

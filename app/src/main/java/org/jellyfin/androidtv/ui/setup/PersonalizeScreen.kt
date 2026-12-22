@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -107,6 +108,8 @@ fun PersonalizeScreen(
 	var appTheme by rememberPreference(preferences, UserPreferences.appTheme)
 	var art by remember { mutableStateOf<PreviewArt?>(null) }
 	val selectedFocus = remember { FocusRequester() }
+	// Down from either Home style lands on the chosen accent; the left card barely overlaps the swatches otherwise
+	val accentFocus = remember { FocusRequester() }
 
 	LaunchedEffect(Unit) {
 		art = withTimeoutOrNull(ART_TIMEOUT_MS) { loadPreviewArt(api) }
@@ -131,7 +134,8 @@ fun PersonalizeScreen(
 						art = art,
 						selected = homeStyle == style,
 						onClick = { homeStyle = style },
-						modifier = if (homeStyle == style) Modifier.focusRequester(selectedFocus) else Modifier,
+						modifier = (if (homeStyle == style) Modifier.focusRequester(selectedFocus) else Modifier)
+							.focusProperties { down = accentFocus },
 					)
 				}
 			}
@@ -148,6 +152,7 @@ fun PersonalizeScreen(
 							appTheme = theme
 							LumaFinPalette.Accent = Color(theme.accent)
 						},
+						modifier = if (appTheme == theme) Modifier.focusRequester(accentFocus) else Modifier,
 					)
 				}
 			}
@@ -204,7 +209,7 @@ private suspend fun loadPreviewArt(api: ApiClient): PreviewArt? = withContext(Di
 }
 
 @Composable
-private fun AccentSwatch(theme: AppTheme, selected: Boolean, onClick: () -> Unit) {
+private fun AccentSwatch(theme: AppTheme, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
 	val interactions = remember { MutableInteractionSource() }
 	val focused by interactions.collectIsFocusedAsState()
 	val accessibility = rememberAccessibilityOptions()
@@ -218,7 +223,7 @@ private fun AccentSwatch(theme: AppTheme, selected: Boolean, onClick: () -> Unit
 	ButtonBase(
 		onClick = onClick, interactionSource = interactions, shape = CircleShape,
 		colors = ButtonDefaults.colors(containerColor = Color.Transparent, focusedContainerColor = Color.Transparent),
-		modifier = Modifier
+		modifier = modifier
 			.size(36.dp)
 			.graphicsLayer { val s = if (focused) 1.12f else 1f; scaleX = s; scaleY = s }
 			.border(3.dp, ring, CircleShape)
