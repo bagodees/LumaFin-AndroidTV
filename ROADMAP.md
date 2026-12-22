@@ -51,8 +51,8 @@ submission remains unchanged. No new Play/Amazon checklist items are completed.
 - [x] Play developer account, Play App Signing with the existing key, and a release bundle
 - [x] Store text, screenshots, TV artwork, privacy policy and Data safety
 - [x] Hide the GitHub update notice for Play installs
-- [ ] Reach 12 testers for 14 days
-- [ ] Apply for production access and publish
+- [x] Reach 12 testers for 14 days
+- [ ] Apply for production access and publish. December 22, 2026: application submitted in Play Console (Google says it usually takes 7 days or less); publish once access is granted
 
 ### Amazon Appstore ([#79](https://github.com/bagodees/LumaFin-AndroidTV/issues/79))
 
