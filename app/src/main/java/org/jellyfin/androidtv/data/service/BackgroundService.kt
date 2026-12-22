@@ -85,7 +85,7 @@ class BackgroundService(
 			baseItem.parentBackdropImages.filter { it.item == baseItem.seriesId }
 		else baseItem.itemBackdropImages + baseItem.parentBackdropImages
 		val backdropUrls = backdropImages
-			.map { it.getUrl(api) }
+			.map { it.getUrl(api, maxWidth = backdropWidth) }
 			.toSet()
 
 		loadBackgrounds(backdropUrls)
@@ -132,17 +132,35 @@ class BackgroundService(
 		// Cancel current loading job
 		loadBackgroundsJob?.cancel()
 		loadBackgroundsJob = scope.launch(Dispatchers.IO) {
-			_backgrounds = backdropUrls.mapNotNull { url ->
-				imageLoader.execute(
-					request = ImageRequest.Builder(context).data(url).build()
-				).image?.toBitmap()?.asImageBitmap()
-			}
+			// Show the first backdrop as soon as it's ready; the rest are only for the slideshow.
+			// Waiting for all of them (some titles have a dozen) made Home and details slow to fill in.
+			val urls = backdropUrls.toList()
+			var next = 0
+			var first: ImageBitmap? = null
+			while (first == null && next < urls.size) first = loadBackdrop(urls[next++])
+			_backgrounds = listOfNotNull(first)
 
 			// Go to first background
 			_currentIndex = 0
 			update()
+
+			val rest = urls.drop(next).mapNotNull { loadBackdrop(it) }
+			if (rest.isNotEmpty()) {
+				_backgrounds = _backgrounds + rest
+				if (updateBackgroundTimerJob?.isActive != true) setTimer()
+			}
 		}
 	}
+
+	// Screen-sized instead of the original file, which is often 4K: about 8 MB in memory instead of 33
+	private val backdropWidth get() = context.resources.displayMetrics.widthPixels.coerceIn(1, 1920)
+
+	private suspend fun loadBackdrop(url: String): ImageBitmap? = imageLoader.execute(
+		request = ImageRequest.Builder(context)
+			.data(url)
+			.size(backdropWidth, context.resources.displayMetrics.heightPixels.coerceIn(1, 1080))
+			.build()
+	).image?.toBitmap()?.asImageBitmap()
 
 	/**
 	 * Drops the loaded backdrops and keeps backgrounds off, freeing their memory while a video

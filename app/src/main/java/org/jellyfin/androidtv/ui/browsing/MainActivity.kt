@@ -57,6 +57,7 @@ class MainActivity : FragmentActivity() {
 		super.onCreate(savedInstanceState)
 
 		if (!validateAuthentication()) return
+		org.jellyfin.androidtv.util.StartupTrace.mark("Home screen created")
 
 		installFocusOutline()
 

@@ -252,6 +252,7 @@ open class StartupActivity : FragmentActivity() {
 		}
 
 		navigationRepository.reset(destination, true)
+		org.jellyfin.androidtv.util.StartupTrace.mark("Opening Home")
 
 		val intent = Intent(this, MainActivity::class.java)
 		// Clear navigation history

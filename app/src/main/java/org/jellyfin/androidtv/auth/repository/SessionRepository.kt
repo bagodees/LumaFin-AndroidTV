@@ -107,6 +107,7 @@ class SessionRepositoryImpl(
 			}
 
 			_state.value = SessionRepositoryState.READY
+			if (!destroyOnly) org.jellyfin.androidtv.util.StartupTrace.mark("Session restored")
 		}
 	}
 

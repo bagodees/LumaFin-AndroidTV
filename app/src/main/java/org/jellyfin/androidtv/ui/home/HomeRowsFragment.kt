@@ -19,6 +19,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withTimeoutOrNull
 import android.widget.PopupMenu
 import org.jellyfin.androidtv.util.addHomeShortcutMenu
@@ -286,15 +288,27 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 		}
 	}
 
-	private suspend fun buildHomeRows(current: () -> Boolean) {
+	private suspend fun buildHomeRows(current: () -> Boolean): Unit = coroutineScope {
+		org.jellyfin.androidtv.util.StartupTrace.mark("Home rows requested")
 		val currentUser = withTimeoutOrNull(30.seconds) {
 			userRepository.currentUser.filterNotNull().first()
 		} ?: throw IOException("Home user not ready")
 
+		// The server checks run side by side instead of one after another, and the Seerr probe
+		// never holds up the other rows: its rows are added once it answers.
+		val prefetchedViews = async {
+			try { userViewsRepository.views.first() } catch (err: CancellationException) { throw err } catch (_: Exception) { null }
+		}
+		suspend fun libraries() = prefetchedViews.await() ?: userViewsRepository.views.first()
+		val pluginSectionsAsync = async { HomeScreenSectionsPlugin.sections(api, currentUser.id) }
+		val seerrProbe = async {
+			try { SeerrFin.discover(api, SeerrFin.rows.first().second) != null } catch (err: CancellationException) { throw err } catch (_: Exception) { false }
+		}
+
 		val shortcutScope = shortcutPreferences.scope
 		loadedShortcuts = shortcutPreferences.shortcuts
 		loadedWatchLater = watchLaterPreferences.items
-		val shortcuts = if (loadedShortcuts.isEmpty()) emptyList() else loadHomeShortcuts(api, loadedShortcuts, userViewsRepository.views.first())
+		val shortcuts = if (loadedShortcuts.isEmpty()) emptyList() else loadHomeShortcuts(api, loadedShortcuts, libraries())
 
 		// Start out with default sections
 		val homesections = userSettingPreferences.activeHomesections
@@ -306,6 +320,7 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 		loadedRecentlyAddedShowsLimit = userSettingPreferences[UserSettingPreferences.recentlyAddedShowsItemLimit]
 		loadedHideWatchedLatestMovies = userSettingPreferences[UserSettingPreferences.hideWatchedLatestMovies]
 		loadedHideWatchedRecentlyAddedMovies = userSettingPreferences[UserSettingPreferences.hideWatchedRecentlyAddedMovies]
+		loadedSeerrRows = userPreferences[UserPreferences.seerrRows]
 
 		// Make sure the rows are empty
 		val rows = mutableListOf<HomeFragmentRow>(HomeFragmentShortcutsRow(shortcuts))
@@ -330,7 +345,7 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 		if (!current()) throw CancellationException("Home load replaced")
 
 		// The server's Home Screen Sections plugin (#107): asked once, then followed when the user chose it
-		val pluginSections = HomeScreenSectionsPlugin.sections(api, currentUser.id)
+		val pluginSections = pluginSectionsAsync.await()
 		loadedServerLayout = userPreferences[UserPreferences.serverHomeLayout]
 		if (pluginSections != null && loadedServerLayout == ServerHomeLayout.ASK) withContext(Dispatchers.Main) { askServerHomeLayout() }
 		val usePlugin = pluginSections != null && loadedServerLayout == ServerHomeLayout.ON
@@ -348,7 +363,7 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 
 		// Actually add the sections
 		if (!usePlugin) for (section in homesections) when (section) {
-			HomeSectionType.LATEST_MEDIA -> rows.add(helper.loadRecentlyAdded(userViewsRepository.views.first(), loadedRecentlyAddedMoviesLimit, loadedRecentlyAddedShowsLimit, loadedHideWatchedRecentlyAddedMovies))
+			HomeSectionType.LATEST_MEDIA -> rows.add(helper.loadRecentlyAdded(libraries(), loadedRecentlyAddedMoviesLimit, loadedRecentlyAddedShowsLimit, loadedHideWatchedRecentlyAddedMovies))
 			HomeSectionType.LIBRARY_TILES_SMALL -> rows.add(HomeFragmentViewsRow(small = false))
 			HomeSectionType.LIBRARY_BUTTONS -> rows.add(HomeFragmentViewsRow(small = true))
 			HomeSectionType.RESUME -> rows.addContinueWatching(helper.loadResumeVideo())
@@ -364,7 +379,7 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 			HomeSectionType.LATEST_MOVIES -> rows.add(helper.loadLatestMovies(loadedLatestMoviesLimit, loadedHideWatchedLatestMovies))
 			HomeSectionType.LATEST_SHOWS -> rows.add(helper.loadLatestShows(loadedLatestShowsLimit))
 			HomeSectionType.BECAUSE_YOU_WATCHED -> rows.add(HomeFragmentBecauseYouWatchedRow(api, loadedHiddenRecommendations))
-			HomeSectionType.COLLECTIONS -> rows.add(HomeFragmentCollectionsRow(api, userViewsRepository.views.first()))
+			HomeSectionType.COLLECTIONS -> rows.add(HomeFragmentCollectionsRow(api, libraries()))
 			HomeSectionType.WATCH_AGAIN -> rows.add(helper.loadWatchAgain())
 			HomeSectionType.GENRES -> rows.add(HomeFragmentGenreRow(api))
 			HomeSectionType.CONTINUE_WATCHING_NEXT_UP -> rows.addContinueWatching(HomeFragmentContinueWatchingNextUpRow(api))
@@ -386,16 +401,6 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 
 			HomeSectionType.NONE -> Unit
 		}
-		// Seerr discover rows through the SeerrFin plugin (#100); a probe also tells settings it's there
-		loadedSeerrRows = userPreferences[UserPreferences.seerrRows]
-		val seerrAvailable = SeerrFin.discover(api, SeerrFin.rows.first().second) != null
-		SeerrFin.available.value = seerrAvailable
-		if (seerrAvailable && loadedSeerrRows) {
-			// Your own requests first, then what's trending and coming up
-			rows.add(SeerrRequestsRow(api))
-			SeerrFin.rows.forEach { (title, path) -> rows.add(SeerrDiscoverRow(api, title, path)) }
-		}
-
 		// Rows only the server's plugin offers, added in Settings > Home (#107)
 		if (!usePlugin && pluginSections != null) {
 			loadedPluginRows = HomeScreenSectionsPlugin.addedKeys()
@@ -437,6 +442,20 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 					if (previousRow != null) itemAdapter.setSiblingRow(previousRow)
 				}
 			}
+			org.jellyfin.androidtv.util.StartupTrace.mark("Home rows shown")
+		}
+
+		// Seerr discover rows through the SeerrFin plugin (#100); the probe also tells settings it's there
+		val seerrAvailable = seerrProbe.await()
+		SeerrFin.available.value = seerrAvailable
+		if (seerrAvailable && loadedSeerrRows) withContext(Dispatchers.Main) {
+			if (!current()) throw CancellationException("Home account changed")
+			@Suppress("UNCHECKED_CAST")
+			val rowsAdapter = adapter as MutableObjectAdapter<Row>
+			val presenter = otherRowsPresenter ?: CardPresenter.homeRows()
+			// Your own requests first, then what's trending and coming up
+			SeerrRequestsRow(api).addToRowsAdapter(requireContext(), presenter, rowsAdapter)
+			SeerrFin.rows.forEach { (title, path) -> SeerrDiscoverRow(api, title, path).addToRowsAdapter(requireContext(), presenter, rowsAdapter) }
 		}
 	}
 
@@ -546,8 +565,19 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 		backgroundService.setBackground(item.baseItem)
 	}
 
+	// Back further down Home first returns to the top row; at the top it goes on to the exit check
+	private val backToTop = object : androidx.activity.OnBackPressedCallback(false) {
+		override fun handleOnBackPressed() {
+			isEnabled = false
+			setSelectedPosition(0, true)
+			verticalGridView?.requestFocus()
+		}
+	}
+
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
+		backToTop.isEnabled = selectedPosition > 0
+		requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, backToTop)
 		applyRowSpacing()
 		fun View?.insideRows() = this != null && generateSequence(this) { it.parent as? View }.any { it === view }
 		val listener = android.view.ViewTreeObserver.OnGlobalFocusChangeListener { old, focused ->
@@ -691,6 +721,7 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 			rowViewHolder: RowPresenter.ViewHolder?,
 			row: Row?,
 		) {
+			backToTop.isEnabled = selectedPosition > 0
 			// Adapter rebuilding/restored focus can report a temporary null selection.
 			// Keep the backdrop until an actual replacement item is selected.
 			if (item == null) return

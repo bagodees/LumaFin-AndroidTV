@@ -85,8 +85,13 @@ class HomeFragment : Fragment() {
 		val settingsVisible by settingsViewModel.visible.collectAsState()
 		// "Make it yours" can change the Home style the same way
 		val personalizing by firstRunSetup.personalize.collectAsState()
+		// Only after they were shown: on first open this check raced Home's own first load and restarted it
+		var wasCovered by remember { mutableStateOf(false) }
 		LaunchedEffect(settingsVisible, personalizing) {
-			if (!settingsVisible && personalizing == null) {
+			if (settingsVisible || personalizing != null) {
+				wasCovered = true
+			} else if (wasCovered) {
+				wasCovered = false
 				newHome = userPreferences[UserPreferences.newHomeEnabled]
 				homeStyle = userPreferences[UserPreferences.homeStyle]
 				rowsSupportFragment.value?.reloadHomeRowsIfSectionsChanged()

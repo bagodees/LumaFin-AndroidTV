@@ -420,7 +420,7 @@ fun PreviewLogo(item: BaseItemDto, modifier: Modifier = Modifier) {
 		if (logo != null) key(logo) {
 			AsyncImage(
 				modifier = Modifier.fillMaxSize(),
-				url = logo.getUrl(api),
+				url = logo.getUrl(api, maxWidth = 800),
 				aspectRatio = logo.aspectRatio ?: 1f,
 			)
 		}
