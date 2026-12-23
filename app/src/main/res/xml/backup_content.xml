@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
-    <!-- Stored servers & users (without access tokens) -->
-    <include
-        domain="file"
-        path="authentication_store.json" />
+    <!-- authentication_store.json is left out on purpose: it holds access tokens, while PINs
+         (lumafin_pin_lock) are not backed up, so a restored PIN-locked user would open without
+         the PIN. After a restore the server is added and users sign in again. -->
 
     <!-- UserPreferences -->
     <include
