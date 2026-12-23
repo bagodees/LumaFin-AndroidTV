@@ -69,6 +69,29 @@ private val hlsFmp4AudioCodecs = arrayOf(
 	Codec.Audio.DTS,
 )
 
+private val videoDirectPlayContainers = arrayOf(
+	Codec.Container.ASF,
+	Codec.Container.HLS,
+	Codec.Container.M4V,
+	Codec.Container.MKV,
+	Codec.Container.MOV,
+	Codec.Container.MP4,
+	Codec.Container.OGM,
+	Codec.Container.OGV,
+	Codec.Container.TS,
+	Codec.Container.VOB,
+	Codec.Container.WEBM,
+	Codec.Container.WMV,
+	Codec.Container.XVID,
+)
+
+/**
+ * Every container except MPEG-TS. The server applies all codec profiles that match a container, and the
+ * general HEVC rule allows Dolby Vision, so it must not cover TS or the server copies Dolby Vision video
+ * into an MPEG-TS transcode where the player drops it (and profile 5, with no HDR10 base, shows wrong colours).
+ */
+internal val nonTsVideoContainers = videoDirectPlayContainers.filterNot { it == Codec.Container.TS || it == Codec.Container.MPEGTS }
+
 private val doviRangeTypes = setOf(
 	VideoRangeType.DOVI,
 	VideoRangeType.DOVI_WITH_HDR10,
@@ -275,21 +298,7 @@ fun createDeviceProfile(
 	directPlayProfile {
 		type = DlnaProfileType.VIDEO
 
-		container(
-			Codec.Container.ASF,
-			Codec.Container.HLS,
-			Codec.Container.M4V,
-			Codec.Container.MKV,
-			Codec.Container.MOV,
-			Codec.Container.MP4,
-			Codec.Container.OGM,
-			Codec.Container.OGV,
-			Codec.Container.TS,
-			Codec.Container.VOB,
-			Codec.Container.WEBM,
-			Codec.Container.WMV,
-			Codec.Container.XVID,
-		)
+		container(*videoDirectPlayContainers)
 
 		videoCodec(
 			Codec.Video.AV1,
@@ -577,9 +586,12 @@ fun createDeviceProfile(
 	}
 
 	// HEVC
+	// With Dolby Vision support the general rule leaves out MPEG-TS, see nonTsVideoContainers
+	val hevcDoviSupported = VideoRangeType.DOVI in supportedRangeTypesHevc
 	codecProfile {
 		type = CodecType.VIDEO
 		codec = Codec.Video.HEVC
+		if (hevcDoviSupported) container = nonTsVideoContainers.joinToString(",")
 
 		conditions {
 			ProfileConditionValue.VIDEO_RANGE_TYPE inCollection supportedRangeTypesHevc.map { it.serialName }
@@ -587,7 +599,7 @@ fun createDeviceProfile(
 	}
 
 	// The player can't detect Dolby Vision in MPEG-TS, exclude it so the server prefers fMP4
-	if (VideoRangeType.DOVI in supportedRangeTypesHevc) codecProfile {
+	if (hevcDoviSupported) codecProfile {
 		type = CodecType.VIDEO
 		codec = Codec.Video.HEVC
 		container = Codec.Container.TS
