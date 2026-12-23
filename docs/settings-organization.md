@@ -2,7 +2,7 @@
 
 Approved October 15, 2026. Search stays on the root page and only enters editing after Select.
 
-Status: completed with #24/#35. The implementation-pass and remaining-review notes below describe historical work and are superseded by the final coverage review. Later additions (setup, backup, sync, diagnostics and streaming-speed tools) live in Help & Maintenance; accessibility and remote shortcuts live in Appearance & Home. See [completed-item audit](completed-items-audit.md) for the current integration review.
+Status: completed with #24/#35. The implementation-pass and remaining-review notes below describe historical work and are superseded by the final coverage review. Later additions (setup, backup, sync, diagnostics and streaming-speed tools) live in Help & Maintenance; accessibility and remote shortcuts live in Appearance & Home.
 
 ## Main groups
 
