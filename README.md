@@ -28,6 +28,28 @@ This is not an officially supported Jellyfin project - it's built for personal u
 [LICENSE](LICENSE) for license details, and the upstream project at
 [jellyfin/jellyfin-androidtv](https://github.com/jellyfin/jellyfin-androidtv) for the official Android TV client.
 
+## Coming in 1.3
+
+The next release is close. Here is what it adds.
+
+- **Guided setup:** after you sign in, "Make it yours" lets you pick the Home style, an accent color, Autoplay and
+  subtitles, with previews from your own library.
+- **Fits tonight:** tell LumaFin how much time you have and it suggests what fits: titles to finish, your next
+  episode and something new, each with when it would end.
+- **Accent colors:** choose LumaFin cyan, Violet, Mint, Amber or Rose for focus, buttons and progress across the app.
+- **PIN lock:** each profile can have a 4-digit PIN. It stays on the TV and isn't backed up, and the server password
+  removes it if you forget it.
+- **Theme music:** play a movie's or show's theme song quietly on its page, at the volume you choose.
+- **Libraries open on:** start Movies and TV libraries on Recommended, the full library, or the tab you used last.
+
+| Make it yours | Fits tonight |
+| --- | --- |
+| <img alt="LumaFin Make it yours setup step with Side menu and Top bar Home style previews, accent color dots, and Autoplay, Subtitles, Skip and Finish buttons" src="docs/screenshots/setup-make-it-yours.png" /> | <img alt="LumaFin Fits tonight screen with time choices from 30 minutes to Until 11:00 PM, and Finish what you started and Your next episode rows showing time left and end times" src="docs/screenshots/fits-tonight.png" /> |
+
+| Accent color | PIN lock |
+| --- | --- |
+| <img alt="LumaFin accent color setting in the Violet accent, with LumaFin, Violet, Mint, Amber and Rose choices" src="docs/screenshots/accent-color.png" /> | <img alt="LumaFin PIN screen asking for a profile's 4-digit PIN, with a number pad and a Forgot PIN button" src="docs/screenshots/pin-screen.png" /> |
+
 ## Screenshots
 
 ### Home screen
@@ -87,16 +109,15 @@ screenshots come from Seerr and TMDB and belong to their owners.</sub>
 - **More home section types** - beyond the built-in sections you can add Latest Movies, Latest Shows, Because You
   Watched, Collections, Watch Again, Genres, Favorites, a combined Continue Watching / Next Up row, and Recently
   Added / Latest rows for movies, shows, albums, artists, music videos, books and audiobooks.
-- **Reorderable home settings** - Settings > Customization > Home is a single list of every section. Press OK on a
+- **Reorderable home settings** - Settings > Home is a single list of every section. Press OK on a
   shown section to pick it up, move it with up/down and drop it with OK or Back; press left to hide a section, and
   hidden sections wait in a dimmed list below. Changes apply immediately and are stored locally on-device so they
   can't be reverted by a session refresh or another Jellyfin client.
 - **Web-style playback controls** - seek bar with elapsed and remaining time, chapter tick marks, a single controls
   row with the focused button's name, and secondary controls (subtitles, audio, chapters, speed, quality, zoom) on
   the right.
-- **Richer episode and movie details** - artwork on the left, series name above the episode title, runtime, genres,
-  director and end time in the header, Favorite kept on the button row, and audio and subtitle pickers that apply
-  when you press Play.
+- **Richer episode and movie details** - full-screen artwork with the title logo, rating, runtime, genres and end time
+  in the header, quality tags, and audio and subtitle pickers that apply when you press Play.
 - **LumaFin branding** - its own icon, Android TV banner, splash screen, and accent color theme, with its own
   application ID so it can be installed alongside the official Jellyfin app.
 
@@ -104,8 +125,8 @@ screenshots come from Seerr and TMDB and belong to their owners.</sub>
 
 - **Google TV, Android TV and Nvidia Shield:** install from Google Play by joining the beta at
   **[getlumafin.com/beta](https://getlumafin.com/beta)**. Play keeps LumaFin updated automatically.
-- **Amazon Fire TV:** Fire TV doesn't have Google Play, so install the APK. In the free Downloader app, enter
-  `getlumafin.com/android` to fetch the newest release. Step-by-step instructions are at
+- **Amazon Fire TV:** search for LumaFin in the Amazon Appstore, or install the newest APK: in the free Downloader app,
+  enter `getlumafin.com/android`. Step-by-step instructions are at
   **[getlumafin.com](https://getlumafin.com/#install-firetv)**.
 
 ## Building
@@ -124,7 +145,7 @@ The task will create an APK file in the `/app/build/outputs/apk/debug` directory
 ## Roadmap
 
 See the [LumaFin roadmap](ROADMAP.md) for planned milestones and their status.
-Google Play distribution is planned for a future release and is currently deferred.
+Version 1.3 will be the first public release on Google Play.
 
 ## Support LumaFin
 
