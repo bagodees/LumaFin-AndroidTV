@@ -96,12 +96,6 @@ With the SeerrFin plugin on your server, Home shows what's trending and coming s
 | --- | --- |
 | <img alt="LumaFin full-screen settings with a category menu on the left and Home options, including the start of the Sections list, on the right" src="docs/screenshots/settings.png" /> | <img alt="LumaFin Home sections list with a visibility icon and move handle on each section, and Home layout presets below" src="docs/screenshots/home-customization.png" /> |
 
-### Profiles
-
-<p align="center">
-  <img alt="LumaFin Who's watching profile picker with two profiles and Add User" src="docs/screenshots/account-picker.png" width="50%" />
-</p>
-
 <sub>Screenshots show Creative Commons films from Blender Studio ([studio.blender.org](https://studio.blender.org/films/)),
 CC BY: Elephants Dream, Big Buck Bunny, Sintel, Tears of Steel, Caminandes, Cosmos Laundromat, Agent 327, Spring,
 Sprite Fright and Charge; and Pioneer One by Josh Bernhard and Bracey Smith, Creative Commons. Titles in the request
