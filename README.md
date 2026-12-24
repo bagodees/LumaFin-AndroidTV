@@ -127,9 +127,9 @@ screenshots come from Seerr and TMDB and belong to their owners.</sub>
 
 - **Google TV, Android TV and Nvidia Shield:** install from Google Play by joining the beta at
   **[getlumafin.com/beta](https://getlumafin.com/beta)**. Play keeps LumaFin updated automatically.
-- **Amazon Fire TV:** search for LumaFin in the Amazon Appstore, or install the newest APK: in the free Downloader app,
-  enter `getlumafin.com/android`. Step-by-step instructions are at
-  **[getlumafin.com](https://getlumafin.com/#install-firetv)**.
+- **Amazon Fire TV:** install the newest APK: in the free Downloader app, enter `getlumafin.com/android`. Step-by-step
+  instructions are at **[getlumafin.com](https://getlumafin.com/#install-firetv)**. The Amazon Appstore version is
+  older; if you have it, uninstall it first.
 
 ## Building
 
