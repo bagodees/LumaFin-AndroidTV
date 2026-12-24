@@ -7,11 +7,14 @@ import org.jellyfin.androidtv.util.confirmRemoveFromContinueWatching
 import org.jellyfin.androidtv.util.listenForFocusWhileAttached
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jellyfin.androidtv.R
+import org.jellyfin.androidtv.auth.repository.UserRepository
 import org.jellyfin.androidtv.data.model.DataRefreshService
+import org.jellyfin.androidtv.data.model.RecentUserData
 import org.jellyfin.androidtv.data.repository.ItemMutationRepository
 import org.jellyfin.androidtv.data.repository.ItemRepository
 import org.jellyfin.androidtv.ui.navigation.Destinations
@@ -278,7 +281,31 @@ fun FullDetailsFragment.getItem(id: UUID, callback: (item: BaseItemDto?) -> Unit
 			null
 		}
 
-		callback(response)
+		callback(response?.let(::withLatestUserData))
+	}
+}
+
+/** [item] with the watch state the server last sent, which can be newer than its item answer just after playback. */
+fun FullDetailsFragment.withLatestUserData(item: BaseItemDto): BaseItemDto {
+	val recentUserData by inject<RecentUserData>()
+	val userRepository by inject<UserRepository>()
+	return recentUserData.apply(userRepository.currentUser.value?.id, item)
+}
+
+/**
+ * Calls [onChanged] with the updated item when the server sends new watch state for [currentItem] while the page is
+ * on screen, since that message can arrive after the page has already asked for the item.
+ */
+fun FullDetailsFragment.watchUserData(currentItem: () -> BaseItemDto?, onChanged: (BaseItemDto) -> Unit) {
+	val recentUserData by inject<RecentUserData>()
+	lifecycleScope.launch {
+		repeatOnLifecycle(Lifecycle.State.RESUMED) {
+			recentUserData.updates.collect { itemId ->
+				val item = currentItem()?.takeIf { it.id == itemId } ?: return@collect
+				val updated = withLatestUserData(item)
+				if (updated.userData != item.userData) onChanged(updated)
+			}
+		}
 	}
 }
 

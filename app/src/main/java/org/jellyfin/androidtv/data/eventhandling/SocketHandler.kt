@@ -14,6 +14,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.jellyfin.androidtv.data.model.DataRefreshService
+import org.jellyfin.androidtv.data.model.RecentUserData
 import org.jellyfin.androidtv.ui.itemhandling.ItemLauncher
 import org.jellyfin.androidtv.ui.navigation.Destinations
 import org.jellyfin.androidtv.ui.navigation.NavigationRepository
@@ -36,6 +37,7 @@ import org.jellyfin.sdk.model.api.MediaType
 import org.jellyfin.sdk.model.api.PlayMessage
 import org.jellyfin.sdk.model.api.PlaystateCommand
 import org.jellyfin.sdk.model.api.PlaystateMessage
+import org.jellyfin.sdk.model.api.UserDataChangedMessage
 import org.jellyfin.sdk.model.extensions.get
 import org.jellyfin.sdk.model.extensions.getValue
 import org.jellyfin.sdk.model.serializer.toUUIDOrNull
@@ -54,6 +56,7 @@ class SocketHandler(
 	private val itemLauncher: ItemLauncher,
 	private val playbackHelper: PlaybackHelper,
 	private val lifecycle: Lifecycle,
+	private val recentUserData: RecentUserData,
 ) {
 	init {
 		lifecycle.coroutineScope.launch(Dispatchers.IO) {
@@ -99,6 +102,11 @@ class SocketHandler(
 		// Library
 		subscribe<LibraryChangedMessage>()
 			.onEach { message -> message.data?.let(::onLibraryChanged) }
+			.launchIn(coroutineScope)
+
+		// Watch state, which can be newer than the server's item answers right after playback stops
+		subscribe<UserDataChangedMessage>()
+			.onEach { message -> message.data?.let { recentUserData.record(it.userId, it.userDataList) } }
 			.launchIn(coroutineScope)
 
 		// Media playback

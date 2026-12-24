@@ -21,6 +21,7 @@ internal fun stream(
 	default: Boolean = false,
 	channels: Int? = null,
 	height: Int? = null,
+	codec: String? = null,
 ): MediaStream = mockk(relaxed = true) {
 	every { this@mockk.index } returns index
 	every { this@mockk.type } returns type
@@ -32,6 +33,7 @@ internal fun stream(
 	every { isDefault } returns default
 	every { this@mockk.channels } returns channels
 	every { this@mockk.height } returns height
+	every { this@mockk.codec } returns codec
 }
 
 internal fun source(id: UUID, name: String?, height: Int?): MediaSourceInfo = mockk(relaxed = true) {

@@ -108,6 +108,11 @@ class MyDetailsOverviewRowPresenter(
 			}
 		}
 
+		/** Rebinds the Audio and Subtitles labels, for choices made in the player since the page was filled in. */
+		fun refreshTrackChips() {
+			currentRow?.let { bindTrackChips(it, it.thumbnailImage != null || rowStyle) }
+		}
+
 		fun setItem(row: MyDetailsOverviewRow) {
 			if (currentRow !== row) dismissLookup()
 			currentRow = row
@@ -346,7 +351,7 @@ class MyDetailsOverviewRowPresenter(
 				trackMenu = DetailsMenu(chip, context.getString(R.string.pref_audio)).apply {
 					for (stream in audioStreams) item(labels.getValue(stream.index), selected = stream.index == currentAudio()?.index) {
 						PlaybackTrackSelection.setAudio(row.playbackItemId, stream.index)
-						PlaybackChoiceRecorder.audio(row.item, audioStreams, stream.index)
+						PlaybackChoiceRecorder.audio(row.item, audioStreams, stream.index, source.id)
 						refreshLabels()
 					}
 					choicesItem(row, ::refreshLabels)
@@ -363,7 +368,7 @@ class MyDetailsOverviewRowPresenter(
 					}
 					for (stream in subtitleStreams) item(labels.getValue(stream.index), selected = stream.index == currentSubtitleIndex()) {
 						PlaybackTrackSelection.setSubtitle(row.playbackItemId, stream.index)
-						PlaybackChoiceRecorder.subtitle(row.item, subtitleStreams, stream.index)
+						PlaybackChoiceRecorder.subtitle(row.item, subtitleStreams, stream.index, source.id)
 						refreshLabels()
 					}
 					if (lookupAllowed) item(context.getString(R.string.subtitle_lookup_more), navigates = true) {

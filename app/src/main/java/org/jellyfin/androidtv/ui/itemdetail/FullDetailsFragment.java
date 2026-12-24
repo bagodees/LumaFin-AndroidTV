@@ -276,23 +276,16 @@ public class FullDetailsFragment extends Fragment implements RecordingIndicatorV
                         FullDetailsFragmentHelperKt.getItem(FullDetailsFragment.this, mBaseItem.getId(), item -> {
                             if (item == null) return null;
 
-                            mBaseItem = item;
+                            boolean resumeVisible = applyWatchState(item);
                             if (mResumeButton != null) {
-                                boolean resumeVisible = (mBaseItem.getType() == BaseItemKind.SERIES && !mBaseItem.getUserData().getPlayed()) || JavaCompat.getCanResume(mBaseItem);
-                                mResumeButton.setVisibility(resumeVisible ? View.VISIBLE : View.GONE);
-                                if (JavaCompat.getCanResume(mBaseItem)) {
-                                    mResumeButton.setLabel(getString(R.string.lbl_resume_from, TimeUtils.formatMillis((mBaseItem.getUserData().getPlaybackPositionTicks() / 10000) - getResumePreroll())));
-                                }
                                 if (resumeVisible) {
                                     mResumeButton.requestFocus();
                                 } else if (playButton != null && ViewKt.isVisible(playButton)) {
                                     playButton.requestFocus();
                                 }
-                                showMoreButtonIfNeeded();
                             }
                             if (restoreExtras) focusExtrasAction();
                             else if (mBaseItem.getType() == BaseItemKind.SERIES) seriesFocus.returning();
-                            updateWatched();
                             mLastUpdated = Instant.now();
                             return null;
                         });
@@ -301,6 +294,26 @@ public class FullDetailsFragment extends Fragment implements RecordingIndicatorV
                 if (restoreExtras) focusExtrasAction();
             }
         }, 750);
+    }
+
+    /**
+     * Shows [item]'s watch state: the resume time, watched state and the Audio and Subtitles labels, which can have
+     * changed in the player. Returns whether Resume is shown.
+     */
+    private boolean applyWatchState(BaseItemDto item) {
+        mBaseItem = item;
+        boolean resumeVisible = false;
+        if (mResumeButton != null) {
+            resumeVisible = (mBaseItem.getType() == BaseItemKind.SERIES && !mBaseItem.getUserData().getPlayed()) || JavaCompat.getCanResume(mBaseItem);
+            mResumeButton.setVisibility(resumeVisible ? View.VISIBLE : View.GONE);
+            if (JavaCompat.getCanResume(mBaseItem)) {
+                mResumeButton.setLabel(getString(R.string.lbl_resume_from, TimeUtils.formatMillis((mBaseItem.getUserData().getPlaybackPositionTicks() / 10000) - getResumePreroll())));
+            }
+            showMoreButtonIfNeeded();
+        }
+        if (mDorPresenter != null && mDorPresenter.getViewHolder() != null) mDorPresenter.getViewHolder().refreshTrackChips();
+        updateWatched();
+        return resumeVisible;
     }
 
     @Override
@@ -321,6 +334,14 @@ public class FullDetailsFragment extends Fragment implements RecordingIndicatorV
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         FullDetailsFragmentHelperKt.installDetailsHeaderFocus(this, view);
+        // The server's watch-state message can come after the page has asked for the item
+        FullDetailsFragmentHelperKt.watchUserData(this, () -> mBaseItem, item -> {
+            // Keep focus where it is: this can arrive while the viewer is already moving around the page
+            if (mBaseItem == null || !item.getId().equals(mBaseItem.getId())) return kotlin.Unit.INSTANCE;
+            boolean resumeHadFocus = mResumeButton != null && mResumeButton.hasFocus();
+            if (!applyWatchState(item) && resumeHadFocus && playButton != null && ViewKt.isVisible(playButton)) playButton.requestFocus();
+            return kotlin.Unit.INSTANCE;
+        });
         org.jellyfin.androidtv.ui.browsing.BulkWatchDialogKt.installBulkWatchHost(view, getViewLifecycleOwner(), () ->
             mBaseItem != null && (mBaseItem.getType() == BaseItemKind.SEASON || mBaseItem.getType() == BaseItemKind.SERIES) ? mRowsAdapter : null,
             () -> { onResume(); return kotlin.Unit.INSTANCE; });

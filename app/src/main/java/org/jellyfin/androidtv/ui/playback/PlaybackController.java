@@ -29,6 +29,7 @@ import org.jellyfin.androidtv.util.TimeUtils;
 import org.jellyfin.androidtv.util.Utils;
 import org.jellyfin.androidtv.util.apiclient.ReportingHelper;
 import org.jellyfin.androidtv.util.apiclient.Response;
+import org.jellyfin.androidtv.util.profile.DirectPlayAudio;
 import org.jellyfin.androidtv.util.profile.DeviceProfileKt;
 import org.jellyfin.androidtv.util.sdk.compat.JavaCompat;
 import org.jellyfin.sdk.api.client.ApiClient;
@@ -912,7 +913,14 @@ public class PlaybackController implements PlaybackControllerNotifiable {
         // get current timestamp first
         refreshCurrentPosition();
 
-        if (!isTranscoding() && mVideoManager.setExoPlayerTrack(index, MediaStreamType.AUDIO, currentMediaSource.getMediaStreams())) {
+        // A track the device profile doesn't direct play (TrueHD or DTS with only Dolby Digital passthrough) would
+        // be decoded to stereo in the player, so restart through the server as if playback started on it
+        boolean playerCanPlayTrack = DirectPlayAudio.directPlaysVideoAudio(
+                mCurrentOptions != null ? mCurrentOptions.getProfile() : null,
+                currentMediaSource.getMediaStreams().get(index).getCodec());
+        if (!playerCanPlayTrack) Timber.i("audio stream %s needs the server; restarting", index);
+
+        if (!isTranscoding() && playerCanPlayTrack && mVideoManager.setExoPlayerTrack(index, MediaStreamType.AUDIO, currentMediaSource.getMediaStreams())) {
             mCurrentOptions.setMediaSourceId(currentMediaSource.getId());
             mCurrentOptions.setAudioStreamIndex(index);
         } else if (recordedAudioIndex == index) {
@@ -925,6 +933,13 @@ public class PlaybackController implements PlaybackControllerNotifiable {
             startSpinner();
             mCurrentOptions.setMediaSourceId(currentMediaSource.getId());
             mCurrentOptions.setAudioStreamIndex(index);
+            // The restart keeps exactly these tracks, the way a details-screen pick does, rather than
+            // matching remembered choices again (which could move subtitles to another track in the language)
+            BaseItemDto restarting = getCurrentlyPlayingItem();
+            if (restarting != null) {
+                PlaybackTrackSelection.INSTANCE.setAudio(restarting.getId(), index);
+                PlaybackTrackSelection.INSTANCE.setSubtitle(restarting.getId(), getSubtitleStreamIndex());
+            }
             stop();
             playInternal(getCurrentlyPlayingItem(), mCurrentPosition, mCurrentOptions);
             mPlaybackState = PlaybackState.BUFFERING;

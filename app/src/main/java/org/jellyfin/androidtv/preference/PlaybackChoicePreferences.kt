@@ -76,14 +76,14 @@ class PlaybackChoicePreferences internal constructor(
 		save(storeKey, values)
 	}
 
-	fun recordAudio(item: BaseItemDto?, stream: MediaStream?) {
-		val choice = stream?.let(PlaybackChoiceMatcher::audioChoice) ?: return
+	fun recordAudio(item: BaseItemDto?, stream: MediaStream?, sourceId: String? = null) {
+		val choice = stream?.let { PlaybackChoiceMatcher.audioChoice(it, sourceId) } ?: return
 		record(item) { it.copy(audio = choice) }
 	}
 
 	/** A null [stream] remembers subtitles as off. */
-	fun recordSubtitle(item: BaseItemDto?, stream: MediaStream?) {
-		val choice = PlaybackChoiceMatcher.subtitleChoice(stream) ?: return
+	fun recordSubtitle(item: BaseItemDto?, stream: MediaStream?, sourceId: String? = null) {
+		val choice = PlaybackChoiceMatcher.subtitleChoice(stream, sourceId) ?: return
 		record(item) { it.copy(subtitle = choice) }
 	}
 

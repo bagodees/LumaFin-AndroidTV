@@ -28,8 +28,8 @@ fun rememberedPlayback(item: BaseItemDto?, useVersion: Boolean = true): Remember
 	val streams = source?.mediaStreams.orEmpty()
 	return RememberedPlayback(
 		versionIndex?.let { source?.id },
-		PlaybackChoiceMatcher.audioIndex(levels, streams),
-		PlaybackChoiceMatcher.subtitleIndex(levels, streams),
+		PlaybackChoiceMatcher.audioIndex(levels, streams, source?.id),
+		PlaybackChoiceMatcher.subtitleIndex(levels, streams, source?.id),
 	)
 }
 
@@ -38,7 +38,7 @@ fun rememberedTracks(item: BaseItemDto?, source: MediaSourceInfo?): RememberedPl
 	if (item == null || source == null) return null
 	val levels = choices.levels(item).takeIf { it.isNotEmpty() } ?: return null
 	val streams = source.mediaStreams.orEmpty()
-	return RememberedPlayback(null, PlaybackChoiceMatcher.audioIndex(levels, streams), PlaybackChoiceMatcher.subtitleIndex(levels, streams))
+	return RememberedPlayback(null, PlaybackChoiceMatcher.audioIndex(levels, streams, source.id), PlaybackChoiceMatcher.subtitleIndex(levels, streams, source.id))
 }
 
 /** Version index to open on the details screen, or null to keep the first version. */
@@ -49,16 +49,19 @@ fun rememberedVersionIndex(item: BaseItemDto?, sources: List<MediaSourceInfo>?):
 
 /** Only call for choices the viewer made, never for automatic or server-side selections. */
 object PlaybackChoiceRecorder {
+	/** [sourceId] is the file the streams belong to, so the same file gets the exact track back. */
 	@JvmStatic
-	fun audio(item: BaseItemDto?, streams: List<MediaStream>?, index: Int) =
-		choices.recordAudio(item, streams?.firstOrNull { it.index == index })
+	@JvmOverloads
+	fun audio(item: BaseItemDto?, streams: List<MediaStream>?, index: Int, sourceId: String? = null) =
+		choices.recordAudio(item, streams?.firstOrNull { it.index == index }, sourceId)
 
 	/** [index] of -1 remembers subtitles as off. */
 	@JvmStatic
-	fun subtitle(item: BaseItemDto?, streams: List<MediaStream>?, index: Int) {
+	@JvmOverloads
+	fun subtitle(item: BaseItemDto?, streams: List<MediaStream>?, index: Int, sourceId: String? = null) {
 		if (index == PlaybackChoiceMatcher.SUBTITLES_OFF) return choices.recordSubtitle(item, null)
 		val stream = streams?.firstOrNull { it.index == index } ?: return
-		choices.recordSubtitle(item, stream)
+		choices.recordSubtitle(item, stream, sourceId)
 	}
 
 	@JvmStatic

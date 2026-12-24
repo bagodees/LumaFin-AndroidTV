@@ -49,7 +49,7 @@ class ClosedCaptionsAction(
 		val current = playbackController.subtitleStreamIndex
 		removePopup()
 		fun select(index: Int) {
-			PlaybackChoiceRecorder.subtitle(playbackController.currentlyPlayingItem, playbackController.currentMediaSource?.mediaStreams, index)
+			PlaybackChoiceRecorder.subtitle(playbackController.currentlyPlayingItem, playbackController.currentMediaSource?.mediaStreams, index, playbackController.currentMediaSource?.id)
 			playbackController.setSubtitleIndex(index)
 		}
 		popup = playerMenu(playbackController, videoPlayerAdapter, context, context.getString(R.string.pref_subtitles), onDismiss = { popup = null }).apply {

@@ -12,9 +12,20 @@ import java.util.Locale
 /**
  * Remembered audio, subtitle and version choices (#3). Choices describe a track by language and
  * type rather than by stream index, because episodes often order their tracks differently.
+ *
+ * [TrackIdentity] also keeps the exact track, so the same file gets that track back (an SRT stays an SRT when an
+ * English PGS track is also there). Choices saved before it was added have none and match as before.
  */
 @Serializable
-data class AudioChoice(val language: String, val commentary: Boolean = false, val channels: Int? = null)
+data class TrackIdentity(val sourceId: String, val index: Int, val codec: String? = null)
+
+@Serializable
+data class AudioChoice(
+	val language: String,
+	val commentary: Boolean = false,
+	val channels: Int? = null,
+	val track: TrackIdentity? = null,
+)
 
 @Serializable
 data class SubtitleChoice(
@@ -22,6 +33,7 @@ data class SubtitleChoice(
 	val language: String? = null,
 	val forced: Boolean = false,
 	val hearingImpaired: Boolean = false,
+	val track: TrackIdentity? = null,
 )
 
 @Serializable
@@ -67,14 +79,26 @@ object PlaybackChoiceMatcher {
 	private fun isCommentary(stream: MediaStream) =
 		listOfNotNull(stream.title, stream.displayTitle).any { it.contains("commentary", ignoreCase = true) }
 
-	fun audioChoice(stream: MediaStream): AudioChoice? =
-		normalizeLanguage(stream.language)?.let { AudioChoice(it, isCommentary(stream), stream.channels) }
+	private fun normalizeSourceId(sourceId: String?) =
+		sourceId?.replace("-", "")?.lowercase(Locale.ROOT)?.takeIf { it.isNotBlank() }
+
+	private fun identity(stream: MediaStream, sourceId: String?) =
+		normalizeSourceId(sourceId)?.let { TrackIdentity(it, stream.index, stream.codec?.lowercase(Locale.ROOT)) }
+
+	/** The exact remembered track when [streams] are from the file it was chosen in. */
+	private fun exactTrack(streams: List<MediaStream>, track: TrackIdentity?, sourceId: String?): MediaStream? {
+		if (track == null || normalizeSourceId(sourceId) != track.sourceId) return null
+		return streams.firstOrNull { it.index == track.index && it.codec?.lowercase(Locale.ROOT) == track.codec }
+	}
+
+	fun audioChoice(stream: MediaStream, sourceId: String? = null): AudioChoice? =
+		normalizeLanguage(stream.language)?.let { AudioChoice(it, isCommentary(stream), stream.channels, identity(stream, sourceId)) }
 
 	/** Null when the subtitle's language is unknown, since it could not be matched on another title. */
-	fun subtitleChoice(stream: MediaStream?): SubtitleChoice? {
+	fun subtitleChoice(stream: MediaStream?, sourceId: String? = null): SubtitleChoice? {
 		if (stream == null) return SubtitleChoice(off = true)
 		val language = normalizeLanguage(stream.language) ?: return null
-		return SubtitleChoice(language = language, forced = stream.isForced, hearingImpaired = stream.isHearingImpaired)
+		return SubtitleChoice(language = language, forced = stream.isForced, hearingImpaired = stream.isHearingImpaired, track = identity(stream, sourceId))
 	}
 
 	fun versionChoice(source: MediaSourceInfo): VersionChoice? {
@@ -84,11 +108,13 @@ object PlaybackChoiceMatcher {
 	}
 
 	/** Same language and commentary type; never substitutes a commentary for the main track or vice versa. */
-	fun matchAudio(streams: List<MediaStream>, choice: AudioChoice?): MediaStream? {
+	fun matchAudio(streams: List<MediaStream>, choice: AudioChoice?, sourceId: String? = null): MediaStream? {
 		if (choice == null) return null
 		val language = normalizeLanguage(choice.language) ?: return null
-		return streams
+		val candidates = streams
 			.filter { it.type == MediaStreamType.AUDIO && normalizeLanguage(it.language) == language && isCommentary(it) == choice.commentary }
+		exactTrack(candidates, choice.track, sourceId)?.let { return it }
+		return candidates
 			.sortedWith(compareBy<MediaStream>({ choice.channels != null && it.channels != choice.channels }, { !it.isDefault }, { it.index }))
 			.firstOrNull()
 	}
@@ -97,12 +123,14 @@ object PlaybackChoiceMatcher {
 	 * Returns a stream index, [SUBTITLES_OFF], or null when nothing suitable exists. Forced-only and
 	 * full subtitles are never swapped; hearing-impaired and regular subtitles may stand in for each other.
 	 */
-	fun matchSubtitle(streams: List<MediaStream>, choice: SubtitleChoice?): Int? {
+	fun matchSubtitle(streams: List<MediaStream>, choice: SubtitleChoice?, sourceId: String? = null): Int? {
 		if (choice == null) return null
 		if (choice.off) return SUBTITLES_OFF
 		val language = normalizeLanguage(choice.language) ?: return null
-		return streams
+		val candidates = streams
 			.filter { it.type == MediaStreamType.SUBTITLE && normalizeLanguage(it.language) == language && it.isForced == choice.forced }
+		exactTrack(candidates, choice.track, sourceId)?.let { return it.index }
+		return candidates
 			.sortedWith(compareBy<MediaStream>({ it.isHearingImpaired != choice.hearingImpaired }, { !it.isDefault }, { it.index }))
 			.firstOrNull()?.index
 	}
@@ -122,11 +150,11 @@ object PlaybackChoiceMatcher {
 	fun <T : Any> resolve(levels: List<PlaybackChoices>, pick: (PlaybackChoices) -> T?, match: (T) -> Int?): Int? =
 		levels.firstNotNullOfOrNull { level -> pick(level)?.let(match) }
 
-	fun audioIndex(levels: List<PlaybackChoices>, streams: List<MediaStream>) =
-		resolve(levels, PlaybackChoices::audio) { matchAudio(streams, it)?.index }
+	fun audioIndex(levels: List<PlaybackChoices>, streams: List<MediaStream>, sourceId: String? = null) =
+		resolve(levels, PlaybackChoices::audio) { matchAudio(streams, it, sourceId)?.index }
 
-	fun subtitleIndex(levels: List<PlaybackChoices>, streams: List<MediaStream>) =
-		resolve(levels, PlaybackChoices::subtitle) { matchSubtitle(streams, it) }
+	fun subtitleIndex(levels: List<PlaybackChoices>, streams: List<MediaStream>, sourceId: String? = null) =
+		resolve(levels, PlaybackChoices::subtitle) { matchSubtitle(streams, it, sourceId) }
 
 	fun versionIndex(levels: List<PlaybackChoices>, sources: List<MediaSourceInfo>) =
 		resolve(levels, PlaybackChoices::version) { matchVersion(sources, it) }

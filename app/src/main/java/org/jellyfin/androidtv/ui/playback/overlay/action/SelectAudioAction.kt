@@ -39,7 +39,7 @@ class SelectAudioAction(
 		popup = playerMenu(playbackController, videoPlayerAdapter, context, context.getString(R.string.pref_audio), onDismiss = { popup = null }).apply {
 			for (track in audioTracks) row(labels.getValue(track.index), selected = currentAudioIndex == track.index) {
 				dismiss()
-				PlaybackChoiceRecorder.audio(playbackController.currentlyPlayingItem, playbackController.currentMediaSource?.mediaStreams, track.index)
+				PlaybackChoiceRecorder.audio(playbackController.currentlyPlayingItem, playbackController.currentMediaSource?.mediaStreams, track.index, playbackController.currentMediaSource?.id)
 				playbackController.switchAudioStream(track.index)
 			}
 			if (playbackController.audioTimingAvailable()) row(context.getString(R.string.audio_timing)) {
