@@ -277,8 +277,6 @@
     <string name="lbl_image_type">Lloji i imazhit</string>
     <string name="lbl_image_size">Madhësia e imazhit</string>
     <string name="lbl_my_media">Media ime</string>
-    <string name="pref_theme_dark">E errët (E paracaktuar)</string>
-    <string name="pref_theme_emerald">Emerald klasik</string>
     <string name="pref_about_title">Rreth nesh</string>
     <string name="pref_external_player">Përdor player të jashtëm</string>
     <string name="pref_next_up_timeout_summary">Sa gjatë të pritet para se të luhet elementi tjetër</string>
@@ -287,7 +285,6 @@
     <string name="watch_now">Shiko tani</string>
     <string name="pref_next_up_behavior_title">Shfaq informacionin e videos tjetër</string>
     <string name="pref_still_watching_behavior_title">Shfaq dritaren e kohës së skadimit të pasivitetit</string>
-    <string name="pref_app_theme">Tema e aplikacionit</string>
     <string name="pref_device_model">Modeli i pajisjes</string>
     <string name="grid_direction">Drejtimi i rrjetit</string>
     <string name="grid_direction_horizontal">Horizontal</string>

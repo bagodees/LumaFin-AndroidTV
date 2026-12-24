@@ -223,9 +223,6 @@
     <string name="watch_now">Watch now</string>
     <string name="pref_next_up_timeout_title">Next up timer duration</string>
     <string name="pref_next_up_timeout_summary">How long to wait before playing the next item</string>
-    <string name="pref_app_theme">App theme</string>
-    <string name="pref_theme_emerald">Classic emerald</string>
-    <string name="pref_theme_dark">Dark (Default)</string>
     <string name="grid_direction_vertical">Vertical</string>
     <string name="grid_direction_horizontal">Horizontal</string>
     <string name="grid_direction">Grid direction</string>
@@ -351,7 +348,6 @@
     <string name="saved_servers">Saved servers</string>
     <string name="press_to_close">Press to close</string>
     <string name="no_network_permissions">Jellyfin requires network permissions to function</string>
-    <string name="pref_theme_muted_purple">Muted purple</string>
     <string name="pref_next_up_behavior_title">Show next video info</string>
     <string name="lbl_fit">Normal</string>
     <string name="lbl_stretch">Stretch</string>

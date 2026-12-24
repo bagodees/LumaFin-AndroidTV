@@ -222,9 +222,6 @@
     <string name="lbl_my_media">Mes médias</string>
     <string name="watch_now">Regarder maintenant</string>
     <string name="pref_next_up_timeout_summary">Combien de temps attendre avant de lire l\'élément suivant</string>
-    <string name="pref_app_theme">Thème de l\'application</string>
-    <string name="pref_theme_dark">Sombre (Défaut)</string>
-    <string name="pref_theme_emerald">Émeraude classique</string>
     <string name="pref_device_model">Modèle de l\'appareil</string>
     <string name="grid_direction_horizontal">Horizontal</string>
     <string name="grid_direction">Sens de la grille</string>
@@ -309,7 +306,6 @@
     <string name="auto_sign_in">Connexion automatique</string>
     <string name="lbl_switch_user">Changer de compte</string>
     <string name="no_network_permissions">Jellyfin a besoin des permissions réseau pour fonctionner</string>
-    <string name="pref_theme_muted_purple">Violet atténué</string>
     <string name="lbl_next_up_minimal">Sans vignette</string>
     <string name="lbl_next_up_extended">Avec vignette</string>
     <string name="lbl_episode_range">E%1$d–%2$d</string>

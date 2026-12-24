@@ -79,6 +79,8 @@ class LeanbackChannelWorker(
 				PERIODIC_UPDATE_REQUEST_NAME,
 				ExistingPeriodicWorkPolicy.UPDATE,
 				PeriodicWorkRequestBuilder<LeanbackChannelWorker>(1, TimeUnit.HOURS)
+					// Not during startup, where it repeated Home's requests while Home loaded; leaving the app updates the channels anyway
+					.setInitialDelay(10, TimeUnit.MINUTES)
 					.setBackoffCriteria(BackoffPolicy.LINEAR, 10, TimeUnit.MINUTES)
 					.build()
 			).await()

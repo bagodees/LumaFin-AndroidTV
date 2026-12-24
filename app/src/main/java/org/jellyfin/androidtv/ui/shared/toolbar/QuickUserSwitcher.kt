@@ -62,10 +62,16 @@ import org.jellyfin.androidtv.auth.repository.ServerRepository
 import org.jellyfin.androidtv.auth.repository.ServerUserRepository
 import org.jellyfin.androidtv.auth.repository.SessionRepository
 import org.jellyfin.androidtv.auth.store.AuthenticationPreferences
+import org.jellyfin.androidtv.auth.pin.PinLock
+import org.jellyfin.androidtv.ui.pin.PinGate
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import org.jellyfin.androidtv.ui.base.button.Button
 import org.jellyfin.androidtv.ui.base.button.ButtonBase
 import org.jellyfin.androidtv.ui.base.button.ButtonDefaults
 import org.jellyfin.androidtv.ui.base.dialog.DialogBase
+import org.jellyfin.androidtv.ui.itemdetail.ThemeMusic
+import androidx.compose.runtime.DisposableEffect
 import org.jellyfin.androidtv.ui.base.Text
 import org.jellyfin.androidtv.ui.base.LumaFinPalette
 import org.jellyfin.androidtv.ui.base.rememberAccessibilityOptions
@@ -156,6 +162,7 @@ fun QuickUserSwitcher(
 	embedded: Boolean = false,
 	busyOverride: Boolean = false,
 	notice: String? = null,
+	stepLabel: String? = null,
 ) {
 	val sessions = koinInject<SessionRepository>()
 	val servers = koinInject<ServerRepository>()
@@ -165,6 +172,16 @@ fun QuickUserSwitcher(
 	val activity = LocalActivity.current
 	val scope = rememberCoroutineScope()
 	val controller = remember { QuickUserSwitchController(sessions, preferences) }
+	val pinLock = koinInject<PinLock>()
+	// Over a details page the picker covers the page without pausing it, so it quiets the theme song itself (#99)
+	val themeMusic = koinInject<ThemeMusic>()
+	if (!embedded) DisposableEffect(Unit) {
+		themeMusic.setOverlay("user_switcher", true)
+		onDispose { themeMusic.setOverlay("user_switcher", false) }
+	}
+	// The user waiting on their PIN (#98); the picker comes back if it's cancelled
+	var pinFor by remember { mutableStateOf<User?>(null) }
+	var pinCancelled by remember { mutableStateOf(false) }
 	val result by controller.result.collectAsState()
 	val failure by controller.failure.collectAsState()
 	// Snapshot the old account while it is still active; the new activity owns the next home.
@@ -194,19 +211,32 @@ fun QuickUserSwitcher(
 		// launch the next home, so no old view models or back stack can be reused.
 		activity?.finish()
 	}
-	val content: @Composable () -> Unit = {
+	fun select(user: User, current: Boolean) {
+		if (onSelectUser != null) onSelectUser(user)
+		else if (current) onDismissRequest()
+		else scope.launch { if (controller.switch(user as PrivateUser)) openStartup(false) }
+	}
+	LaunchedEffect(pinFor) {
+		if (pinFor == null && pinCancelled) { withFrameNanos { }; initialFocus.requestFocus(); pinCancelled = false }
+	}
+	val picker: @Composable () -> Unit = {
 		Column(
-			modifier = Modifier.fillMaxSize().background(LumaFinPalette.Background).padding(vertical = 32.dp),
+			// The setup step label needs room; tighten the spacing so the buttons stay on screen
+			modifier = Modifier.fillMaxSize().background(LumaFinPalette.Background).padding(vertical = if (stepLabel != null) 20.dp else 32.dp),
 			horizontalAlignment = Alignment.CenterHorizontally,
 			verticalArrangement = Arrangement.Center,
 		) {
 			Image(androidx.compose.ui.res.painterResource(R.drawable.app_logo), contentDescription = null,
 				modifier = Modifier.height(44.dp))
-			Spacer(Modifier.height(24.dp))
+			Spacer(Modifier.height(if (stepLabel != null) 14.dp else 24.dp))
+			if (stepLabel != null) {
+				Text(stepLabel, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = LumaFinPalette.Accent)
+				Spacer(Modifier.height(4.dp))
+			}
 			Text(stringResource(R.string.user_switch_heading), fontSize = 32.sp, fontWeight = FontWeight.Bold, color = Color.White)
 			Spacer(Modifier.height(8.dp))
 			Text(server?.name.orEmpty(), fontSize = 14.sp, color = LumaFinPalette.Muted)
-			Spacer(Modifier.height(20.dp))
+			Spacer(Modifier.height(if (stepLabel != null) 10.dp else 20.dp))
 			if (failure == null) LazyRow(
 				modifier = Modifier.fillMaxWidth().focusRequester(retryFocus).focusGroup(),
 				contentPadding = PaddingValues(horizontal = 48.dp, vertical = 12.dp),
@@ -219,13 +249,12 @@ fun QuickUserSwitcher(
 						modifier = if (index == 0) Modifier.focusRequester(initialFocus) else Modifier,
 						name = user.name,
 						imageUrl = server?.let { authentication.getUserImageUrl(it, user) },
-						color = profileColors[Math.floorMod(user.id.hashCode(), profileColors.size)],
+						color = LumaFinPalette.profileColor(user.id.hashCode()),
 						current = current,
 						enabled = !busy,
 						onClick = {
-							if (onSelectUser != null) onSelectUser(user)
-							else if (current) onDismissRequest()
-							else scope.launch { if (controller.switch(user as PrivateUser)) openStartup(false) }
+							if (!current && server != null && pinLock.needsPin(server.id, user.id)) pinFor = user
+							else select(user, current)
 						},
 						onLongClick = onUserLongClick?.let { { it(user) } },
 					)
@@ -246,7 +275,7 @@ fun QuickUserSwitcher(
 				Text(stringResource(failure!!.message), color = LumaFinPalette.SecondaryText, fontSize = 16.sp, textAlign = TextAlign.Center)
 				Text(stringResource(R.string.connection_account_preserved), color = LumaFinPalette.SecondaryText, fontSize = 14.sp)
 			}
-			Box(Modifier.height(54.dp).fillMaxWidth().padding(horizontal = 48.dp), contentAlignment = Alignment.Center) {
+			Box(Modifier.height(if (stepLabel != null && notice == null && !busy) 24.dp else 54.dp).fillMaxWidth().padding(horizontal = 48.dp), contentAlignment = Alignment.Center) {
 				if (notice != null && !busy) Text(notice, color = LumaFinPalette.SecondaryText, fontSize = 13.sp, textAlign = TextAlign.Center)
 				else if (busy) Text(
 					stringResource(when (result) {
@@ -277,11 +306,23 @@ fun QuickUserSwitcher(
 			}
 		}
 	}
+	val content: @Composable () -> Unit = {
+		val waiting = pinFor
+		if (waiting == null) picker()
+		else PinGate(
+			serverId = waiting.serverId,
+			server = server,
+			userId = waiting.id,
+			userName = waiting.name,
+			imageUrl = server?.let { authentication.getUserImageUrl(it, waiting) },
+			onUnlocked = { pinFor = null; select(waiting, current = false) },
+			onCancel = { pinCancelled = true; pinFor = null },
+		)
+	}
 	if (embedded) content() else DialogBase(visible = true, onDismissRequest = { if (!busy) onDismissRequest() },
 		scrimColor = LumaFinPalette.Background) { content() }
 }
 
-private val profileColors = listOf(Color(0xFF285788), Color(0xFF544288), Color(0xFF236477), Color(0xFF35458A), Color(0xFF674576))
 
 @Composable
 private fun UserProfileCard(
@@ -309,7 +350,7 @@ private fun UserProfileCard(
 			colors = ButtonDefaults.colors(containerColor = color, focusedContainerColor = color, contentColor = Color.White,
 				focusedContentColor = Color.White, disabledContainerColor = color.copy(alpha = 0.5f)),
 			modifier = modifier.size(128.dp).graphicsLayer { scaleX = scale; scaleY = scale }
-				.border(3.dp, if (!focused) Color.Transparent else if (accessibility.strongFocus) Color.White else LumaFinPalette.Cyan, shape)
+				.border(3.dp, if (!focused) Color.Transparent else if (accessibility.strongFocus) Color.White else LumaFinPalette.Accent, shape)
 				.semantics { contentDescription = if (current) "$name, $currentLabel" else name },
 		) {
 			Box(Modifier.fillMaxSize().padding(4.dp).clip(RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
@@ -326,6 +367,7 @@ private fun UserProfileCard(
 		Text(name, color = if (focused) Color.White else LumaFinPalette.SecondaryText, fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
 			textAlign = TextAlign.Center, maxLines = 2, minLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth())
 		// Current account uses the purple "active" chip from the rest of the app; the empty slot keeps cards aligned.
+		// Nothing here is selected-but-unfocused, so the label stays purple with the violet accent too (no cyan swap).
 		Box(Modifier.height(24.dp), contentAlignment = Alignment.Center) {
 			if (current) Text(currentLabel, color = LumaFinPalette.Purple, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
 				modifier = Modifier.background(LumaFinPalette.Selected, RoundedCornerShape(12.dp)).padding(horizontal = 10.dp, vertical = 3.dp))

@@ -1,5 +1,6 @@
 package org.jellyfin.androidtv.ui.itemdetail
 
+import org.jellyfin.androidtv.ui.base.LumaFinPalette
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -28,11 +29,11 @@ internal fun detailsControlBackground(context: Context, transparentAtRest: Boole
 	return StateListDrawable().apply {
 		// An active toggle (e.g. Watched) stays purple while focused; only the outline shows focus.
 		addState(intArrayOf(android.R.attr.state_focused, android.R.attr.state_activated),
-			shape(Color.rgb(48, 36, 72), if (strong) Color.WHITE else color(R.color.lumafin_cyan)))
-		addState(intArrayOf(android.R.attr.state_focused), shape(color(R.color.lumafin_focus_row), if (strong) Color.WHITE else color(R.color.lumafin_cyan)))
-		addState(intArrayOf(android.R.attr.state_pressed), shape(color(R.color.lumafin_focus_row), color(R.color.lumafin_cyan)))
-		addState(intArrayOf(android.R.attr.state_activated), shape(Color.rgb(48, 36, 72), color(R.color.lumafin_purple)))
-		addState(intArrayOf(), shape(if (transparentAtRest) Color.TRANSPARENT else color(R.color.lumafin_raised)))
+			shape(Color.rgb(48, 36, 72), if (strong) Color.WHITE else LumaFinPalette.accentArgb))
+		addState(intArrayOf(android.R.attr.state_focused), shape(LumaFinPalette.focusedRowArgb, if (strong) Color.WHITE else LumaFinPalette.accentArgb))
+		addState(intArrayOf(android.R.attr.state_pressed), shape(LumaFinPalette.focusedRowArgb, LumaFinPalette.accentArgb))
+		addState(intArrayOf(android.R.attr.state_activated), shape(Color.rgb(48, 36, 72), LumaFinPalette.selectedTextArgb))
+		addState(intArrayOf(), shape(if (transparentAtRest) Color.TRANSPARENT else LumaFinPalette.raisedArgb))
 	}
 }
 
@@ -43,7 +44,7 @@ internal fun descriptionFocusBackground(context: Context): StateListDrawable {
 		addState(intArrayOf(android.R.attr.state_focused), GradientDrawable().apply {
 			setColor(Color.TRANSPARENT)
 			cornerRadius = 12.dp(context).toFloat()
-			setStroke((if (strong) 3 else 2).dp(context), if (strong) Color.WHITE else ContextCompat.getColor(context, R.color.lumafin_cyan))
+			setStroke((if (strong) 3 else 2).dp(context), if (strong) Color.WHITE else LumaFinPalette.accentArgb)
 		})
 		addState(intArrayOf(), ColorDrawable(Color.TRANSPARENT))
 	}
@@ -51,7 +52,7 @@ internal fun descriptionFocusBackground(context: Context): StateListDrawable {
 
 internal fun detailsControlTextColors(context: Context) = ColorStateList(
 	arrayOf(intArrayOf(android.R.attr.state_activated), intArrayOf(android.R.attr.state_focused), intArrayOf()),
-	intArrayOf(ContextCompat.getColor(context, R.color.lumafin_purple), ContextCompat.getColor(context, R.color.lumafin_text),
+	intArrayOf(LumaFinPalette.selectedTextArgb, ContextCompat.getColor(context, R.color.lumafin_text),
 		ContextCompat.getColor(context, R.color.lumafin_text)),
 )
 
@@ -64,7 +65,7 @@ internal fun TextView.applyDetailsTrackStyle() {
 	compoundDrawablePadding = 6.dp(context)
 	val chevron = ContextCompat.getDrawable(context, R.drawable.ic_settings_chevron)?.mutate()?.apply {
 		setBounds(0, 0, 16.dp(context), 16.dp(context))
-		setTint(ContextCompat.getColor(context, R.color.lumafin_secondary_text))
+		setTint(LumaFinPalette.secondaryTextArgb)
 	}
 	setCompoundDrawablesRelative(null, null, chevron, null)
 	if (android.os.Build.VERSION.SDK_INT >= 26) defaultFocusHighlightEnabled = false
@@ -74,7 +75,7 @@ internal fun TextView.setDetailsTrackValue(label: String, value: String, inline:
 	text = SpannableStringBuilder().apply {
 		append(label)
 		setSpan(AbsoluteSizeSpan(11, true), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-		setSpan(ForegroundColorSpan(ContextCompat.getColor(context, R.color.lumafin_secondary_text)), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+		setSpan(ForegroundColorSpan(LumaFinPalette.secondaryTextArgb), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
 		append(if (inline) "  " else "\n"); append(value)
 	}
 	contentDescription = "$label: $value"

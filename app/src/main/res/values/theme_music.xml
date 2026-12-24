@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme music on details pages (#99) -->
+    <string name="theme_music">Theme music</string>
+    <string name="theme_music_caption">Play a show’s or movie’s theme song on its page</string>
+    <string name="theme_music_description">When the server has a theme song, it plays quietly on the movie, show, season or episode page. It stops when playback starts or you leave the page.</string>
+    <string name="theme_music_off">Off</string>
+    <string name="theme_music_quiet">Quiet</string>
+    <string name="theme_music_medium">Medium</string>
+    <string name="theme_music_loud">Loud</string>
+</resources>

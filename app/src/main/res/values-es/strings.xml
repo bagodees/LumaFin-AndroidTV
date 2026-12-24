@@ -222,9 +222,6 @@
     <string name="pref_next_up_timeout_title">Duración del temporizador de siguiente</string>
     <string name="pref_next_up_timeout_summary">Cuánto tiempo esperar antes de reproducir el siguiente elemento</string>
     <string name="pref_about_title">Quienes somos</string>
-    <string name="pref_app_theme">Temas de la app</string>
-    <string name="pref_theme_emerald">Esmeralda clásico</string>
-    <string name="pref_theme_dark">Oscuro (Por Defecto)</string>
     <string name="grid_direction_vertical">Vertical</string>
     <string name="grid_direction_horizontal">Horizontal</string>
     <string name="grid_direction">Dirección de la cuadrícula</string>
@@ -300,7 +297,6 @@
     <string name="lbl_remove_users">Esto también eliminará todas las cuentas asociadas</string>
     <string name="lbl_manage_servers">Gestionar servidores</string>
     <string name="no_network_permissions">Jellyfin necesita permisos de red para funcionar</string>
-    <string name="pref_theme_muted_purple">Morado silenciado</string>
     <string name="lbl_switch_user">Cambiar de cuenta</string>
     <string name="user_picker_last_user_summary">Usar la última cuenta activa</string>
     <string name="user_picker_last_user_title">Usado más recientemente</string>

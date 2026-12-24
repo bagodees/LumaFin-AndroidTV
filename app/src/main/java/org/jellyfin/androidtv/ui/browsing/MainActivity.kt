@@ -44,6 +44,7 @@ class MainActivity : FragmentActivity() {
 
 	private val navigationRepository by inject<NavigationRepository>()
 	private val sessionRepository by inject<SessionRepository>()
+	private val pinLock by inject<org.jellyfin.androidtv.auth.pin.PinLock>()
 	private val userRepository by inject<UserRepository>()
 	private val interactionTrackerViewModel by viewModel<InteractionTrackerViewModel>()
 	private val workManager by inject<WorkManager>()
@@ -56,6 +57,7 @@ class MainActivity : FragmentActivity() {
 		super.onCreate(savedInstanceState)
 
 		if (!validateAuthentication()) return
+		org.jellyfin.androidtv.util.StartupTrace.mark("Home screen created")
 
 		installFocusOutline()
 
@@ -94,6 +96,7 @@ class MainActivity : FragmentActivity() {
 					)
 					InAppScreensaver()
 					MainActivitySettings()
+					org.jellyfin.androidtv.ui.setup.FirstRunSetupHost()
 				}
 			}
 		}
@@ -111,7 +114,10 @@ class MainActivity : FragmentActivity() {
 	}
 
 	private fun validateAuthentication(): Boolean {
-		if (sessionRepository.currentSession.value == null || userRepository.currentUser.value == null) {
+		val session = sessionRepository.currentSession.value
+		// Also catches Android reopening Home directly into a PIN-protected account (#98)
+		if (session == null || userRepository.currentUser.value == null ||
+			pinLock.needsPin(session.serverId, session.userId)) {
 			Timber.w("Activity ${this::class.qualifiedName} started without a session, bouncing to StartupActivity")
 			startActivity(Intent(this, StartupActivity::class.java))
 			finish()

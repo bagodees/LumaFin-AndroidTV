@@ -319,6 +319,10 @@ fun MainSideRail(
 		RailItem(R.drawable.ic_search, stringResource(R.string.lbl_search), expanded, active = active == MainToolbarActiveButton.Search, modifier = item(MainToolbarActiveButton.Search)) {
 			if (!onActiveScreen || active != MainToolbarActiveButton.Search) navigationRepository.navigate(Destinations.search())
 		}
+		RailItem(R.drawable.ic_time, stringResource(R.string.fits_tonight), expanded, active = active == MainToolbarActiveButton.FitsTonight,
+			modifier = item(MainToolbarActiveButton.FitsTonight)) {
+			if (!onActiveScreen || active != MainToolbarActiveButton.FitsTonight) navigationRepository.navigate(Destinations.fitsTonight)
+		}
 		for (entry in shownLibraries) {
 			RailItem(libraryIcon(entry.collectionType), entry.name.orEmpty(), expanded, active = entry == activeLibrary, modifier = item(entry.id)) {
 				// Already on this library's own screen
@@ -347,7 +351,7 @@ private fun RailItem(icon: Int, text: String, expanded: Boolean, active: Boolean
 		shape = RoundedCornerShape(12.dp),
 		colors = ButtonDefaults.colors(
 			containerColor = if (active) LumaFinPalette.Raised else Color.Transparent,
-			contentColor = if (active) LumaFinPalette.Cyan else LumaFinPalette.SecondaryText,
+			contentColor = if (active) LumaFinPalette.Accent else LumaFinPalette.SecondaryText,
 		),
 		modifier = modifier.height(48.dp).then(if (expanded) Modifier.fillMaxWidth() else Modifier.width(48.dp)),
 	) {
@@ -416,7 +420,7 @@ fun PreviewLogo(item: BaseItemDto, modifier: Modifier = Modifier) {
 		if (logo != null) key(logo) {
 			AsyncImage(
 				modifier = Modifier.fillMaxSize(),
-				url = logo.getUrl(api),
+				url = logo.getUrl(api, maxWidth = 800),
 				aspectRatio = logo.aspectRatio ?: 1f,
 			)
 		}
@@ -438,7 +442,7 @@ fun FocusedTitleInfo(item: BaseItemDto) {
 	)
 	// An episode's name sits under the show's title
 	if (isEpisode && item.name != null) {
-		Text(item.name!!, fontSize = 19.sp, fontWeight = FontWeight.SemiBold, color = LumaFinPalette.Cyan, maxLines = 1, overflow = TextOverflow.Ellipsis)
+		Text(item.name!!, fontSize = 19.sp, fontWeight = FontWeight.SemiBold, color = LumaFinPalette.Accent, maxLines = 1, overflow = TextOverflow.Ellipsis)
 	}
 	// The info row's badges fill the available height, so give it the intrinsic height of its text.
 	// Libraries and genres have nothing for it, and an empty row would leave a gap under the name.

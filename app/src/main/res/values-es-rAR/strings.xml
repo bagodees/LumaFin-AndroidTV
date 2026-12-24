@@ -106,13 +106,10 @@
     <string name="grid_direction_horizontal">Horizontal</string>
     <string name="grid_direction">Dirección de la cuadrícula</string>
     <string name="pref_device_model">Modelo del dispositivo</string>
-    <string name="pref_app_theme">Tema de la aplicación</string>
     <string name="watch_now">Ver ahora</string>
     <string name="pref_next_up_timeout_title">Duración del temporizador de «A continuación»</string>
     <string name="pref_next_up_timeout_summary">Cuánto tiempo hay que esperar antes de reproducir el siguiente elemento</string>
     <string name="pref_about_title">Acerca de</string>
-    <string name="pref_theme_emerald">Esmeralda clásico</string>
-    <string name="pref_theme_dark">Obscuro (Por defecto)</string>
     <string name="lbl_my_media">Mi contenido</string>
     <string name="lbl_image_size">Tamaño de imagen</string>
     <string name="lbl_image_type">Tipo de imagen</string>
@@ -309,7 +306,6 @@
     <string name="auto_sign_in">Registrarse automáticamente</string>
     <string name="lbl_switch_user">Cambiar cuenta</string>
     <string name="no_network_permissions">Jellyfin necesita permisos de red para funcionar</string>
-    <string name="pref_theme_muted_purple">Violeta silenciado</string>
     <string name="press_to_close">Toque para Cerrar</string>
     <string name="add_user">Añadir cuenta</string>
     <string name="who_is_watching">¿Quién está mirando\?</string>

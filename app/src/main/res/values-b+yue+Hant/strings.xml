@@ -246,8 +246,6 @@
     <string name="lbl_image_type">圖像類型</string>
     <string name="lbl_image_size">圖像大細</string>
     <string name="lbl_my_media">我嘅媒體</string>
-    <string name="pref_theme_dark">暗色（預設）</string>
-    <string name="pref_theme_emerald">經典翡翠綠</string>
     <string name="pref_about_title">關於</string>
     <string name="pref_external_player">用外部播放器</string>
     <string name="pref_next_up_timeout_summary">播下一個項目之前要等幾耐</string>
@@ -256,7 +254,6 @@
     <string name="watch_now">而家睇</string>
     <string name="pref_next_up_behavior_title">顯示下段片嘅詳細資訊</string>
     <string name="pref_still_watching_behavior_title">顯示閒置逾時彈窗</string>
-    <string name="pref_app_theme">程式主題色水</string>
     <string name="pref_device_model">裝置型號</string>
     <string name="grid_direction">網格方向</string>
     <string name="grid_direction_horizontal">橫向</string>
@@ -340,7 +337,6 @@
     <string name="user_picker_last_user_title">近排用過</string>
     <string name="user_picker_last_user_summary">用返上次用開嗰個帳戶</string>
     <string name="lbl_switch_user">轉換帳戶</string>
-    <string name="pref_theme_muted_purple">暗紫</string>
     <string name="no_network_permissions">Jellyfin 需要有網路權限先至行到</string>
     <string name="press_to_close">撳吓嚟閂咗佢</string>
     <string name="saved_servers">儲存咗嘅伺服器</string>

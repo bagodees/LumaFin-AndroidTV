@@ -17,6 +17,7 @@ class JellyfinApplication : Application() {
 
 	override fun onCreate() {
 		super.onCreate()
+		org.jellyfin.androidtv.util.StartupTrace.mark("App created")
 		// Only the app's own process; ACRA sends its reports from a separate one
 		if (!ACRA.isACRASenderServiceProcess()) ExitReporter.reportPreviousExits(this)
 	}

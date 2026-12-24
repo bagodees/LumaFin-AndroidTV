@@ -113,6 +113,10 @@ class UserPreferences(context: Context, storage: SharedPreferences = PreferenceM
 
 	companion object {
 		val setupGuideSeen = booleanPreference("setup_guide_seen_v1", false)
+		val setupTourSeen = booleanPreference("setup_tour_seen_v1", false)
+		/** "Fits tonight": the time chosen, in minutes, or -1 for "Until" a clock time (minutes after midnight). */
+		val fitsTonightMinutes = intPreference("fits_tonight_minutes", 60)
+		val fitsTonightUntil = intPreference("fits_tonight_until", 23 * 60)
 		val cardLongPressAction = enumPreference("card_long_press_action", org.jellyfin.androidtv.preference.constant.CardLongPressAction.MENU)
 		/* Display */
 		/**
@@ -188,6 +192,13 @@ class UserPreferences(context: Context, storage: SharedPreferences = PreferenceM
 		 * Enable cinema mode
 		 */
 		var cinemaModeEnabled = booleanPreference("pref_enable_cinema_mode", true)
+
+		/** Which tab Movies and TV libraries open on (#114), and each library's last tab for "Last used" */
+		val libraryStartTab = enumPreference("library_start_tab", org.jellyfin.androidtv.preference.constant.LibraryStartTab.RECOMMENDED)
+		val libraryLastTabs = stringPreference("library_last_tabs", "")
+
+		/** Theme music on details pages (#99), off by default */
+		val themeMusic = enumPreference("theme_music", org.jellyfin.androidtv.preference.constant.ThemeMusicVolume.OFF)
 
 		/**
 		 * Enable still watching
@@ -417,6 +428,13 @@ class UserPreferences(context: Context, storage: SharedPreferences = PreferenceM
 		 * Stores the interval for the photo player.
 		 */
 		var photoPlayerPresentationDelay = longPreference("photo_player_presentation_delay", 8000)
+
+		/**
+		 * Allow fMP4 transcoding.
+		 *
+		 * Temporary preference for the 0.20.z branch because Media3 1.11.1 fails to parse fMP4 segments with negative decode timestamps.
+		 */
+		var fmp4TranscodingEnabled = booleanPreference("fmp4_transcoding_enabled", false)
 	}
 
 	init {

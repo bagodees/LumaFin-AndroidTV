@@ -226,12 +226,9 @@
     <string name="grid_direction_horizontal">Ngang</string>
     <string name="grid_direction">Hướng lưới</string>
     <string name="pref_device_model">Mẫu thiết bị</string>
-    <string name="pref_app_theme">Chủ đề ứng dụng</string>
     <string name="watch_now">Xem bây giờ</string>
     <string name="pref_next_up_timeout_title">Thời lượng hẹn giờ tiếp theo</string>
     <string name="pref_next_up_timeout_summary">Chờ bao lâu trước khi phát mục tiếp theo</string>
-    <string name="pref_theme_emerald">Ngọc lục bảo cổ điển</string>
-    <string name="pref_theme_dark">Tối (Mặc định)</string>
     <string name="lbl_my_media">Phương tiện của tôi</string>
     <string name="lbl_image_size">Kích cỡ ảnh</string>
     <string name="lbl_image_type">Lọai hình ảnh</string>
@@ -330,7 +327,6 @@
     <string name="welcome_title">Chào mừng bạn đến với Jellyfin!</string>
     <string name="saved_servers">Máy chủ đã lưu</string>
     <string name="press_to_close">Nhấn để đóng</string>
-    <string name="pref_theme_muted_purple">Tím im lặng</string>
     <string name="pref_next_up_behavior_title">Hiển thị thông tin video tiếp theo</string>
     <string name="enable_playback_module_description">Đây là một tính năng thử nghiệm. Không có hỗ trợ nào được cung cấp.</string>
     <string name="lbl_fit">Bình thường</string>

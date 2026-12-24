@@ -313,7 +313,6 @@
     <string name="discovered_servers_title">Выяўленыя серверы</string>
     <string name="no_player_message">Здаецца, у вас не ўсталявана праграма для відэа. Гэтая опцыя патрабуе ўсталявання старонняй праграмы для прайгравання відэакантэнту.</string>
     <string name="user_picker_disable_title">Адключыць</string>
-    <string name="pref_theme_muted_purple">Прыглушаны фіялетавы</string>
     <string name="user_picker_disable_summary">Заўсёды паказваць экран уваходу</string>
     <string name="no_user_warning">Нам не ўдалося знайсці ні аднаго ўліковага запісу!
 \nДадайце новы ўліковы запіс, націснуўшы на кнопку \"Дадаць уліковы запіс\".</string>
@@ -415,7 +414,6 @@
     <string name="lbl_live">У жывым эфіры</string>
     <string name="lbl_save">Захаваць</string>
     <string name="lbl_premiere">Прэм\'ера</string>
-    <string name="pref_theme_dark">Цёмная (прадвызначана)</string>
     <string name="lbl_on">Уключыць</string>
     <string name="lbl_record_any_channel">Запіс з любога канала</string>
     <string name="lbl_recorded_tv">Запісы тэлеканалаў</string>
@@ -470,7 +468,6 @@
     <string name="lbl_hd_programs">Праграмы ў HD</string>
     <string name="lbl_start_favorites">Размесціць абранае ў пачатку</string>
     <string name="lbl_image_size">Памер выявы</string>
-    <string name="pref_theme_emerald">Класічны смарагд</string>
     <string name="user_picker_last_user_title">Выкарыстоўваецца нядаўна</string>
     <string name="user_picker_last_user_summary">Выкарыстаць апошні актыўны уліковы запіс</string>
     <string name="lbl_hide_watched_checkmark">Калі яшчэ застаюцца серыі</string>
@@ -554,7 +551,6 @@
     <string name="pref_playback_advanced">Пашыраныя налады прайгравання</string>
     <string name="all_channels">Усе каналы</string>
     <string name="lbl_resume_preroll">Перайдзіце назад, перш чым працягнуць прагляд</string>
-    <string name="pref_app_theme">Тэма праграмы</string>
     <string name="pref_screensaver_ageratingmax">Максімальны ўзроставы рэйтынг</string>
     <string name="pref_screensaver_ageratingmax_zero">Усе ўзросты</string>
     <string name="pref_screensaver_ageratingmax_entry">Узрост да %1$d</string>

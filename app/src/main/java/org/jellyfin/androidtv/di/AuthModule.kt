@@ -31,8 +31,10 @@ val authModule = module {
 	}
 
 	single<AuthenticationRepository> {
-		AuthenticationRepositoryImpl(get(), get(), get(), get(), get(), get(defaultDeviceInfo))
+		AuthenticationRepositoryImpl(get(), get(), get(), get(), get(), get(defaultDeviceInfo), get())
 	}
+	single { org.jellyfin.androidtv.auth.pin.PinLock(org.jellyfin.androidtv.auth.pin.SharedPreferencesPinStore(get())) }
+	single { org.jellyfin.androidtv.auth.pin.PinRecovery(get(), get(defaultDeviceInfo), get()) }
 	single<ServerRepository> { ServerRepositoryImpl(get(), get()) }
 	single<ServerUserRepository> { ServerUserRepositoryImpl(get(), get()) }
 	single<SessionRepository> {

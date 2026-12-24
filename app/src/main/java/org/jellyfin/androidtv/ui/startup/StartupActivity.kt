@@ -18,6 +18,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.work.WorkManager
 import androidx.work.await
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
@@ -39,13 +40,19 @@ import org.jellyfin.androidtv.ui.itemhandling.ItemLauncher
 import org.jellyfin.androidtv.ui.navigation.Destinations
 import org.jellyfin.androidtv.ui.navigation.NavigationRepository
 import org.jellyfin.androidtv.ui.playback.MediaManager
+import org.jellyfin.androidtv.ui.setup.FirstRunSetup
+import org.jellyfin.androidtv.ui.setup.shouldStartGuidedSetup
 import org.jellyfin.androidtv.ui.startup.fragment.SelectServerFragment
+import org.jellyfin.androidtv.ui.startup.fragment.PinGateFragment
+import org.jellyfin.androidtv.auth.pin.PinLock
 import org.jellyfin.androidtv.ui.startup.fragment.ServerFragment
 import org.jellyfin.androidtv.ui.startup.fragment.UserLoginFragment
 import org.jellyfin.androidtv.ui.startup.fragment.SplashFragment
 import org.jellyfin.androidtv.ui.startup.fragment.StartupToolbarFragment
 import org.jellyfin.androidtv.util.applyTextScale
 import org.jellyfin.androidtv.util.installFocusOutline
+import org.jellyfin.androidtv.preference.UserPreferences
+import org.jellyfin.androidtv.util.applyAccent
 import org.jellyfin.androidtv.util.applyTheme
 import org.jellyfin.androidtv.util.createBundle
 import org.jellyfin.sdk.api.client.ApiClient
@@ -82,6 +89,9 @@ open class StartupActivity : FragmentActivity() {
 	private val itemLauncher: ItemLauncher by inject()
 	private val workManager: WorkManager by inject()
 	private val socketListener: SocketHandler by inject()
+	private val firstRunSetup: FirstRunSetup by inject()
+	private val pinLock: PinLock by inject()
+	private val userPreferences: UserPreferences by inject()
 
 	private lateinit var binding: ActivityStartupBinding
 
@@ -113,6 +123,16 @@ open class StartupActivity : FragmentActivity() {
 
 		if (!intent.getBooleanExtra(EXTRA_HIDE_SPLASH, false)) showSplash()
 
+		supportFragmentManager.setFragmentResultListener(PinGateFragment.RESULT_KEY, this) { _, result ->
+			if (result.getBoolean(PinGateFragment.RESULT_UNLOCKED)) {
+				showSplash()
+				lifecycleScope.launch { openNextActivity() }
+			} else {
+				// Not this person: back to the account picker, without changing auto sign-in
+				sessionRepository.destroyCurrentSession()
+			}
+		}
+
 		// Ensure basic permissions
 		networkPermissionsRequester.launch(arrayOf(Manifest.permission.INTERNET, Manifest.permission.ACCESS_NETWORK_STATE))
 	}
@@ -123,15 +143,17 @@ open class StartupActivity : FragmentActivity() {
 		applyTheme()
 	}
 
-	private fun onPermissionsGranted() = sessionRepository.state
+	// Also follows the session itself, so ending it here (a cancelled PIN, #98) shows the account picker
+	private fun onPermissionsGranted() = combine(sessionRepository.state, sessionRepository.currentSession) { state, session -> state to session }
 		.flowWithLifecycle(lifecycle, Lifecycle.State.RESUMED)
-		.filter { it == SessionRepositoryState.READY }
-		.map { sessionRepository.currentSession.value }
+		.filter { (state) -> state == SessionRepositoryState.READY }
+		.map { (_, session) -> session }
 		.distinctUntilChanged()
 		.onEach { session ->
 			if (retainCurrentAccount && session == retainedSession) {
 				// Browsing accounts is reversible. Do not end the active session or
 				// redirect home until a different account has actually authenticated.
+				firstRunSetup.guided = false
 				if (supportFragmentManager.findFragmentById(R.id.content_view) == null) {
 					val server = if (intent.getBooleanExtra(EXTRA_SELECT_SERVER, false)) null
 						else startupViewModel.getLastServer(intent.getStringExtra(EXTRA_SERVER_ID)?.toUUIDOrNull())
@@ -153,19 +175,37 @@ open class StartupActivity : FragmentActivity() {
 				val currentUser = userRepository.currentUser.first { it != null }
 				Timber.i("CurrentUser changed to ${currentUser?.id} while waiting for startup.")
 
+				// Opening straight into a PIN-protected account asks for the PIN first (#98), in that account's accent
+				if (pinLock.needsPin(session.serverId, session.userId)) {
+					applyAccent(userPreferences)
+					showPinGate(session.serverId, session.userId)
+					return@onEach
+				}
+				pinLock.markVerified(session.serverId, session.userId)
+
 				lifecycleScope.launch {
 					openNextActivity()
 				}
 			} else {
-				// Clear audio queue in case left over from last run
-				mediaManager.clearAudioQueue()
-
-				val server = if (intent.getBooleanExtra(EXTRA_SELECT_SERVER, false)) null
-					else startupViewModel.getLastServer(sessionRepository.lastSwitchTarget?.serverId)
-				if (server != null) showServer(server.id)
-				else showServerSelection()
+				applyAccent(userPreferences)
+				showAccountPicker()
 			}
 		}.launchIn(lifecycleScope)
+
+	private suspend fun showAccountPicker() {
+		// Clear audio queue in case left over from last run
+		mediaManager.clearAudioQueue()
+
+		val server = if (intent.getBooleanExtra(EXTRA_SELECT_SERVER, false)) null
+			else startupViewModel.getLastServer(sessionRepository.lastSwitchTarget?.serverId)
+		firstRunSetup.guided = shouldStartGuidedSetup(
+			hasSession = false,
+			storedServerCount = startupViewModel.storedServers.value.size,
+			addingAccount = retainCurrentAccount,
+		)
+		if (server != null) showServer(server.id)
+		else showServerSelection()
+	}
 
 	private suspend fun openNextActivity() {
 		val itemId = when {
@@ -212,6 +252,7 @@ open class StartupActivity : FragmentActivity() {
 		}
 
 		navigationRepository.reset(destination, true)
+		org.jellyfin.androidtv.util.StartupTrace.mark("Opening Home")
 
 		val intent = Intent(this, MainActivity::class.java)
 		// Clear navigation history
@@ -230,6 +271,13 @@ open class StartupActivity : FragmentActivity() {
 		supportFragmentManager.commit {
 			replace<SplashFragment>(R.id.content_view)
 		}
+	}
+
+	private fun showPinGate(serverId: UUID, userId: UUID) = supportFragmentManager.commit {
+		replace<PinGateFragment>(R.id.content_view, args = createBundle {
+			putString(PinGateFragment.ARG_SERVER_ID, serverId.toString())
+			putString(PinGateFragment.ARG_USER_ID, userId.toString())
+		})
 	}
 
 	private fun showServer(id: UUID) = supportFragmentManager.commit {

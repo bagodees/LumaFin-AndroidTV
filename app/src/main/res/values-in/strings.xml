@@ -10,8 +10,6 @@
     <string name="pref_next_up_timeout_title">Durasi waktu sebelum memutar berikutnya</string>
     <string name="pref_next_up_timeout_summary">Berapa lama menunggu sebelum memainkan item berikutnya</string>
     <string name="pref_about_title">Tentang</string>
-    <string name="pref_theme_emerald">Zamrud Klasik</string>
-    <string name="pref_theme_dark">Gelap (Default)</string>
     <string name="lbl_my_media">Media saya</string>
     <string name="lbl_image_size">Ukuran gambar</string>
     <string name="lbl_image_type">Jenis gambar</string>
@@ -137,7 +135,6 @@
     <string name="lbl_only_new_episodes">Hanya episode baru</string>
     <string name="lbl_record_any_time">Rekam kapan saja</string>
     <string name="pref_device_model">Model perangkat</string>
-    <string name="pref_app_theme">Tema aplikasi</string>
     <string name="pref_subtitle_track_button">Tombol trek subtitle</string>
     <string name="msg_unable_load_subs">Tidak dapat memuat takarir</string>
     <string name="msg_subtitles_loading">Memuat takarir…</string>
@@ -326,7 +323,6 @@
     <string name="lbl_sign_out_content">Membutuhkan login untuk penggunaan berikutnya</string>
     <string name="connect_manually_by_address">Masukkan alamat server</string>
     <string name="lbl_switch_user">Ganti akun</string>
-    <string name="pref_theme_muted_purple">Ungu redam</string>
     <string name="user_picker_last_user_summary">Gunakan akun aktif terakhir</string>
     <string name="no_network_permissions">Jellyfin membutuhkan izin jaringan untuk berfungsi</string>
     <string name="add_user">Tambah akun</string>

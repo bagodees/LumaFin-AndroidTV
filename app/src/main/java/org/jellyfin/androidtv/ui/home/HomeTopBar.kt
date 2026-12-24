@@ -126,6 +126,7 @@ fun HomeTopBar(
 			navigationRepository.navigate(Destinations.libraries)
 		}
 		Spacer(Modifier.weight(1f))
+		TopBarIcon(R.drawable.ic_time, stringResource(R.string.fits_tonight), toContent) { navigationRepository.navigate(Destinations.fitsTonight) }
 		TopBarIcon(R.drawable.ic_search, stringResource(R.string.lbl_search), toContent) { navigationRepository.navigate(Destinations.search()) }
 		TopBarIcon(R.drawable.ic_settings, stringResource(R.string.settings), toContent) { settingsViewModel.show() }
 		ButtonBase(
@@ -152,7 +153,7 @@ private fun TopBarTab(text: String, modifier: Modifier = Modifier, active: Boole
 		shape = RoundedCornerShape(24.dp),
 		colors = ButtonDefaults.colors(
 			containerColor = if (active) LumaFinPalette.Raised else Color.Transparent,
-			contentColor = if (active) LumaFinPalette.Cyan else LumaFinPalette.SecondaryText,
+			contentColor = if (active) LumaFinPalette.Accent else LumaFinPalette.SecondaryText,
 		),
 		modifier = modifier.height(48.dp),
 	) {
@@ -198,7 +199,7 @@ fun HomeBackdropInfo(item: BaseItemDto?, modifier: Modifier = Modifier) {
 		Row(verticalAlignment = Alignment.Top, modifier = Modifier.align(Alignment.TopStart).fillMaxWidth()) {
 			Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f)) {
 				FocusedTitleInfo(item)
-				timeLeft(item)?.let { Text(it, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = LumaFinPalette.Cyan) }
+				timeLeft(item)?.let { Text(it, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = LumaFinPalette.Accent) }
 			}
 			// The title's logo on the right, over the backdrop
 			val seerrLogos by SeerrFin.logos.collectAsState()

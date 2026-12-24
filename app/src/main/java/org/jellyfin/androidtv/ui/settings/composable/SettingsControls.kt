@@ -122,7 +122,7 @@ fun SettingsButton(
 fun SettingsValue(value: String, modifier: Modifier = Modifier) {
 	org.jellyfin.androidtv.ui.base.Text(
 		value,
-		color = org.jellyfin.androidtv.ui.base.LumaFinPalette.Cyan,
+		color = org.jellyfin.androidtv.ui.base.LumaFinPalette.Accent,
 		fontSize = 14.sp,
 		maxLines = 1,
 		overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,

@@ -103,7 +103,6 @@
     <string name="lbl_schedule">Programar</string>
     <string name="lbl_recent_recordings">Grabaciones recientes</string>
     <string name="watch_now">Ver ahora</string>
-    <string name="pref_theme_dark">Oscuro (Por defecto)</string>
     <string name="lbl_image_size">Tamaño de imagen</string>
     <string name="lbl_image_type">Tipo de imagen</string>
     <string name="lbl_continue_watching">Continuar viendo</string>
@@ -117,11 +116,9 @@
     <string name="lbl_news">Noticias</string>
     <string name="lbl_mark_unplayed">Marcar como no reproducido</string>
     <string name="byletter_letters">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ</string>
-    <string name="pref_app_theme">Tema de la aplicación</string>
     <string name="pref_next_up_timeout_title">Duración del temporizador de «A continuación»</string>
     <string name="pref_next_up_timeout_summary">Cuánto tiempo hay que esperar antes de reproducir el siguiente elemento</string>
     <string name="pref_about_title">Acerca de</string>
-    <string name="pref_theme_emerald">Esmeralda clásico</string>
     <string name="lbl_my_media">Mis medios</string>
     <string name="lbl_start_favorites">Colocar los favoritos al principio</string>
     <string name="lbl_hd_programs">Programas en HD</string>
@@ -309,7 +306,6 @@
     <string name="lbl_use_series_thumbnails">Preferir serie de miniaturas</string>
     <string name="lbl_switch_user">Cambiar de cuenta</string>
     <string name="no_network_permissions">Jellyfin necesita permisos de red para funcionar</string>
-    <string name="pref_theme_muted_purple">Purpura apagado</string>
     <string name="press_to_close">Presione para Cerrar</string>
     <string name="add_user">Agregar cuenta</string>
     <string name="who_is_watching">¿Quién está mirando\?</string>

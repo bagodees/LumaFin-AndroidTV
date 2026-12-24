@@ -41,6 +41,7 @@ val playbackModule = module {
 	single<MediaManager> { RewriteMediaManager(get(), get()) }
 
 	single { PlaybackLauncher(get(), get(), get(), get(), get()) }
+	single { org.jellyfin.androidtv.ui.itemdetail.ThemeMusic(androidContext(), get(), get()) }
 
 	single<HttpDataSource.Factory> {
 		val okHttpFactory = get<OkHttpFactory>()

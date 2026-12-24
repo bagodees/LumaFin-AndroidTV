@@ -236,13 +236,10 @@
     <string name="grid_direction_horizontal">אופקי</string>
     <string name="grid_direction">כיוון הטבלה</string>
     <string name="pref_device_model">דגם המכשיר</string>
-    <string name="pref_app_theme">ערכת הנושא של היישום</string>
     <string name="watch_now">צפה עכשיו</string>
     <string name="pref_next_up_timeout_title">תזמון הבא בתור</string>
     <string name="pref_next_up_timeout_summary">כמה זמן לחכות לפני ניגון הפריט הבא</string>
     <string name="pref_about_title">אודות</string>
-    <string name="pref_theme_emerald">ברקת קלאסית</string>
-    <string name="pref_theme_dark">כהה (ברירת מחדל)</string>
     <string name="lbl_my_media">המדיה שלי</string>
     <string name="lbl_image_size">גודל תמונה</string>
     <string name="lbl_image_type">סוג תמונה</string>
@@ -274,7 +271,6 @@
     <string name="login_authenticating">מאמת…</string>
     <string name="server_field_empty">הכתובת אינה יכולה להיות ריקה</string>
     <string name="no_network_permissions">Jellyfin צריכה הרשאות רשת כדי לפעול</string>
-    <string name="pref_theme_muted_purple">סגול מעומעם</string>
     <string name="lbl_switch_user">החלף משתמש</string>
     <string name="user_picker_last_user_summary">השתמש במשתמש הפעיל האחרון</string>
     <string name="user_picker_last_user_title">היה בשימוש לאחרונה</string>

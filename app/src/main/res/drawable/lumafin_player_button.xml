@@ -4,11 +4,11 @@
      Buttons have no surface at rest; only the focused one is drawn. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_focused="true">
-        <shape><corners android:radius="12dp" /><solid android:color="@color/lumafin_focus_row" />
-            <stroke android:width="2dp" android:color="@color/lumafin_cyan" /></shape>
+        <shape><corners android:radius="12dp" /><solid android:color="?attr/lumafinFocusRow" />
+            <stroke android:width="2dp" android:color="?attr/colorAccent" /></shape>
     </item>
     <item android:state_pressed="true">
-        <shape><corners android:radius="12dp" /><solid android:color="@color/lumafin_focus_row" /></shape>
+        <shape><corners android:radius="12dp" /><solid android:color="?attr/lumafinFocusRow" /></shape>
     </item>
     <!-- No surface at rest: icons sit directly on the controls gradient. -->
     <item><color android:color="@android:color/transparent" /></item>

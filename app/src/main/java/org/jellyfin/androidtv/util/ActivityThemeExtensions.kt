@@ -3,10 +3,12 @@ package org.jellyfin.androidtv.util
 import androidx.activity.viewModels
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModel
+import androidx.compose.ui.graphics.Color
 import org.jellyfin.androidtv.R
 import org.jellyfin.androidtv.preference.UserPreferences
 import org.jellyfin.androidtv.preference.constant.AppTheme
 import org.jellyfin.androidtv.preference.constant.TextScale
+import org.jellyfin.androidtv.ui.base.LumaFinPalette
 import android.content.Context
 import android.content.res.Configuration
 import org.koin.core.context.GlobalContext
@@ -19,8 +21,10 @@ import timber.log.Timber
 private val AppTheme.style
 	get() = when (this) {
 		AppTheme.DARK -> R.style.Theme_Jellyfin
-		AppTheme.EMERALD -> R.style.Theme_Jellyfin_Emerald
-		AppTheme.MUTED_PURPLE -> R.style.Theme_Jellyfin_MutedPurple
+		AppTheme.MUTED_PURPLE -> R.style.Theme_Jellyfin_Violet
+		AppTheme.EMERALD -> R.style.Theme_Jellyfin_Mint
+		AppTheme.AMBER -> R.style.Theme_Jellyfin_Amber
+		AppTheme.ROSE -> R.style.Theme_Jellyfin_Rose
 	}
 
 /**
@@ -40,6 +44,7 @@ fun FragmentActivity.applyTheme() {
 	val viewModel by viewModels<ThemeViewModel>()
 	val userPreferences by inject<UserPreferences>()
 	val theme = userPreferences[UserPreferences.appTheme]
+	applyAccent(userPreferences)
 	val textScale = userPreferences[UserPreferences.textScale]
 
 	// Text size is applied in attachBaseContext, so a change needs a fresh activity.
@@ -63,6 +68,14 @@ fun FragmentActivity.applyTheme() {
 			setTheme(theme.style)
 		}
 	}
+}
+
+/**
+ * Points the Compose accent at the active account's choice (#90). The accent is saved per account, so screens shown
+ * after the account loads but before a new activity (the startup PIN screen, #98) call this again.
+ */
+fun applyAccent(userPreferences: UserPreferences) {
+	LumaFinPalette.Accent = Color(userPreferences[UserPreferences.appTheme].accent)
 }
 
 /**

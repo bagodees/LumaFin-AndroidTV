@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- PIN lock (#98) -->
+    <string name="pin_enter_title">Enter %1$s’s PIN</string>
+    <string name="pin_enter_settings">Enter your PIN to change sign-in settings</string>
+    <plurals name="pin_wrong">
+        <item quantity="one">Wrong PIN. %1$d try left.</item>
+        <item quantity="other">Wrong PIN. %1$d tries left.</item>
+    </plurals>
+    <string name="pin_locked">Too many wrong tries. Try again in %1$d seconds.</string>
+    <string name="pin_forgot">Forgot PIN?</string>
+    <string name="pin_delete">Delete</string>
+    <string name="pin_digit_entered">%1$d of 4 digits entered</string>
+
+    <string name="pin_recovery_title">Forgot your PIN?</string>
+    <string name="pin_recovery_message">Enter %1$s’s server password. The PIN is removed, and you can set a new one in Settings.</string>
+    <string name="pin_recovery_password">Server password</string>
+    <string name="pin_recovery_continue">Continue</string>
+    <string name="pin_recovery_checking">Checking…</string>
+    <string name="pin_recovery_wrong">That password isn’t right.</string>
+    <string name="pin_recovery_other_user">That approval was for a different account.</string>
+    <string name="pin_recovery_unavailable">Couldn’t reach the server. Try again.</string>
+    <string name="pin_recovery_quick_connect">No password? Use Quick Connect</string>
+    <string name="pin_recovery_quick_connect_code">On a phone or computer signed in as %1$s, open Quick Connect and enter this code:</string>
+    <string name="pin_recovery_quick_connect_off">Quick Connect is turned off on this server.</string>
+    <string name="pin_recovery_note">The PIN is a family lock on this TV, not account security.</string>
+
+    <string name="pin_lock_title">PIN lock</string>
+    <string name="pin_lock_on">On</string>
+    <string name="pin_lock_off">Off</string>
+    <string name="pin_lock_description">Ask for a 4-digit PIN before anyone switches to %1$s on this TV.</string>
+    <string name="pin_lock_note">It’s asked when switching to you and when the app opens straight into your account. It’s kept only on this TV and isn’t backed up. Forgot it? Your server password removes it.</string>
+    <string name="pin_set">Set PIN</string>
+    <string name="pin_change">Change PIN</string>
+    <string name="pin_remove">Remove PIN</string>
+    <string name="pin_new">Choose a 4-digit PIN</string>
+    <string name="pin_confirm">Enter the PIN again</string>
+    <string name="pin_mismatch">The PINs didn’t match. Try again.</string>
+    <string name="pin_saved">PIN set</string>
+    <string name="pin_removed">PIN removed</string>
+</resources>

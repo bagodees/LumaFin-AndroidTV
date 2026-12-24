@@ -168,7 +168,7 @@ class BrowseGridLayout(private val binding: HorizontalGridBrowseBinding, private
 		(binding.libraryFooter.layoutParams as RelativeLayout.LayoutParams).marginStart =
 			((GRID_START_MARGIN_DP + GRID_CONTENT_INSET_DP) * context.resources.displayMetrics.density).toInt()
 		// Cards may draw past the grid so the focused one can zoom; fade them out under the footer text
-		val background = context.getColor(R.color.lumafin_background)
+		val background = LumaFinPalette.backgroundArgb
 		val footerFade = View(context).apply {
 			this.background = android.graphics.drawable.GradientDrawable(
 				android.graphics.drawable.GradientDrawable.Orientation.BOTTOM_TOP,
@@ -253,7 +253,7 @@ private fun LetterStrip(letters: String, selected: String, onLetter: (String) ->
 				shape = RoundedCornerShape(6.dp),
 				colors = ButtonDefaults.colors(
 					containerColor = Color.Transparent,
-					contentColor = if (isSelected) LumaFinPalette.Cyan else LumaFinPalette.SecondaryText,
+					contentColor = if (isSelected) LumaFinPalette.Accent else LumaFinPalette.SecondaryText,
 				),
 				modifier = Modifier.weight(1f).fillMaxWidth(),
 			) {

@@ -81,6 +81,9 @@ class DestinationFragmentView @JvmOverloads constructor(
 	}
 
 	private val history = Stack<HistoryEntry>()
+
+	/** The screen on top, which also covers history restored after the app was closed in the background. */
+	val currentScreen: Class<out Fragment>? get() = history.lastOrNull()?.name
 	private val outgoingFocus = WeakHashMap<View, Pair<Int?, Boolean>>()
 
 	fun navigate(action: NavigationAction.NavigateFragment) {
@@ -168,7 +171,9 @@ class DestinationFragmentView @JvmOverloads constructor(
 		}
 
 		// Update arguments
-		fragment.arguments = entry.arguments
+		if (!fragmentManager.isStateSaved) {
+			fragment.arguments = entry.arguments
+		}
 
 		transaction.apply {
 			// Set options

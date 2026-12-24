@@ -5,21 +5,21 @@ import io.kotest.matchers.shouldBe
 import org.jellyfin.androidtv.ui.settings.compat.SettingsViewModel
 
 class SetupGuideTests : FunSpec({
-	test("first-run presentation opens settings in guide mode and skipping hides it") {
+	test("Make it yours can open settings straight at a screen, and Back hides it") {
 		val model = SettingsViewModel()
 		model.visible.value shouldBe false
-		model.showSetupGuide()
+		model.showRoute(Routes.SETUP_SUBTITLES)
 		model.visible.value shouldBe true
-		model.openSetupGuide shouldBe true
+		model.openRoute shouldBe Routes.SETUP_SUBTITLES
 		model.hide()
 		model.visible.value shouldBe false
 	}
-	test("normal settings opening after setup uses the normal entry point") {
+	test("normal settings opening afterwards uses the normal entry point") {
 		val model = SettingsViewModel()
-		model.showSetupGuide()
+		model.showRoute(Routes.SETUP_SUBTITLES)
 		model.hide()
 		model.show()
 		model.visible.value shouldBe true
-		model.openSetupGuide shouldBe false
+		model.openRoute shouldBe null
 	}
 })

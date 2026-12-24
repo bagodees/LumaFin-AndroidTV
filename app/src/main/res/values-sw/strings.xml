@@ -246,8 +246,6 @@
     <string name="lbl_image_type">Aina ya picha</string>
     <string name="lbl_image_size">Vipimo vya picha</string>
     <string name="lbl_my_media">Maktaba yangu</string>
-    <string name="pref_theme_dark">Giza (Chaguo msingi)</string>
-    <string name="pref_theme_emerald">Zumaridi ya asili</string>
     <string name="pref_about_title">Kuhusu</string>
     <string name="pref_external_player">Tumia kichezaji cha nje</string>
     <string name="pref_next_up_timeout_summary">Muda wa kusubiri kabla ya kucheza kitu kinachofuata</string>
@@ -256,7 +254,6 @@
     <string name="watch_now">Tazama sasa</string>
     <string name="pref_next_up_behavior_title">Onyesha taarifa za inayofuata</string>
     <string name="pref_still_watching_behavior_title">Onyesha kidirisha cha muda wa kutokuwa na shughuli</string>
-    <string name="pref_app_theme">Mandhari ya programu</string>
     <string name="pref_device_model">Mfano wa kifaa</string>
     <string name="grid_direction">Mwelekeo wa gridi</string>
     <string name="grid_direction_horizontal">Ulalo</string>
@@ -340,7 +337,6 @@
     <string name="user_picker_last_user_title">Zilizotumiwa hivi karibuni</string>
     <string name="user_picker_last_user_summary">Tumia akaunti iliyotumika mwisho</string>
     <string name="lbl_switch_user">Badili akaunti</string>
-    <string name="pref_theme_muted_purple">Zambarau iliyofifia</string>
     <string name="no_network_permissions">Jellyfin inahitaji ruhusa za mtandao ili kufanya kazi</string>
     <string name="press_to_close">Bonyeza ili kufunga</string>
     <string name="saved_servers">Seva zilizohifadhiwa</string>

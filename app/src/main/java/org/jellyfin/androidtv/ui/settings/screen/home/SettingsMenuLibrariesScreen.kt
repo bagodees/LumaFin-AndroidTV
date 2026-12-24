@@ -49,7 +49,7 @@ fun SettingsMenuLibrariesScreen() {
 				headingContent = { Text(library.name.orEmpty()) },
 				trailingContent = {
 					Text(stringResource(if (shown) R.string.menu_library_shown else R.string.menu_library_hidden),
-						color = if (shown) LumaFinPalette.Cyan else LumaFinPalette.SecondaryText)
+						color = if (shown) LumaFinPalette.Accent else LumaFinPalette.SecondaryText)
 				},
 				modifier = Modifier.focusKey("menu_library_$id"),
 				onClick = {

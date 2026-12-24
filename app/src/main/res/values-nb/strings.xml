@@ -222,9 +222,6 @@
     <string name="pref_next_up_timeout_title">Varighet for Neste-timer</string>
     <string name="watch_now">Se nå</string>
     <string name="pref_next_up_timeout_summary">Hvor lang tid det skal gå før neste element spilles av</string>
-    <string name="pref_theme_emerald">Klassisk Smaragd</string>
-    <string name="pref_app_theme">App-tema</string>
-    <string name="pref_theme_dark">Mørk (Standard)</string>
     <string name="lbl_Reset">Nullstill</string>
     <string name="pref_button_remapping_description">Trykk en knapp på fjernkontrollen til TVen for å tildele den</string>
     <string name="pref_subtitle_track_button">Undertekstknapp</string>
@@ -303,7 +300,6 @@
     <string name="lbl_remove_users">Dette vil også fjerne alle tilknyttede kontoer</string>
     <string name="lbl_manage_servers">Administrere servere</string>
     <string name="no_network_permissions">Jellyfin krever nettverkstillatelser for å fungere</string>
-    <string name="pref_theme_muted_purple">Nedtonet lilla</string>
     <string name="lbl_switch_user">Bytt bruker</string>
     <string name="user_picker_last_user_summary">Bruk den siste aktive brukeren</string>
     <string name="user_picker_last_user_title">Sist brukte</string>

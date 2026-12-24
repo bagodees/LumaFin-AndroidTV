@@ -222,9 +222,6 @@
     <string name="watch_now">Sledovat nyní</string>
     <string name="pref_next_up_timeout_title">Doba před přehráním další na řadě</string>
     <string name="pref_next_up_timeout_summary">Jak dlouho čekat před přehráním další položky</string>
-    <string name="pref_app_theme">Motiv aplikace</string>
-    <string name="pref_theme_dark">Tmavý (Výchozí)</string>
-    <string name="pref_theme_emerald">Klasická smaragdová</string>
     <string name="grid_direction_vertical">Svisle</string>
     <string name="grid_direction_horizontal">Vodorovně</string>
     <string name="grid_direction">Směr mřížky</string>
@@ -309,7 +306,6 @@
     <string name="auto_sign_in">Automatické přihlášení</string>
     <string name="lbl_switch_user">Přepnout účet</string>
     <string name="no_network_permissions">Jellyfin ke svému fungování vyžaduje síťová oprávnění</string>
-    <string name="pref_theme_muted_purple">Tlumená fialová</string>
     <string name="press_to_close">Stisknutím zavřete</string>
     <string name="lbl_time_range">%1$s–%2$s</string>
     <string name="lbl_name_date">%1$s (%2$s)</string>

@@ -222,7 +222,7 @@ private fun CategoryItem(category: SettingsCategory, active: Boolean, modifier: 
 		shape = RoundedCornerShape(12.dp),
 		colors = ButtonDefaults.colors(
 			containerColor = if (active) LumaFinPalette.Raised else Color.Transparent,
-			contentColor = if (active) LumaFinPalette.Cyan else LumaFinPalette.SecondaryText,
+			contentColor = if (active) LumaFinPalette.Accent else LumaFinPalette.SecondaryText,
 		),
 		// Only the highlighted category grows for its description, so the whole menu still fits a 1080p screen
 		modifier = modifier.fillMaxWidth().height(if (active && category.description != null) 60.dp else 42.dp),

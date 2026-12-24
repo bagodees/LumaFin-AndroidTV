@@ -128,13 +128,10 @@
     <string name="grid_direction_horizontal">கிடைமட்ட</string>
     <string name="grid_direction">கட்டம் திசை</string>
     <string name="pref_device_model">சாதன மாதிரி</string>
-    <string name="pref_app_theme">பயன்பாட்டு தீம்</string>
     <string name="watch_now">இப்பொழுது பார்</string>
     <string name="pref_next_up_timeout_title">அடுத்த டைமர் கால அளவு</string>
     <string name="pref_next_up_timeout_summary">அடுத்த உருப்படியை இயக்குவதற்கு முன்பு எவ்வளவு நேரம் காத்திருக்க வேண்டும்</string>
     <string name="pref_about_title">பற்றி</string>
-    <string name="pref_theme_emerald">கிளாசிக் எமரால்டு</string>
-    <string name="pref_theme_dark">இருண்ட (இயல்புநிலை)</string>
     <string name="lbl_my_media">எனது மீடியா</string>
     <string name="lbl_image_size">பட அளவு</string>
     <string name="lbl_image_type">பட வகை</string>
@@ -309,7 +306,6 @@
     <string name="auto_sign_in">தானியங்கு உள்நுழைவு</string>
     <string name="lbl_switch_user">கணக்கை மாற்றவும்</string>
     <string name="no_network_permissions">ஜெல்லிஃபின் செயல்பட பிணைய அனுமதிகள் தேவை</string>
-    <string name="pref_theme_muted_purple">மழுங்கிய ஊதா</string>
     <string name="lbl_next_up_minimal">சிறுபடம் இல்லாமல்</string>
     <string name="lbl_next_up_extended">சிறுபடத்துடன்</string>
     <string name="lbl_episode_range">E%1$d–%2$d</string>

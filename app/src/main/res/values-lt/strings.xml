@@ -189,7 +189,6 @@
     <string name="lbl_subtitle_delay">Subtitrų vėlinimas</string>
     <string name="lbl_hd_programs">HD programos</string>
     <string name="watch_now">Žiūrėti dabar</string>
-    <string name="pref_app_theme">Programėlės išvaizda</string>
     <string name="lbl_sort_by">Rikiuoti pagal</string>
     <string name="lbl_auto_crop">Automatiškai apkirpti</string>
     <string name="lbl_stretch">Ištempti</string>
@@ -212,8 +211,6 @@
     <string name="lbl_resume_from">Pratęsti nuo %1$s</string>
     <string name="lbl_premieres">Premjeros</string>
     <string name="lbl_image_type">Atvaizdo tipas</string>
-    <string name="pref_theme_dark">Tamsi (numatyta)</string>
-    <string name="pref_theme_emerald">Klasikinis smaragdas</string>
     <string name="lbl_unknown_key">Nežinomas (%1s)</string>
     <string name="pref_button_remapping_description">Paspauskite bet kurį televizoriaus nuotolinio valdymo pulto mygtuką, kad jį priskirtumėte</string>
     <string name="lbl_Reset">iš naujo nustatyti</string>
@@ -370,7 +367,6 @@
     <string name="user_picker_disable_summary">Visada rodyti prisijungimo langą</string>
     <string name="lbl_switch_user">Perjungti naudotoją</string>
     <string name="welcome_title">Sveiki prisijungę prie Jellyfin!</string>
-    <string name="pref_theme_muted_purple">Prislopinta violetinė</string>
     <string name="no_network_permissions">Kad Jellyfin veiktų, reikia tinklo leidimų</string>
     <string name="press_to_close">Paspauskite, kad uždarytumėte</string>
     <string name="lbl_start_end_on_schedule">Prasideda laiku ir baigiasi laiku</string>

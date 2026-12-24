@@ -2,6 +2,8 @@ package org.jellyfin.androidtv.ui.browsing
 
 import io.github.bagodees.lumafin.core.toprated.loadTopRated
 import android.os.Bundle
+import org.jellyfin.androidtv.preference.constant.libraryStartTabName
+import org.jellyfin.androidtv.preference.constant.rememberLibraryTab
 import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage as CoilImage
 import org.jellyfin.sdk.model.api.ImageType
@@ -159,12 +161,21 @@ class LibraryTabsFragment : Fragment() {
 		if (folder.collectionType == CollectionType.TVSHOWS) listOf(LibraryTab.Recommended, LibraryTab.Library, LibraryTab.Genres, LibraryTab.Studios)
 		else listOf(LibraryTab.Recommended, LibraryTab.Library, LibraryTab.Collections, LibraryTab.Genres)
 	}
+	private val userPreferences by inject<UserPreferences>()
 	private val selected = MutableStateFlow(LibraryTab.Recommended)
 	private var content: FrameLayout? = null
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
-		savedInstanceState?.getString(STATE_TAB)?.let { name -> LibraryTab.entries.firstOrNull { it.name == name } }?.let { selected.value = it }
+		val restored = savedInstanceState?.getString(STATE_TAB)
+		// A new visit opens on the tab the user chose in Settings (#114)
+		val start = restored ?: libraryStartTabName(
+			setting = userPreferences[UserPreferences.libraryStartTab],
+			lastTabs = userPreferences[UserPreferences.libraryLastTabs],
+			folderId = folder.id.toString(),
+			available = tabs.map { it.name },
+		)
+		start?.let { name -> tabs.firstOrNull { it.name == name } }?.let { selected.value = it }
 	}
 
 	override fun onSaveInstanceState(outState: Bundle) {
@@ -207,6 +218,8 @@ class LibraryTabsFragment : Fragment() {
 	private fun show(tab: LibraryTab) {
 		if (tab == selected.value) return
 		selected.value = tab
+		userPreferences[UserPreferences.libraryLastTabs] =
+			rememberLibraryTab(userPreferences[UserPreferences.libraryLastTabs], folder.id.toString(), tab.name)
 		replaceContent(tab)
 	}
 
@@ -297,7 +310,7 @@ private fun LibraryTabButton(label: String, selected: Boolean, modifier: Modifie
 		modifier = modifier
 			.height(40.dp)
 			.onFocusChanged { if (it.isFocused) onFocused() }
-			.then(if (isFocused) Modifier.border(if (strongFocus) 3.dp else 2.dp, if (strongFocus) Color.White else LumaFinPalette.Cyan, shape) else Modifier),
+			.then(if (isFocused) Modifier.border(if (strongFocus) 3.dp else 2.dp, if (strongFocus) Color.White else LumaFinPalette.Accent, shape) else Modifier),
 	) {
 		Column(
 			horizontalAlignment = Alignment.CenterHorizontally,
@@ -307,7 +320,7 @@ private fun LibraryTabButton(label: String, selected: Boolean, modifier: Modifie
 			// The open tab keeps an underline when focus is elsewhere
 			Box(
 				Modifier.padding(top = 3.dp).width(28.dp).height(2.dp)
-					.background(if (selected && !isFocused) LumaFinPalette.Cyan else Color.Transparent, RoundedCornerShape(1.dp))
+					.background(if (selected && !isFocused) LumaFinPalette.Accent else Color.Transparent, RoundedCornerShape(1.dp))
 			)
 		}
 	}
@@ -572,7 +585,7 @@ private fun NameTile(name: String, logoUrl: String?, cardUrl: String?, backdropU
 			.height(112.dp)
 			// The remote's Menu key opens the same menu as holding OK
 			.onPreviewKeyEvent { if (it.key == Key.Menu) { if (it.type == KeyEventType.KeyUp) onMenu(); true } else false }
-			.then(if (focused) Modifier.border(if (strongFocus) 3.dp else 2.dp, if (strongFocus) Color.White else LumaFinPalette.Cyan, shape) else Modifier),
+			.then(if (focused) Modifier.border(if (strongFocus) 3.dp else 2.dp, if (strongFocus) Color.White else LumaFinPalette.Accent, shape) else Modifier),
 	) {
 		when {
 			// Compose's own image loading: the wrapped image view could start before a tile had a size and never draw

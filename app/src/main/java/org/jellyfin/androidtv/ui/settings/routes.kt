@@ -15,6 +15,8 @@ import org.jellyfin.androidtv.ui.settings.screen.authentication.SettingsAuthenti
 import org.jellyfin.androidtv.ui.settings.screen.authentication.SettingsAuthenticationServerScreen
 import org.jellyfin.androidtv.ui.settings.screen.authentication.SettingsAuthenticationServerUserScreen
 import org.jellyfin.androidtv.ui.settings.screen.authentication.SettingsAuthenticationSortByScreen
+import org.jellyfin.androidtv.ui.settings.screen.authentication.SettingsAuthenticationPinScreen
+import org.jellyfin.androidtv.ui.settings.screen.authentication.SignInSettingsLock
 import org.jellyfin.androidtv.ui.settings.screen.customization.SettingsCustomizationBackdropScreen
 import org.jellyfin.androidtv.ui.settings.screen.customization.SettingsCustomizationClockScreen
 import org.jellyfin.androidtv.ui.settings.screen.customization.SettingsCustomizationScreen
@@ -97,6 +99,7 @@ object Routes {
 	const val AUTHENTICATION_SERVER_USER = "/authentication/server/{serverId}/user/{userId}"
 	const val AUTHENTICATION_SORT_BY = "/authentication/sort-by"
 	const val AUTHENTICATION_AUTO_SIGN_IN = "/authentication/auto-sign-in"
+	const val AUTHENTICATION_PIN = "/authentication/pin"
 	const val CUSTOMIZATION = "/customization"
 	const val CUSTOMIZATION_STYLE = "/customization/style"
 	const val CUSTOMIZATION_CARDS = "/customization/cards"
@@ -115,6 +118,7 @@ object Routes {
 	const val CUSTOMIZATION_SUBTITLES_BACKGROUND_COLOR = "/customization/subtitles/background-color"
 	const val CUSTOMIZATION_SUBTITLES_EDGE_COLOR = "/customization/subtitles/edge-color"
 	const val LIBRARIES = "/libraries"
+	const val LIBRARIES_START_TAB = "/libraries/start-tab"
 	const val LIBRARIES_DISPLAY = "/libraries/display/{itemId}/{displayPreferencesId}"
 	const val LIBRARIES_DISPLAY_IMAGE_SIZE = "/libraries/display/{itemId}/{displayPreferencesId}/image-size"
 	const val LIBRARIES_DISPLAY_IMAGE_TYPE = "/libraries/display/{itemId}/{displayPreferencesId}/image-type"
@@ -128,6 +132,7 @@ object Routes {
 	const val PLAYBACK_PHOTO_PLAYER = "/playback/photo-player"
 	const val PLAYBACK_AUTOPLAY = "/playback/autoplay"
 	const val PLAYBACK_NEXT_UP = "/playback/next-up"
+	const val PLAYBACK_THEME_MUSIC = "/playback/theme-music"
 	const val PLAYBACK_NEXT_UP_BEHAVIOR = "/playback/next-up/behavior"
 	const val PLAYBACK_INACTIVITY_PROMPT = "/playback/inactivity-prompt"
 	const val PLAYBACK_PREROLLS = "/playback/prerolls"
@@ -163,7 +168,7 @@ object Routes {
 
 val routes = mapOf<String, RouteComposable>(
 	Routes.REMOTE_SHORTCUTS to { org.jellyfin.androidtv.ui.settings.screen.customization.SettingsRemoteShortcutsScreen() },
-	Routes.SETUP_GUIDE to { context -> org.jellyfin.androidtv.ui.settings.screen.SettingsSetupGuideScreen(context.parameters["firstRun"] == "true") },
+	Routes.SETUP_GUIDE to { org.jellyfin.androidtv.ui.settings.screen.SettingsSetupGuideScreen() },
 	Routes.SETUP_SUBTITLES to { org.jellyfin.androidtv.ui.settings.screen.SettingsSetupSubtitlesScreen() },
 	Routes.HELP to { SettingsHelpScreen() },
 	Routes.STREAMING_SPEED to { org.jellyfin.androidtv.ui.settings.screen.SettingsStreamingSpeedScreen() },
@@ -179,27 +184,34 @@ val routes = mapOf<String, RouteComposable>(
 		SettingsMainScreen()
 	},
 	Routes.AUTHENTICATION to {
-		SettingsAuthenticationScreen(false)
+		SignInSettingsLock { SettingsAuthenticationScreen(false) }
+	},
+	Routes.AUTHENTICATION_PIN to {
+		SignInSettingsLock { SettingsAuthenticationPinScreen() }
 	},
 	Routes.AUTHENTICATION_FROM_LOGIN to {
 		SettingsAuthenticationScreen(true)
 	},
 	Routes.AUTHENTICATION_SERVER to { context ->
-		SettingsAuthenticationServerScreen(
-			serverId = context.parameters["serverId"]?.toUUIDOrNull()!!
-		)
+		SignInSettingsLock {
+			SettingsAuthenticationServerScreen(
+				serverId = context.parameters["serverId"]?.toUUIDOrNull()!!
+			)
+		}
 	},
 	Routes.AUTHENTICATION_SERVER_USER to { context ->
-		SettingsAuthenticationServerUserScreen(
-			serverId = context.parameters["serverId"]?.toUUIDOrNull()!!,
-			userId = context.parameters["userId"]?.toUUIDOrNull()!!
-		)
+		SignInSettingsLock {
+			SettingsAuthenticationServerUserScreen(
+				serverId = context.parameters["serverId"]?.toUUIDOrNull()!!,
+				userId = context.parameters["userId"]?.toUUIDOrNull()!!
+			)
+		}
 	},
 	Routes.AUTHENTICATION_SORT_BY to {
-		SettingsAuthenticationSortByScreen()
+		SignInSettingsLock { SettingsAuthenticationSortByScreen() }
 	},
 	Routes.AUTHENTICATION_AUTO_SIGN_IN to {
-		SettingsAuthenticationAutoSignInScreen()
+		SignInSettingsLock { SettingsAuthenticationAutoSignInScreen() }
 	},
 	Routes.CUSTOMIZATION to {
 		SettingsCustomizationScreen()
@@ -249,6 +261,9 @@ val routes = mapOf<String, RouteComposable>(
 	Routes.CUSTOMIZATION_SUBTITLES_EDGE_COLOR to {
 		SettingsSubtitleTextStrokeColorScreen()
 	},
+	Routes.LIBRARIES_START_TAB to {
+		org.jellyfin.androidtv.ui.settings.screen.library.SettingsLibrariesStartTabScreen()
+	},
 	Routes.LIBRARIES to {
 		SettingsLibrariesScreen()
 	},
@@ -293,6 +308,9 @@ val routes = mapOf<String, RouteComposable>(
 	},
 	Routes.PLAYBACK_AUTOPLAY to {
 		SettingsPlaybackAutoplayScreen()
+	},
+	Routes.PLAYBACK_THEME_MUSIC to {
+		org.jellyfin.androidtv.ui.settings.screen.playback.SettingsPlaybackThemeMusicScreen()
 	},
 	Routes.PLAYBACK_NEXT_UP to {
 		SettingsPlaybackNextUpScreen()

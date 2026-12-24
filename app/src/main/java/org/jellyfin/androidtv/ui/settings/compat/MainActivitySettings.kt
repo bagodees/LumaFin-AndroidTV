@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
-import org.jellyfin.androidtv.preference.UserPreferences
+import org.jellyfin.androidtv.ui.itemdetail.ThemeMusic
 import org.jellyfin.androidtv.ui.navigation.Destinations
 import org.jellyfin.androidtv.ui.navigation.LocalRouter
 import org.jellyfin.androidtv.ui.navigation.NavigationRepository
@@ -21,15 +21,10 @@ import org.koin.compose.koinInject
 fun MainActivitySettings() {
 	val viewModel = koinActivityViewModel<SettingsViewModel>()
 	val visible by viewModel.visible.collectAsState()
-	val preferences = koinInject<UserPreferences>()
 	val navigationRepository = koinInject<NavigationRepository>()
-	LaunchedEffect(preferences.accountRevision) {
-		if (!preferences[UserPreferences.setupGuideSeen]) {
-			// Record presentation, so Back or an interrupted visit never forces setup again.
-			preferences[UserPreferences.setupGuideSeen] = true
-			viewModel.showSetupGuide()
-		}
-	}
+	// Settings cover a details page without pausing it: stop its theme song, and start it again after (#99)
+	val themeMusic = koinInject<ThemeMusic>()
+	LaunchedEffect(visible) { themeMusic.setOverlay("settings", visible) }
 
 	ProvideRouter(routes, Routes.MAIN) {
 		val router = LocalRouter.current
@@ -37,8 +32,7 @@ fun MainActivitySettings() {
 			if (visible) {
 				router.backStack.clear()
 				router.push(Routes.MAIN)
-				if (viewModel.openSetupGuide) router.push(Routes.SETUP_GUIDE, mapOf("firstRun" to "true"))
-				else router.push(Routes.HOME)
+				router.push(viewModel.openRoute ?: Routes.HOME)
 			}
 		}
 		SettingsDialog(

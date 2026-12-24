@@ -222,9 +222,6 @@
     <string name="pref_next_up_timeout_summary">Задержка воспроизведения следующего элемента</string>
     <string name="watch_now">Смотреть сейчас</string>
     <string name="pref_about_title">О приложении</string>
-    <string name="pref_app_theme">Тема приложения</string>
-    <string name="pref_theme_emerald">Классическая изумрудная</string>
-    <string name="pref_theme_dark">Тёмная (по умолчанию)</string>
     <string name="grid_direction_vertical">Вертикально</string>
     <string name="grid_direction_horizontal">Горизонтальное</string>
     <string name="grid_direction">Направление сетки</string>
@@ -309,7 +306,6 @@
     <string name="auto_sign_in">Автоматический вход</string>
     <string name="lbl_switch_user">Сменить учётную запись</string>
     <string name="no_network_permissions">Jellyfin требуются сетевые разрешения для работы</string>
-    <string name="pref_theme_muted_purple">Тускло-пурпурная</string>
     <string name="add_user">Добавить учётную запись</string>
     <string name="who_is_watching">Кто смотрит\?</string>
     <string name="no_user_warning">Мы не смогли найти ни одну учётную запись!

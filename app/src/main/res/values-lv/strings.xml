@@ -222,9 +222,6 @@
     <string name="lbl_end_padding">Starpinājuma beigas</string>
     <string name="lbl_begin_padding">Starpinājuma sākums</string>
     <string name="lbl_on">Ieslēgts</string>
-    <string name="pref_theme_dark">Tumšais (Noklusējums)</string>
-    <string name="pref_theme_emerald">Klasiskais smaragds</string>
-    <string name="pref_app_theme">Lietotnes motīvs</string>
     <string name="lbl_Reset">Atiestatīt</string>
     <string name="pref_button_remapping_description">Nospied jebkuru pogu uz TV pults lai to pārkartētu</string>
     <string name="pref_subtitle_track_button">Subtitru celiņa poga</string>
@@ -311,7 +308,6 @@
     <string name="lbl_remove_server">Noņemt serveri</string>
     <string name="lbl_remove_user_content">Noņemt kontu</string>
     <string name="help">Palīdzība</string>
-    <string name="pref_theme_muted_purple">Klusināts violets</string>
     <string name="saved_servers">Saglabātie serveri</string>
     <string name="lbl_start_end_on_schedule">Sākt saskaņā ar grafiku un beigt saskaņā ar grafiku</string>
     <string name="lbl_record_all">Ierakstīs visas epizodes</string>

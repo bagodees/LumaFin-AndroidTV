@@ -184,11 +184,8 @@
     <string name="grid_direction_horizontal">Horizontalno</string>
     <string name="grid_direction">Smer mreže</string>
     <string name="pref_device_model">Model naprave</string>
-    <string name="pref_app_theme">Tema aplikacije</string>
     <string name="watch_now">Glej zdaj</string>
     <string name="pref_about_title">Vizitka</string>
-    <string name="pref_theme_emerald">Klasični smaragd</string>
-    <string name="pref_theme_dark">Temno (Privzeto)</string>
     <string name="lbl_my_media">Moja predstavnost</string>
     <string name="lbl_image_size">Velikost slike</string>
     <string name="lbl_image_type">Vrsta slike</string>
@@ -337,7 +334,6 @@
     <string name="saved_servers">Shranjeni strežniki</string>
     <string name="press_to_close">Pritisni za zapiranje</string>
     <string name="no_network_permissions">Jellyfin zahteva omrežno povezavo za delovanje</string>
-    <string name="pref_theme_muted_purple">Utišana vijolična</string>
     <string name="lbl_switch_user">Zamenjaj račun</string>
     <string name="user_picker_last_user_summary">Uporabi zadnje aktivni račun</string>
     <string name="user_picker_last_user_title">Nazadnje uporabljeno</string>

@@ -186,7 +186,6 @@
     <string name="lbl_subtitle_background_color">सबटाइटल के बैकग्राउंड का रंग</string>
     <string name="lbl_subtitle_text_stroke_color">किनारे का रंग</string>
     <string name="pref_next_up_behavior_title">अगले वीडियो की जानकारी दिखाएं</string>
-    <string name="pref_app_theme">ऐप थीम</string>
     <string name="pref_device_model">डिवाइस मॉडल</string>
     <string name="just_one">बस यही</string>
     <string name="lbl_live_tv_guide">लाइव टीवी गाइड</string>
@@ -219,7 +218,6 @@
     <string name="lbl_tv_channel_status">%2$d में से %1$d चैनल</string>
     <string name="lbl_repeat_episodes">एपिसोड दोहराएं</string>
     <string name="lbl_live_broadcasts">लाइव ब्रॉडकास्ट</string>
-    <string name="pref_theme_emerald">क्लासिक एमरल्ड</string>
     <string name="bitrate_mbit">%1$,.0f एमबी/सेकंड</string>
     <string name="lbl_playback_control_ends">%1$s पर खत्म होगा</string>
     <string name="pref_clock_display_playback">प्लेबैक के दौरान</string>
@@ -249,7 +247,6 @@
     <string name="lbl_image_type">इस तरह की इमेज</string>
     <string name="lbl_image_size">इमेज का आकार</string>
     <string name="lbl_my_media">मेरी मीडिया</string>
-    <string name="pref_theme_dark">डार्क (डिफॉल्ट)</string>
     <string name="pref_next_up_timeout_summary">अगला आइटम चलाने से पहले कितना रुकें</string>
     <string name="grid_direction">ग्रिड डायरेक्शन</string>
     <string name="lbl_Reset">रीसेट</string>
@@ -402,7 +399,6 @@
     <string name="item_delete_confirm_title">आइटम हटाएं</string>
     <string name="image_type_banner">बैनर</string>
     <string name="user_picker_last_user_summary">पिछली बार उपयोग किए गए सक्रिय खाते का उपयोग करें</string>
-    <string name="pref_theme_muted_purple">हल्का बैंगनी थीम</string>
     <string name="pref_subtitles_background_title">बैकग्राउंड चालू करें</string>
     <string name="color_green">हरा</string>
     <string name="pref_subtitles_size">टेक्स्ट का साइज़</string>

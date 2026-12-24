@@ -221,9 +221,6 @@
     <string name="pref_next_up_timeout_title">Kezektı taimerınıñ ūzaqtyğy</string>
     <string name="pref_about_title">Qoldanba turaly</string>
     <string name="lbl_my_media">Menıñ tasyğyşderekterım</string>
-    <string name="pref_app_theme">Qoldanba taqyryby</string>
-    <string name="pref_theme_emerald">Klasikalyq kök-jasyl</string>
-    <string name="pref_theme_dark">Küngırt (ädepkı)</string>
     <string name="lbl_pause">Üzu</string>
     <string name="lbl_tv_filter_status">kelesı %1$d sağat üşın</string>
     <string name="lbl_tv_channel_status">%1$d %2$d arnadan</string>
@@ -309,7 +306,6 @@
     <string name="auto_sign_in">Avtomatty kıru</string>
     <string name="lbl_switch_user">Tırkelgı auystyru</string>
     <string name="no_network_permissions">Jellyfin jūmys ısteu üşın jelılık rūqsattar qajet</string>
-    <string name="pref_theme_muted_purple">Bäseñdetılgen küreñ</string>
     <string name="no_user_warning">Bırde-bır tırkelgı tabylmady!
 \n«Tırkelgı üsteu» tüimeşıgın basyp jaña tırkelgını üsteñız.</string>
     <string name="welcome_content">Bastau üşın serverıñızge qosylyñyz.</string>

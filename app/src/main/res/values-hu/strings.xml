@@ -120,13 +120,10 @@
     <string name="lbl_resume_preroll">Késleltetett lejátszás</string>
     <string name="desc_premieres">Minden egyes nézett sorozathoz a sorozatbemutatók megjelenítése</string>
     <string name="lbl_show_backdrop">Hátterek megjelenítése</string>
-    <string name="pref_app_theme">Alkalmazástéma</string>
     <string name="watch_now">Megnézés</string>
     <string name="pref_next_up_timeout_title">A \'Következő\' időzítő időtartama</string>
     <string name="pref_next_up_timeout_summary">Ennyi időt várjon a következő elem lejátszása előtt</string>
     <string name="pref_about_title">Rólunk</string>
-    <string name="pref_theme_emerald">Klasszikus smaragd</string>
-    <string name="pref_theme_dark">Sötét (alapértelmezett)</string>
     <string name="lbl_my_media">Saját média</string>
     <string name="lbl_image_size">Képméret</string>
     <string name="lbl_image_type">Képtípus</string>
@@ -309,7 +306,6 @@
     <string name="auto_sign_in">Automatikus bejelentkezés</string>
     <string name="lbl_switch_user">Felhasználóváltás</string>
     <string name="no_network_permissions">A Jellyfin működéséhez hálózati engedélyekre van szükség</string>
-    <string name="pref_theme_muted_purple">Tompa lila</string>
     <string name="press_to_close">Nyomja meg a bezáráshoz</string>
     <string name="add_user">Felhasználó hozzáadása</string>
     <string name="who_is_watching">Ki van itt?</string>

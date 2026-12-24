@@ -28,9 +28,7 @@ This is not an officially supported Jellyfin project - it's built for personal u
 [LICENSE](LICENSE) for license details, and the upstream project at
 [jellyfin/jellyfin-androidtv](https://github.com/jellyfin/jellyfin-androidtv) for the official Android TV client.
 
-## Coming in 1.3
-
-The next release is close. Here is what it adds.
+## New in 1.3
 
 - **Guided setup:** after you sign in, "Make it yours" lets you pick the Home style, an accent color, Autoplay and
   subtitles, with previews from your own library.
@@ -50,6 +48,10 @@ The next release is close. Here is what it adds.
 | --- | --- |
 | <img alt="LumaFin accent color setting in the Violet accent, with LumaFin, Violet, Mint, Amber and Rose choices" src="docs/screenshots/accent-color.png" /> | <img alt="LumaFin PIN screen asking for a profile's 4-digit PIN, with a number pad and a Forgot PIN button" src="docs/screenshots/pin-screen.png" /> |
 
+| Theme music | Libraries open on |
+| --- | --- |
+| <img alt="LumaFin Playback settings in the Violet accent with Theme music set to Quiet" src="docs/screenshots/theme-music.png" /> | <img alt="LumaFin Libraries open on setting with Recommended, Library and Last used choices" src="docs/screenshots/libraries-open-on.png" /> |
+
 ## Screenshots
 
 ### Home screen
@@ -62,7 +64,7 @@ The next release is close. Here is what it adds.
 
 | Movie details | Episode details |
 | --- | --- |
-| <img alt="LumaFin movie details screen with title logo, quality tags, Play, Watched and More buttons, audio and subtitle choices and a Cast and Crew row" src="docs/screenshots/movie-details.png" /> | <img alt="LumaFin episode details screen with Resume, Restart and Previous episode buttons and a Next Episode row" src="docs/screenshots/episode-details.png" /> |
+| <img alt="LumaFin movie details screen with title logo, quality tags, Resume, Restart, Watched, Favorite and More buttons, audio and subtitle choices and a Cast and Crew row" src="docs/screenshots/movie-details.png" /> | <img alt="LumaFin episode details screen with Resume, Restart, Watched, Favorite, Previous episode and Go to series buttons, a Next Episode row and the cast" src="docs/screenshots/episode-details.png" /> |
 
 ### Request movies and shows
 
@@ -76,23 +78,23 @@ With the SeerrFin plugin on your server, Home shows what's trending and coming s
 
 | Player controls | Player menus |
 | --- | --- |
-| <img alt="LumaFin player controls on a dark gradient band" src="docs/screenshots/player-controls.png" /> | <img alt="LumaFin subtitles menu during playback with English checked and Subtitle Timing" src="docs/screenshots/player-menu.png" /> |
+| <img alt="LumaFin player controls on a dark gradient band, with Play focused, the end time and track buttons" src="docs/screenshots/player-controls.png" /> | <img alt="LumaFin subtitles menu during playback with English checked and Subtitle Timing" src="docs/screenshots/player-menu.png" /> |
 
 ### Libraries
 
 | Recommended | Library grid |
 | --- | --- |
-| <img alt="LumaFin movie library on the Recommended tab with Recently Added and Top Rated rows" src="docs/screenshots/library-recommended.png" /> | <img alt="LumaFin movie library on the Library tab with a grid of landscape cards, an A to Z strip and sort and filter icons" src="docs/screenshots/library-grid.png" /> |
+| <img alt="LumaFin movie library on the Recommended tab with Continue Watching, Recently Released and Recently Added rows" src="docs/screenshots/library-recommended.png" /> | <img alt="LumaFin movie library on the Library tab with a grid of landscape cards, an A to Z strip and sort and filter icons" src="docs/screenshots/library-grid.png" /> |
 
 | Filters |
 | --- |
-| <img alt="LumaFin library Filters panel with switches" src="docs/screenshots/library-filters.png" width="50%" /> |
+| <img alt="LumaFin library Filters panel with Genre, Year and Minimum Rating choices and Hide watched and Favorites only switches" src="docs/screenshots/library-filters.png" width="50%" /> |
 
 ### Settings
 
 | Settings | Home rows |
 | --- | --- |
-| <img alt="LumaFin full-screen settings with a category menu on the left and Home options on the right" src="docs/screenshots/settings.png" /> | <img alt="LumaFin Home sections list with a visibility icon and move handle on each section" src="docs/screenshots/home-customization.png" /> |
+| <img alt="LumaFin full-screen settings with a category menu on the left and Home options, including the start of the Sections list, on the right" src="docs/screenshots/settings.png" /> | <img alt="LumaFin Home sections list with a visibility icon and move handle on each section, and Home layout presets below" src="docs/screenshots/home-customization.png" /> |
 
 <sub>Screenshots show Creative Commons films from Blender Studio ([studio.blender.org](https://studio.blender.org/films/)),
 CC BY: Elephants Dream, Big Buck Bunny, Sintel, Tears of Steel, Caminandes, Cosmos Laundromat, Agent 327, Spring,

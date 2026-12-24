@@ -33,7 +33,7 @@ fun settingsSearchCatalog(context: Context, prefs: UserPreferences, liveTvEnable
 	addSetting(Routes.CUSTOMIZATION_CARDS, R.string.appearance_cards, appearance, R.string.appearance_cards_description)
 	addSetting(Routes.CUSTOMIZATION_SPOILERS, R.string.appearance_spoilers, appearance, R.string.appearance_spoilers_description)
 	addSetting(Routes.CUSTOMIZATION_ACCESSIBILITY, R.string.accessibility_title, appearance, R.string.appearance_accessibility_description)
-	addSetting(Routes.CUSTOMIZATION_THEME, R.string.pref_app_theme, appearance, R.string.settings_search_appearance, name(prefs[UserPreferences.appTheme]))
+	addSetting(Routes.CUSTOMIZATION_THEME, R.string.pref_accent_color, appearance, R.string.settings_search_appearance, name(prefs[UserPreferences.appTheme]))
 	addSetting(Routes.CUSTOMIZATION_CLOCK, R.string.pref_clock_display, appearance, R.string.settings_search_appearance, name(prefs[UserPreferences.clockBehavior]))
 	addSetting(Routes.CUSTOMIZATION_WATCHED_INDICATOR, R.string.pref_watched_indicator, appearance, R.string.settings_search_appearance, name(prefs[UserPreferences.watchedIndicatorBehavior]))
 	addSetting(Routes.CUSTOMIZATION_BACKDROP, R.string.lbl_show_backdrop, appearance, R.string.settings_search_appearance, name(prefs[UserPreferences.backdropBehavior]))

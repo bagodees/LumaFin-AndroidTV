@@ -9,6 +9,8 @@
         <attr name="progressSecondary" format="reference|color" />
         <!-- CardView Attributes -->
         <attr name="cardImageBackground" format="reference|color" />
+        <!-- Focused row and button background, tinted with the accent color -->
+        <attr name="lumafinFocusRow" format="reference|color" />
         <attr name="cardViewBackground" format="reference|color" />
         <!-- Theme Attributes -->
         <attr name="cardRounding" format="dimension" />

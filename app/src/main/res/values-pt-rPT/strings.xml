@@ -223,10 +223,7 @@
     <string name="grid_direction_horizontal">Horizontal</string>
     <string name="grid_direction">Direção da grelha</string>
     <string name="pref_device_model">Modelo do dispositivo</string>
-    <string name="pref_app_theme">Tema da aplicação</string>
     <string name="pref_next_up_timeout_title">Duração do temporizador \"A seguir\"</string>
-    <string name="pref_theme_emerald">Esmeralda clássica</string>
-    <string name="pref_theme_dark">Escuro (Padrão)</string>
     <string name="lbl_colored_backgrounds">Fundos com código de cores</string>
     <string name="lbl_premieres">Estreias</string>
     <string name="lbl_resume_preroll">Continuar Lançamentos</string>
@@ -274,7 +271,6 @@
     <string name="lbl_audio_track">Selecionar faixa de áudio</string>
     <string name="lbl_pause">Pausar</string>
     <string name="no_network_permissions">O Jellyfin precisa de permissões de rede para funcionar</string>
-    <string name="pref_theme_muted_purple">Roxo</string>
     <string name="lbl_switch_user">Alterar conta</string>
     <string name="user_picker_last_user_summary">Utilizar a última conta ativa</string>
     <string name="user_picker_last_user_title">Utilizado mais recentemente</string>

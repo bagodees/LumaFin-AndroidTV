@@ -289,10 +289,7 @@
     <string name="lbl_image_type">გამოსახულების ტიპი</string>
     <string name="lbl_image_size">გამოსახულების ზომა</string>
     <string name="lbl_my_media">ჩემი მედია</string>
-    <string name="pref_theme_dark">მუქი (ნაგულისხმევი)</string>
-    <string name="pref_theme_emerald">კლასიკური ზურმუხტისფერი</string>
     <string name="watch_now">ახლა ყურება</string>
-    <string name="pref_app_theme">აპის თემა</string>
     <string name="pref_device_model">მოწყობილობის მოდელი</string>
     <string name="grid_direction">ბადის მიმართულება</string>
     <string name="lbl_unknown_key">უცნობი (%1s)</string>
@@ -312,7 +309,6 @@
     <string name="discovered_servers_title">აღმოჩენილი სერვერები</string>
     <string name="login_help_title">დახმარება გჭირდებათ?</string>
     <string name="lbl_switch_user">ანგარიშის გადართვა</string>
-    <string name="pref_theme_muted_purple">დადუმებული (იისფერი)</string>
     <string name="saved_servers">შენახული სერვერები</string>
     <string name="who_is_watching">ვინ უყურებს?</string>
     <string name="add_user">ანგარიშის დამატება</string>

@@ -210,11 +210,8 @@
     <string name="lbl_premieres">Anteprime</string>
     <string name="lbl_new_only">Solo nuovi</string>
     <string name="lbl_news">Novità</string>
-    <string name="pref_app_theme">Tema</string>
     <string name="watch_now">Guarda ora</string>
     <string name="pref_next_up_timeout_summary">Tempo da aspettare prima di riprodurre il contenuto successivo</string>
-    <string name="pref_theme_emerald">Smeraldo</string>
-    <string name="pref_theme_dark">Scuro (default)</string>
     <string name="lbl_my_media">I miei media</string>
     <string name="lbl_image_size">Dimensione dell\'immagine</string>
     <string name="lbl_image_type">Tipo di immagine</string>
@@ -333,7 +330,6 @@
     <string name="welcome_title">Benvenuto su Jellyfin!</string>
     <string name="saved_servers">Server salvati</string>
     <string name="press_to_close">Premi per chiudere</string>
-    <string name="pref_theme_muted_purple">Viola tenue</string>
     <string name="pref_next_up_behavior_title">Mostra le info del prossimo video</string>
     <string name="advanced_settings">Avanzate</string>
     <string name="always_authenticate_description">Abilitando questa funzione verrà disabilitato l\'autologin</string>

@@ -25,32 +25,35 @@ import org.jellyfin.androidtv.ui.settings.routes
 fun StartupToolbar(
 	openHelp: () -> Unit
 ) {
-	var settingsVisible by remember { mutableStateOf(false) }
-
 	Toolbar(
 		end = {
 			ToolbarButtons {
-				IconButton(onClick = openHelp) {
-					Icon(
-						imageVector = ImageVector.vectorResource(R.drawable.ic_help),
-						contentDescription = stringResource(R.string.help),
-					)
-				}
-
-				IconButton(onClick = { settingsVisible = true }) {
-					Icon(
-						imageVector = ImageVector.vectorResource(R.drawable.ic_settings),
-						contentDescription = stringResource(R.string.lbl_settings),
-					)
-				}
-
+				StartupToolbarActions(openHelp)
 				Spacer(Modifier.width(8.dp))
-
 				ToolbarClock()
 			}
 		}
 	)
+}
 
+/** Help and the sign-in settings, shared by the startup toolbar and the setup screens. */
+@Composable
+fun StartupToolbarActions(openHelp: () -> Unit) {
+	var settingsVisible by remember { mutableStateOf(false) }
+
+	IconButton(onClick = openHelp) {
+		Icon(
+			imageVector = ImageVector.vectorResource(R.drawable.ic_help),
+			contentDescription = stringResource(R.string.help),
+		)
+	}
+
+	IconButton(onClick = { settingsVisible = true }) {
+		Icon(
+			imageVector = ImageVector.vectorResource(R.drawable.ic_settings),
+			contentDescription = stringResource(R.string.lbl_settings),
+		)
+	}
 
 	ProvideRouter(routes, Routes.AUTHENTICATION_FROM_LOGIN) {
 		SettingsDialog(

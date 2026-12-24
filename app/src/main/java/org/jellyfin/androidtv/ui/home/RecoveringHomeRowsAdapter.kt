@@ -25,6 +25,7 @@ internal class RecoveringHomeRowsAdapter(
 ) : MutableObjectAdapter<Row>(PositionableListRowPresenter()) {
 	private var requests: CoroutineScope? = null
 	private var isCurrent: () -> Boolean = { false }
+	private var pending = 0
 
 	fun beginLoad(current: () -> Boolean) {
 		requests?.cancel()
@@ -39,7 +40,9 @@ internal class RecoveringHomeRowsAdapter(
 
 	fun retrieve(row: ItemRowAdapter) {
 		val current = isCurrent
-		requests?.launch {
+		val scope = requests ?: return
+		pending++
+		scope.launch {
 			try {
 				recoverHomeLoad(current) {
 					// Retry only while Home is visible, and recheck the account after waiting.
@@ -61,6 +64,8 @@ internal class RecoveringHomeRowsAdapter(
 				throw cancelled
 			} catch (failure: Exception) {
 				if (current()) onFailure(failure)
+			} finally {
+				if (--pending == 0 && current()) org.jellyfin.androidtv.util.StartupTrace.finish("Home rows loaded")
 			}
 		}
 	}
