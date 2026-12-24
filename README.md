@@ -78,7 +78,7 @@ With the SeerrFin plugin on your server, Home shows what's trending and coming s
 
 | Player controls | Player menus |
 | --- | --- |
-| <img alt="LumaFin player controls on a dark gradient band, with Play focused, the end time and track buttons" src="docs/screenshots/player-controls.png" /> | <img alt="LumaFin subtitles menu during playback with English checked and Subtitle Timing" src="docs/screenshots/player-menu.png" /> |
+| <img alt="LumaFin player controls paused over a Big Buck Bunny scene, with the seek bar, end time and track buttons" src="docs/screenshots/player-controls.png" /> | <img alt="LumaFin subtitles menu during playback with English checked and Subtitle Timing" src="docs/screenshots/player-menu.png" /> |
 
 ### Libraries
 
