@@ -86,6 +86,7 @@ public class PlaybackController implements PlaybackControllerNotifiable {
 
     protected VideoOptions mCurrentOptions;
     private final PlaybackTrackStartup trackStartup = new PlaybackTrackStartup();
+    private final AudioRestartGuard audioRestartGuard = new AudioRestartGuard();
     @Nullable
     private Integer mForcedSubtitleIndex;
     private int mDefaultAudioIndex = -1;
@@ -917,6 +918,9 @@ public class PlaybackController implements PlaybackControllerNotifiable {
         } else if (recordedAudioIndex == index) {
             // Restarting would ask for the same track again and land here each time
             Timber.w("Couldn't select audio stream %s on the player", index);
+        } else if (!remember && !audioRestartGuard.allowAutomaticRestart(getCurrentlyPlayingItem() != null ? getCurrentlyPlayingItem().getId() : null, index)) {
+            // startItem clears the recorded index, so the check above can't stop a restart loop
+            Timber.w("Not restarting again for audio stream %s; playing on with the player's track", index);
         } else {
             startSpinner();
             mCurrentOptions.setMediaSourceId(currentMediaSource.getId());
