@@ -257,15 +257,15 @@ public class VideoManager {
     // Without this the player starts on the track the file marks as default (often TrueHD) and
     // the chosen track, such as Dolby Digital for a soundbar, was never selected
     private int startingAudioIndex = -1;
-    @Nullable private List<MediaStream> startingAudioStreams = null;
-    // The same track as the player's group id, read by the track selector on the playback thread
-    private volatile int startingAudioTrackId = -1;
+    @Nullable private volatile List<MediaStream> startingAudioStreams = null;
+    // Read by the track selector on the playback thread
+    private volatile int startingAudioStreamIndex = -1;
 
     /** Selects this audio track as soon as the next stream's tracks are known, before playback starts. */
     public void setStartingAudioTrack(int index, @Nullable List<MediaStream> allStreams) {
         startingAudioIndex = index;
         startingAudioStreams = allStreams;
-        startingAudioTrackId = index >= 0 ? offsetStreamIndex(index, false, allStreams) : -1;
+        startingAudioStreamIndex = index;
     }
 
     /**
@@ -275,7 +275,19 @@ public class VideoManager {
      */
     @Nullable
     private Pair<ExoTrackSelection.Definition, Integer> startingAudioSelection(MappingTrackSelector.MappedTrackInfo info, int[][][] formatSupports) {
-        int trackId = startingAudioTrackId;
+        int streamIndex = startingAudioStreamIndex;
+        if (streamIndex < 0) return null;
+
+        List<Integer> audioIds = new ArrayList<>();
+        for (int renderer = 0; renderer < info.getRendererCount(); renderer++) {
+            if (info.getRendererType(renderer) != C.TRACK_TYPE_AUDIO) continue;
+            TrackGroupArray groups = info.getTrackGroups(renderer);
+            for (int g = 0; g < groups.length; g++) {
+                Integer id = parseGroupId(groups.get(g).id);
+                if (id != null && !audioIds.contains(id)) audioIds.add(id);
+            }
+        }
+        int trackId = PlayerTrackMapping.INSTANCE.playerTrackForStreamIndex(streamIndex, MediaStreamType.AUDIO, audioIds, PlayerTrackMapping.streams(startingAudioStreams));
         if (trackId < 0) return null;
 
         for (int renderer = 0; renderer < info.getRendererCount(); renderer++) {
@@ -283,8 +295,8 @@ public class VideoManager {
             TrackGroupArray groups = info.getTrackGroups(renderer);
             for (int g = 0; g < groups.length; g++) {
                 TrackGroup group = groups.get(g);
-                String id = group.id.contains(":") ? group.id.split(":")[1] : group.id;
-                if (!id.equals(String.valueOf(trackId))) continue;
+                Integer id = parseGroupId(group.id);
+                if (id == null || id != trackId) continue;
                 if (RendererCapabilities.getFormatSupport(formatSupports[renderer][g][0]) != C.FORMAT_HANDLED) continue;
                 return Pair.create(new ExoTrackSelection.Definition(group, 0), renderer);
             }
@@ -590,25 +602,24 @@ public class VideoManager {
         }
     }
 
-    private int offsetStreamIndex(int index, boolean adjustByAdding, @Nullable List<org.jellyfin.sdk.model.api.MediaStream> allStreams) {
-        if (index < 0 || allStreams == null)
-            return -1;
-
-        // translate player track index to/from Jellyfin MediaStream index to account for external tracks
-        // being in the MediaStream tracks list but not in a player's track list
-        //
-        // use adjustByAdding=true to translate player-id -> MediaStream-id, false for the other direction
-        //
-        // use indexStartsAtOne=true when the player's tracks list uses indexes/IDs starting at 1
-        // MediaStream indexes/IDs start at 0
-
-        for (org.jellyfin.sdk.model.api.MediaStream stream : allStreams) {
-            if (!stream.isExternal())
-                break;
-            index += adjustByAdding ? 1 : -1;
+    @Nullable
+    private static Integer parseGroupId(String groupId) {
+        try {
+            return Integer.parseInt(groupId.contains(":") ? groupId.split(":")[1] : groupId);
+        } catch (NumberFormatException e) {
+            return null;
         }
+    }
 
-        return index < 0 || index > allStreams.size() ? -1 : index;
+    /** The player's group ids for one track type, in the player's order. */
+    private List<Integer> playerTrackIds(@C.TrackType int trackType) {
+        List<Integer> ids = new ArrayList<>();
+        for (Tracks.Group groupInfo : mExoPlayer.getCurrentTracks().getGroups()) {
+            if (groupInfo.getType() != trackType) continue;
+            Integer id = parseGroupId(groupInfo.getMediaTrackGroup().id);
+            if (id != null && !ids.contains(id)) ids.add(id);
+        }
+        return ids;
     }
 
     public int getExoPlayerTrack(@Nullable org.jellyfin.sdk.model.api.MediaStreamType streamType, @Nullable List<org.jellyfin.sdk.model.api.MediaStream> allStreams) {
@@ -650,8 +661,8 @@ public class VideoManager {
             }
         }
 
-        // offset the stream index to account for external streams
-        int exoTrackID = offsetStreamIndex(matchedIndex, true, allStreams);
+        // the player's track numbers skip streams it doesn't read, such as an MP4 data track
+        int exoTrackID = PlayerTrackMapping.INSTANCE.streamIndexForPlayerTrack(matchedIndex, streamType, playerTrackIds(chosenTrackType), PlayerTrackMapping.streams(allStreams));
         if (exoTrackID < 0)
             return -1;
 
@@ -669,7 +680,7 @@ public class VideoManager {
         Optional<MediaStream> candidateOptional = allStreams.stream().filter(stream -> stream.getIndex() == index && !stream.isExternal() && stream.getType() == streamType).findFirst();
         if (!candidateOptional.isPresent()) return false;
 
-        int exoTrackID = offsetStreamIndex(index, false, allStreams);
+        int exoTrackID = PlayerTrackMapping.INSTANCE.playerTrackForStreamIndex(index, streamType, playerTrackIds(chosenTrackType), PlayerTrackMapping.streams(allStreams));
         if (exoTrackID < 0)
             return false;
 
