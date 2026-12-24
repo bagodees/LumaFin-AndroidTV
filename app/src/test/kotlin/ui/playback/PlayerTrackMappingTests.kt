@@ -61,4 +61,55 @@ class PlayerTrackMappingTests : FunSpec({
 		PlayerTrackMapping.streamIndexForPlayerTrack(5, AUDIO, listOf(1), streams) shouldBe -1
 		PlayerTrackMapping.playerTrackForStreamIndex(-1, AUDIO, listOf(1), streams) shouldBe -1
 	}
+
+	// A TV passing Dolby Digital through lists the AC3 tracks first and the TrueHD track decoded in software last
+	test("audio listed by decoder, not file order, still maps each track to its own stream") {
+		val streams = listOf(
+			Stream(0, SUBTITLE, true), Stream(1, VIDEO, false),
+			Stream(2, AUDIO, false), Stream(3, AUDIO, false), Stream(4, AUDIO, false),
+		)
+		val playerAudio = listOf(2, 3, 1)
+		PlayerTrackMapping.playerTrackForStreamIndex(2, AUDIO, playerAudio, streams) shouldBe 1
+		PlayerTrackMapping.playerTrackForStreamIndex(3, AUDIO, playerAudio, streams) shouldBe 2
+		PlayerTrackMapping.playerTrackForStreamIndex(4, AUDIO, playerAudio, streams) shouldBe 3
+		PlayerTrackMapping.streamIndexForPlayerTrack(1, AUDIO, playerAudio, streams) shouldBe 2
+		PlayerTrackMapping.streamIndexForPlayerTrack(2, AUDIO, playerAudio, streams) shouldBe 3
+		PlayerTrackMapping.streamIndexForPlayerTrack(3, AUDIO, playerAudio, streams) shouldBe 4
+	}
+
+	test("subtitles listed by decoder, not file order, still map each track to its own stream") {
+		val streams = listOf(
+			Stream(0, SUBTITLE, true), Stream(1, VIDEO, false), Stream(2, AUDIO, false),
+			Stream(3, SUBTITLE, false), Stream(4, SUBTITLE, false),
+		)
+		val playerText = listOf(3, 2)
+		PlayerTrackMapping.playerTrackForStreamIndex(3, SUBTITLE, playerText, streams) shouldBe 2
+		PlayerTrackMapping.playerTrackForStreamIndex(4, SUBTITLE, playerText, streams) shouldBe 3
+		PlayerTrackMapping.streamIndexForPlayerTrack(2, SUBTITLE, playerText, streams) shouldBe 3
+		PlayerTrackMapping.streamIndexForPlayerTrack(3, SUBTITLE, playerText, streams) shouldBe 4
+	}
+
+	test("an MP4 data track and several audio tracks listed by decoder map each track to its own stream") {
+		val streams = listOf(
+			Stream(0, VIDEO, false), Stream(1, DATA, false),
+			Stream(2, AUDIO, false), Stream(3, AUDIO, false), Stream(4, AUDIO, false),
+		)
+		val playerAudio = listOf(2, 3, 1)
+		PlayerTrackMapping.playerTrackForStreamIndex(2, AUDIO, playerAudio, streams) shouldBe 1
+		PlayerTrackMapping.playerTrackForStreamIndex(3, AUDIO, playerAudio, streams) shouldBe 2
+		PlayerTrackMapping.playerTrackForStreamIndex(4, AUDIO, playerAudio, streams) shouldBe 3
+		PlayerTrackMapping.streamIndexForPlayerTrack(1, AUDIO, playerAudio, streams) shouldBe 2
+		PlayerTrackMapping.streamIndexForPlayerTrack(2, AUDIO, playerAudio, streams) shouldBe 3
+		PlayerTrackMapping.streamIndexForPlayerTrack(3, AUDIO, playerAudio, streams) shouldBe 4
+	}
+
+	test("group ids from the file are read; added subtitle sources and other ids are not") {
+		PlayerTrackMapping.fileTrackId("2") shouldBe 2
+		PlayerTrackMapping.fileTrackId("0:2") shouldBe 2
+		PlayerTrackMapping.fileTrackId("1:0") shouldBe null
+		PlayerTrackMapping.fileTrackId("2:") shouldBe null
+		PlayerTrackMapping.fileTrackId("0:main") shouldBe null
+		PlayerTrackMapping.fileTrackId("") shouldBe null
+		PlayerTrackMapping.fileTrackId(null) shouldBe null
+	}
 })

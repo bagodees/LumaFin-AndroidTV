@@ -159,9 +159,11 @@ fun PlaybackController.setSubtitleIndex(index: Int, force: Boolean = false, reme
 						return setSubtitleIndex(-1, remember = remember)
 					}
 
+					// The player lists text tracks grouped by decoder, so put them back in file order first
 					mVideoManager.mExoPlayer.currentTracks.groups
 						.filter { it.type == C.TRACK_TYPE_TEXT }
 						.filterNot { it.length == 1 && it.getTrackFormat(0).id?.endsWith(":JF_EXTERNAL:$index") == true }
+						.sortedWith(compareBy(nullsLast()) { PlayerTrackMapping.fileTrackId(it.mediaTrackGroup.id) })
 						.getOrNull(localIndex)
 				}?.mediaTrackGroup
 

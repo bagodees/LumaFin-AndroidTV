@@ -278,14 +278,21 @@ public class VideoManager {
         int streamIndex = startingAudioStreamIndex;
         if (streamIndex < 0) return null;
 
+        // The same audio tracks the player lists later, including ones no decoder took
         List<Integer> audioIds = new ArrayList<>();
         for (int renderer = 0; renderer < info.getRendererCount(); renderer++) {
             if (info.getRendererType(renderer) != C.TRACK_TYPE_AUDIO) continue;
             TrackGroupArray groups = info.getTrackGroups(renderer);
             for (int g = 0; g < groups.length; g++) {
-                Integer id = parseGroupId(groups.get(g).id);
+                Integer id = PlayerTrackMapping.fileTrackId(groups.get(g).id);
                 if (id != null && !audioIds.contains(id)) audioIds.add(id);
             }
+        }
+        TrackGroupArray unmapped = info.getUnmappedTrackGroups();
+        for (int g = 0; g < unmapped.length; g++) {
+            if (unmapped.get(g).type != C.TRACK_TYPE_AUDIO) continue;
+            Integer id = PlayerTrackMapping.fileTrackId(unmapped.get(g).id);
+            if (id != null && !audioIds.contains(id)) audioIds.add(id);
         }
         int trackId = PlayerTrackMapping.INSTANCE.playerTrackForStreamIndex(streamIndex, MediaStreamType.AUDIO, audioIds, PlayerTrackMapping.streams(startingAudioStreams));
         if (trackId < 0) return null;
@@ -295,7 +302,7 @@ public class VideoManager {
             TrackGroupArray groups = info.getTrackGroups(renderer);
             for (int g = 0; g < groups.length; g++) {
                 TrackGroup group = groups.get(g);
-                Integer id = parseGroupId(group.id);
+                Integer id = PlayerTrackMapping.fileTrackId(group.id);
                 if (id == null || id != trackId) continue;
                 if (RendererCapabilities.getFormatSupport(formatSupports[renderer][g][0]) != C.FORMAT_HANDLED) continue;
                 return Pair.create(new ExoTrackSelection.Definition(group, 0), renderer);
@@ -602,21 +609,12 @@ public class VideoManager {
         }
     }
 
-    @Nullable
-    private static Integer parseGroupId(String groupId) {
-        try {
-            return Integer.parseInt(groupId.contains(":") ? groupId.split(":")[1] : groupId);
-        } catch (NumberFormatException e) {
-            return null;
-        }
-    }
-
-    /** The player's group ids for one track type, in the player's order. */
+    /** The player's group ids for one track type, in the player's order (PlayerTrackMapping sorts them). */
     private List<Integer> playerTrackIds(@C.TrackType int trackType) {
         List<Integer> ids = new ArrayList<>();
         for (Tracks.Group groupInfo : mExoPlayer.getCurrentTracks().getGroups()) {
             if (groupInfo.getType() != trackType) continue;
-            Integer id = parseGroupId(groupInfo.getMediaTrackGroup().id);
+            Integer id = PlayerTrackMapping.fileTrackId(groupInfo.getMediaTrackGroup().id);
             if (id != null && !ids.contains(id)) ids.add(id);
         }
         return ids;
@@ -643,14 +641,8 @@ public class VideoManager {
                     if (groupInfo.isTrackSelected(i)) {
                         // we found the track, set to -1 first to handle failed int parsing
                         matchedIndex = -1;
-                        int id;
-                        try {
-                            if (group.id.contains(":")) {
-                                id = Integer.parseInt(group.id.split(":")[1]);
-                            } else {
-                                id = Integer.parseInt(group.id);
-                            }
-                        } catch (NumberFormatException e) {
+                        Integer id = PlayerTrackMapping.fileTrackId(group.id);
+                        if (id == null) {
                             Timber.w("failed to parse group ID [%s]", group.id);
                             break;
                         }
@@ -714,19 +706,9 @@ public class VideoManager {
                 if (trackType != chosenTrackType)
                     continue;
 
-                int id;
-                try {
-                    if (group.id.contains(":")) {
-                        id = Integer.parseInt(group.id.split(":")[1]);
-                    } else {
-                        id = Integer.parseInt(group.id);
-                    }
-                    if (id != exoTrackID)
-                        continue;
-                } catch (NumberFormatException e) {
-                    Timber.w("failed to parse group ID [%s]", group.id);
+                Integer id = PlayerTrackMapping.fileTrackId(group.id);
+                if (id == null || id != exoTrackID)
                     continue;
-                }
 
                 if (!groupInfo.isTrackSupported(i)) {
                     Timber.d("track is not compatible");
